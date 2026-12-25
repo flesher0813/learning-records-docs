@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 428" role="img"><title>Store v2  /  读写成功路径的完成条件</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#47847f"/></marker></defs>
+<rect width="840" height="428" rx="16" fill="#f5f8fb"/><g font-family="Segoe UI,Microsoft YaHei,sans-serif" fill="#19384b"><text x="32" y="40" font-size="22" font-weight="bold">Store v2  /  读写成功路径的完成条件</text>
+<rect x="32" y="70" width="346" height="78" rx="10" fill="#e0f5ef"/><text x="48" y="101" font-size="20" font-weight="600">读取   ·   Lookup</text><text x="48" y="129" font-size="17">确定可恢复的连续前缀</text>
+<rect x="462" y="70" width="346" height="78" rx="10" fill="#e4eefc"/><text x="478" y="101" font-size="20" font-weight="600">写回   ·   Dump</text><text x="478" y="129" font-size="17">准备写窗口并确定分片</text>
+<rect x="32" y="182" width="346" height="78" rx="10" fill="#e0f5ef"/><text x="48" y="213" font-size="20" font-weight="600">Load   ·   打开读窗口</text><text x="48" y="241" font-size="17">各 rank 传输本层数据</text>
+<rect x="462" y="182" width="346" height="78" rx="10" fill="#e4eefc"/><text x="478" y="213" font-size="20" font-weight="600">Worker 完成传输</text><text x="478" y="241" font-size="17">汇总结果，提交 Cache 写窗口</text>
+<rect x="32" y="294" width="346" height="78" rx="10" fill="#e0f5ef"/><text x="48" y="325" font-size="20" font-weight="600">逐层发布就绪</text><text x="48" y="353" font-size="17">模型消费已就绪的层，整批结束关窗</text>
+<rect x="462" y="294" width="346" height="78" rx="10" fill="#e4eefc"/><text x="478" y="325" font-size="20" font-weight="600">节点可解锁</text><text x="478" y="353" font-size="17">需要持久化时另行跟踪下沉与发布</text>
+<path d="M205 148V180" fill="none" stroke="#47847f" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M635 148V180" fill="none" stroke="#47847f" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M205 260V292" fill="none" stroke="#47847f" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M635 260V292" fill="none" stroke="#47847f" stroke-width="2.5" marker-end="url(#arrow)"/>
+</g></svg>

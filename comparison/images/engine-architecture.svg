@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img"><title>engine-architecture</title>
+<defs><marker id="end" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#60788a"/></marker></defs>
+<rect width="800" height="480" fill="#f7f9fc" rx="15"/><g font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle">
+<text x="208" y="37" font-size="21" font-weight="700" fill="#126459">vLLM V1</text>
+<rect x="35.0" y="56" rx="9" width="346.0" height="74" fill="#e3f5f0"/><text x="208" y="85" font-size="20" font-weight="600" fill="#126459">API Server · AsyncLLM</text><text x="208" y="112" font-size="17" fill="#233b51">处理请求，转交 EngineCore</text>
+<rect x="35.0" y="158" rx="9" width="346.0" height="74" fill="#e3f5f0"/><text x="208" y="187" font-size="20" font-weight="600" fill="#126459">EngineCore</text><text x="208" y="214" font-size="17" fill="#233b51">Scheduler 与 KVCacheManager</text>
+<path d="M208 132v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+<rect x="35.0" y="260" rx="9" width="346.0" height="74" fill="#e3f5f0"/><text x="208" y="289" font-size="20" font-weight="600" fill="#126459">Executor → Worker</text><text x="208" y="316" font-size="17" fill="#233b51">下发本轮调度结果</text>
+<path d="M208 234v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+<rect x="35.0" y="362" rx="9" width="346.0" height="74" fill="#e3f5f0"/><text x="208" y="391" font-size="20" font-weight="600" fill="#126459">ModelRunner</text><text x="208" y="418" font-size="17" fill="#233b51">按块表构建输入，执行模型</text>
+<path d="M208 336v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+<text x="592" y="37" font-size="21" font-weight="700" fill="#315a98">SGLang SRT</text>
+<rect x="419.0" y="56" rx="9" width="346.0" height="74" fill="#eaf1ff"/><text x="592" y="85" font-size="20" font-weight="600" fill="#315a98">TokenizerManager</text><text x="592" y="112" font-size="17" fill="#233b51">分词并转交调度器</text>
+<rect x="419.0" y="158" rx="9" width="346.0" height="74" fill="#eaf1ff"/><text x="592" y="187" font-size="20" font-weight="600" fill="#315a98">Scheduler</text><text x="592" y="214" font-size="17" fill="#233b51">批次选择、前缀树与槽位分配</text>
+<path d="M592 132v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+<rect x="419.0" y="260" rx="9" width="346.0" height="74" fill="#eaf1ff"/><text x="592" y="289" font-size="20" font-weight="600" fill="#315a98">TpModelWorker</text><text x="592" y="316" font-size="17" fill="#233b51">执行调度器提交的批次</text>
+<path d="M592 234v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+<rect x="419.0" y="362" rx="9" width="346.0" height="74" fill="#eaf1ff"/><text x="592" y="391" font-size="20" font-weight="600" fill="#315a98">ModelRunner</text><text x="592" y="418" font-size="17" fill="#233b51">按槽位映射构建输入，执行模型</text>
+<path d="M592 336v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+</g></svg>

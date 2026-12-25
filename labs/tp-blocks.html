@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linker v2 · 单机 TP 图解</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:4vw 3vw;background:#f1f4f6;color:#172e43;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}header,section{margin-bottom:20px}section{background:white;border-radius:18px;padding:clamp(14px,3vw,32px);border:1px solid #dce4e9}h1,h2,p{margin:0 0 14px}h1{font-size:clamp(24px,4vw,38px)}h2{font-size:21px}small,footer,a{color:#52697b}strong,i{color:#08766d;font-style:normal}i{margin-right:12px;font: bold 17px monospace}.row,.grid{display:grid;gap:6px;text-align:center;align-items:stretch}.row{grid-template-columns:1fr auto 1fr auto 1fr;align-items:center}.grid{grid-template-columns:repeat(var(--n,4),1fr)}b,button,.bar{display:block;border-radius:8px;padding:10px 0;background:#eaf0f5;font-size:clamp(12px,2vw,16px)}.bar{text-align:center;background:#173850;color:white;font-weight:bold}.down{text-align:center;font-size:14px;margin:6px 0;color:#44627a}.a{background:#cdf1e6;color:#075d50}.b{background:#dce7ff;color:#214f98}.c{background:#ffe8c6;color:#854804}.d{background:#eadffc;color:#6536a0}.copy{background-image:repeating-linear-gradient(135deg,transparent 0 5px,#243c5720 5px 8px)}.lane{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0}button{border:0;padding:7px 14px;cursor:pointer;color:inherit}button[aria-pressed=true]{background:#08766d;color:white}.label{margin-top:16px;display:block;font-size:14px}.arrows b{background:none;padding:3px 0;color:#08766d;font-size:21px}.note{border-left:3px solid #0c8b7e;padding-left:12px;margin:18px 0 0}.half{width:50%}footer{font-size:13px}details{margin-top:14px;font-size:14px}summary{cursor:pointer}code{overflow-wrap:anywhere}@media(max-width:550px){.grid{gap:3px}.row{gap:3px}h2{font-size:18px}.bar{font-size:13px}}@media print{section{break-inside:avoid}body{print-color-adjust:exact}}
+h3{font-size:22px;margin:32px 0 12px;border-bottom:2px solid #08766d;padding-bottom:9px;color:#08766d}h3:last-of-type{color:#99510b;border-color:#cf8336}.fields b{font-size:14px;overflow-wrap:anywhere;padding:10px 4px}.fields small{display:block;font-weight:400}.six{--n:6}.flow{padding:12px;border-radius:8px;text-align:center;margin:8px auto}.issue{border-top:4px solid #e6a359}summary{font-weight:600;color:#08766d}@media(max-width:600px){.six{--n:3}.fields:not(.six){--n:2}}@media print{h3{break-after:avoid}}
+</style>
+<header><strong>UCM　/　LINKER V2　 ·　单机 TP，无 CP</strong><h1>同一个 Block ID，存几份数据？</h1></header><h3>一　当前实现</h3>
+<section><h2><i>01</i>从前缀页到 Block ID</h2>
+<small>SGLang　·　逐页续算 SHA-256</small>
+<div class="row"><b>种子 + 页 0<br>↓ h₀</b>→<b>h₀ + 页 1<br>↓ h₁</b>→<b class="a">h₁ + 页 2<br>↓ h₂</b></div>
+<div class="down">↓　以第 2 号页为例</div>
+<div class="row"><b>布局指纹<br>identity</b>＋<b>分区名<br>FA</b>＋<b class="a">逻辑页 key<br>h₂</b></div>
+<div class="down">↓　UCM · BLAKE2b（16 字节）</div>
+<div class="bar">FA 的 Block ID　·　TP 组内相同</div>
+<details><summary>查看哈希输入</summary>种子由 extra_key 和 cache_salt 生成，两者缺省时无种子。布局指纹包含 sglang、模型路径、页大小、片段结构及字节数。分片按全组汇总大小。<br><code>blake2b((identity + ":" + section + ":" + page_key).encode(), digest_size=16)</code></details></section>
+<section><h2><i>02</i>布局指纹　·　这个分区的字节怎么排？</h2>
+<p>每个 section 生成一个布局指纹，同布局的所有逻辑页共用。以下数值为示例。</p>
+<div class="grid fields"><b>sglang<small>固定命名空间</small></b><b>/models/A<small>模型路径字符串</small></b><b>128<small>每页 token 数</small></b><b class="a">facts ↓<small>有序片段列表</small></b></div>
+<div class="down">展开 facts 中的一条记录</div>
+<div class="grid fields six"><b class="a">0<small>逻辑层号</small></b><b class="a">mamba<small>池名</small></b><b class="a">1<small>组件编号</small></b><b class="a">0<small>物理缓冲区索引</small></b><b class="a">torch.float16<small>数据类型</small></b><b class="a">256 B<small>片段字节数</small></b></div>
+<div class="down">片段大小如何取值？假设每卡本地均为 64 B</div>
+<div class="grid" style="--n:2"><b class="b">复制布局<br>取单份 64 B</b><b class="a">分片布局<br>4 × 64 B = 256 B</b></div>
+<div class="down">四项输入按顺序序列化为 JSON　↓　SHA-256</div>
+<div class="bar">identity　·　64 位十六进制字符串</div>
+<p class="note">模型路径、页大小或片段顺序变化，指纹会变。仅 GPU 地址变化，指纹不变。</p>
+<details><summary>对照源码中的输入</summary><code>sha256(json.dumps(("sglang", model_path, page_size, facts), sort_keys=True).encode()).hexdigest()</code><br>路径只取字符串，不校验权重。分片先核对各卡前五个字段，再逐条汇总字节数。section 名在生成 Block ID 时单独拼入。</details></section>
+<section><h2><i>03</i>MLA 复制页　·　四卡只存一份</h2>
+<div class="grid"><b class="a">R0 · A</b><b class="a">R1 · A</b><b class="a">R2 · A</b><b class="a">R3 · A</b></div>
+<div class="grid arrows"><b>↓ 写</b><b>—</b><b>—</b><b>—</b></div>
+<div class="bar">FA　/　A × 1</div>
+<div class="grid arrows"><b>↓ 读</b><b>↓ 读</b><b>↓ 读</b><b>↓ 读</b></div>
+<div class="grid"><b>R0 · A</b><b>R1 · A</b><b>R2 · A</b><b>R3 · A</b></div>
+<details><summary>哪些池会走复制路径？</summary>整组 rank_replicated，或分区内全部 entry 均为 tp_replicated。单 KV 池入口仅接受 DSA。MLA/DSA 与 Mamba 混合时可单独复制 FA。</details></section>
+<section><h2><i>04</i>Mamba 状态　·　一次广播，四卡分写</h2>
+<p>混合模型中，MAMBA 与 FA 各有自己的 Block ID。下图只看 MAMBA。</p>
+<div class="bar">R0 申请写窗　·　候选块 A、B、C</div>
+<div class="flow b">↓　R0 向全组广播批次标识、键摘要和申请结果<br><strong>示例掩码 [1, 0, 1]　→　全部 rank 写 A、C，跳过 B</strong></div>
+<div class="grid arrows"><b>↓</b><b>↓</b><b>↓</b><b>↓</b></div>
+<div class="grid"><b>R0</b><b>R1</b><b>R2</b><b>R3</b></div>
+<div class="down">各卡直接写自己的 64 B　↓　以块 A 的一个状态片段为例</div>
+<div class="grid"><b class="a">M₀<br>0–63</b><b class="b">M₁<br>64–127</b><b class="c">M₂<br>128–191</b><b class="d">M₃<br>192–255</b></div>
+<div class="down">四卡写入结果　↓　MIN 归约到 R0</div>
+<div class="grid" style="--n:2"><b class="a">全部成功 → R0 提交</b><b class="c">任一卡失败 → R0 中止</b></div>
+<p class="note">广播让各卡对同一批块执行相同的筛选。状态数据留在各卡，由 Worker 按偏移读写。</p>
+<details><summary>加载时也广播吗？</summary>是。R0 广播读窗是否启用及错误信息，各卡按偏移读取自己的分片。写入时若所有块均获准，广播结果会省略掩码。</details></section>
+<h3>二　未解决问题</h3>
+<section class="issue"><h2>跨 rank 共享 KV 头会重复存储</h2>
+<p>分片布局按 rank 分配空间。同一个头出现在两张卡上，就会写进同一对象的两个区间。</p>
+<div class="lane">固定 4 个 KV 头<button onclick="draw(4)">TP = 4</button><button onclick="draw(8)">TP = 8</button></div>
+<small>每列一个 rank，同色为同一 KV 头，斜纹表示重复副本。</small>
+<div id="diagram" aria-live="polite"></div>
+<p class="note">去重需要记录全局头编号、每个头的写入者和副本读取偏移。只让 R0 写会漏掉 H1–H3。</p>
+</section>
+<footer>源码推演 · 未做多卡实测 · UCM d6bcc79a / SGLang 33c3d594<br>头共享示例假设已接入分片池，每个 rank 持有一个等长 K 片段。<br><a href="../ucm/linker/tp-blocks.html">详细笔记与源码索引 ↗</a></footer>
+<script>
+function draw(n){
+document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',n==[4,8][i]))
+let k=n/4
+function row(count,fn,cls=''){return '<div class="grid '+cls+'" style="--n:'+count+'">'+Array.from({length:count},(_,i)=>fn(i)).join('')+'</div>'}
+function head(i){return '<b class="'+'abcd'[Math.floor(i/k)]+(i%k?' copy':'')+'">H'+Math.floor(i/k)+'</b>'}
+document.getElementById('diagram').innerHTML=row(n,i=>'<span>R'+i+'</span>')+row(n,head)+row(n,()=>'<b>↓</b>','arrows')+
+'<div class="bar">同一对象内的 K 片段　·　'+n+' 份 / '+k+' 倍空间</div>'+row(n,head)+
+'<small class="label">按唯一头计的基准　·　4 份</small>'+row(4,i=>head(i*k),k==2?'half':'')+
+'<div class="down">'+(k==2?'8 份中有 4 份重复，当前未按头去重':'每个头只对应一个 rank，没有重复')+'</div>'
+}
+draw(8)
+</script></html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 428" role="img"><title>普通生成  /  以未命中完整前缀的请求为例</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#47847f"/></marker></defs>
+<rect width="840" height="428" rx="16" fill="#f5f8fb"/><g font-family="Segoe UI,Microsoft YaHei,sans-serif" fill="#19384b"><text x="32" y="40" font-size="22" font-weight="bold">普通生成  /  以未命中完整前缀的请求为例</text>
+<rect x="32" y="70" width="346" height="78" rx="10" fill="#e0f5ef"/><text x="48" y="101" font-size="20" font-weight="600">01   入队与排序</text><text x="48" y="129" font-size="17">waiting_queue</text>
+<rect x="462" y="70" width="346" height="78" rx="10" fill="#e4eefc"/><text x="478" y="101" font-size="20" font-weight="600">02   检查准入</text><text x="478" y="129" font-size="17">预算不足时留队，后续轮次重试</text>
+<rect x="32" y="182" width="346" height="78" rx="10" fill="#e0f5ef"/><text x="48" y="213" font-size="20" font-weight="600">04   首 token</text><text x="48" y="241" font-size="17">仍需生成的请求并入 running_batch</text>
+<rect x="462" y="182" width="346" height="78" rx="10" fill="#e4eefc"/><text x="478" y="213" font-size="20" font-weight="600">03   预填充</text><text x="478" y="241" font-size="17">获准后准备输入并执行 forward</text>
+<rect x="32" y="294" width="346" height="78" rx="10" fill="#e0f5ef"/><text x="48" y="325" font-size="20" font-weight="600">05   Decode</text><text x="48" y="353" font-size="17">未结束则继续下一轮解码</text>
+<rect x="462" y="294" width="346" height="78" rx="10" fill="#e4eefc"/><text x="478" y="325" font-size="20" font-weight="600">06   请求结束</text><text x="478" y="353" font-size="17">更新可复用前缀，回收请求资源</text>
+<path d="M378 109H459" fill="none" stroke="#47847f" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M635 148V180" fill="none" stroke="#47847f" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M462 221H381" fill="none" stroke="#47847f" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M205 260V292" fill="none" stroke="#47847f" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M378 333H459" fill="none" stroke="#47847f" stroke-width="2.5" marker-end="url(#arrow)"/>
+</g></svg>

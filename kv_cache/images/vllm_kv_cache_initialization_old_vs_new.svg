@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3000" height="2000" viewBox="0 0 3000 2000">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#dce5ef" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#25415f" flood-opacity="0.14"/>
+    </filter>
+    <marker id="arrow-old" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b75d13"/>
+    </marker>
+    <marker id="arrow-new" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#087f72"/>
+    </marker>
+    <marker id="arrow-common" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#315f8b"/>
+    </marker>
+    <marker id="arrow-sequence" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7b8794"/>
+    </marker>
+    <style>
+      .title { font: 700 54px 'Microsoft YaHei', 'Noto Sans SC', sans-serif; fill: #102b46; }
+      .subtitle { font: 400 25px 'Microsoft YaHei', 'Noto Sans SC', sans-serif; fill: #536b80; }
+      .panel-title { font: 700 34px 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
+      .panel-sub { font: 400 20px 'Microsoft YaHei', 'Noto Sans SC', sans-serif; fill: #5f7182; }
+      .stage { font: 700 20px 'Microsoft YaHei', 'Noto Sans SC', sans-serif; letter-spacing: 1px; }
+      .box { filter: url(#shadow); }
+      .box-title { font: 700 22px 'Microsoft YaHei', 'Noto Sans SC', sans-serif; color: #18344f; line-height: 1.25; }
+      .box-body { font: 400 18px 'Microsoft YaHei', 'Noto Sans SC', sans-serif; color: #53677a; line-height: 1.35; margin-top: 7px; }
+      .code { font-family: Consolas, 'Cascadia Mono', monospace; color: #17324d; }
+      .old-code { color: #9d4b0c; }
+      .new-code { color: #066f65; }
+      .call { fill: none; stroke: #315f8b; stroke-width: 4; marker-end: url(#arrow-common); }
+      .sequence { fill: none; stroke: #7b8794; stroke-width: 3; stroke-dasharray: 11 8; marker-end: url(#arrow-sequence); }
+      .annotation { fill: none; stroke: #8a98a6; stroke-width: 2.5; }
+      .badge { font: 700 18px 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
+      .result-title { font: 700 24px 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
+      .result-body { font: 400 19px 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
+      .note { font: 400 18px 'Microsoft YaHei', 'Noto Sans SC', sans-serif; fill: #50677d; }
+    </style>
+  </defs>
+
+  <rect width="3000" height="2000" fill="#f8fafc"/>
+  <rect width="3000" height="2000" fill="url(#grid)" opacity="0.75"/>
+
+  <text x="1500" y="72" text-anchor="middle" class="title">vLLM V1 KV Cache 初始化调用链：旧版 vs Layout 标准化后</text>
+  <text x="1500" y="114" text-anchor="middle" class="subtitle">实线箭头 = 函数调用　｜　虚线箭头 = 同一父函数内的串行执行　｜　无箭头细线 = 数据/结果说明</text>
+
+  <!-- Panels -->
+  <rect x="55" y="145" width="1410" height="1745" rx="28" fill="#fffaf5" stroke="#e7b384" stroke-width="3"/>
+  <rect x="1535" y="145" width="1410" height="1745" rx="28" fill="#f3fbfa" stroke="#78c8bd" stroke-width="3"/>
+
+  <rect x="55" y="145" width="1410" height="92" rx="28" fill="#fff0e2"/>
+  <rect x="1535" y="145" width="1410" height="92" rx="28" fill="#def6f2"/>
+  <text x="105" y="192" class="panel-title" fill="#a64e0b">旧流程：v0.23.0</text>
+  <text x="105" y="220" class="panel-sub">多个 raw allocations；Worker 根据 backend shape 再 reshape</text>
+  <text x="1585" y="192" class="panel-title" fill="#07756a">新流程：当前 main</text>
+  <text x="1585" y="220" class="panel-sub">先解析全模型 layout；单 backing + descriptor 驱动 view</text>
+
+  <!-- Stage bands -->
+  <rect x="80" y="260" width="110" height="430" rx="18" fill="#e8f1fb"/>
+  <text x="135" y="285" text-anchor="middle" class="stage" fill="#315f8b" transform="rotate(-90 135 285)">ENGINE CORE</text>
+  <rect x="80" y="715" width="110" height="500" rx="18" fill="#fff0e2"/>
+  <text x="135" y="740" text-anchor="middle" class="stage" fill="#a64e0b" transform="rotate(-90 135 740)">CONFIG PLANNER</text>
+  <rect x="80" y="1240" width="110" height="590" rx="18" fill="#fbe8da"/>
+  <text x="135" y="1265" text-anchor="middle" class="stage" fill="#a64e0b" transform="rotate(-90 135 1265)">GPU WORKER</text>
+
+  <rect x="1560" y="260" width="110" height="500" rx="18" fill="#e8f1fb"/>
+  <text x="1615" y="285" text-anchor="middle" class="stage" fill="#315f8b" transform="rotate(-90 1615 285)">ENGINE CORE</text>
+  <rect x="1560" y="785" width="110" height="500" rx="18" fill="#def6f2"/>
+  <text x="1615" y="810" text-anchor="middle" class="stage" fill="#07756a" transform="rotate(-90 1615 810)">CONFIG PLANNER</text>
+  <rect x="1560" y="1310" width="110" height="520" rx="18" fill="#d4f0eb"/>
+  <text x="1615" y="1335" text-anchor="middle" class="stage" fill="#07756a" transform="rotate(-90 1615 1335)">GPU WORKER</text>
+
+  <!-- OLD: engine core -->
+  <g class="box">
+    <rect x="225" y="270" width="640" height="115" rx="16" fill="#ffffff" stroke="#6d91b4" stroke-width="3"/>
+    <foreignObject x="250" y="287" width="590" height="85">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code">EngineCore._initialize_kv_caches()</span><div class="box-body"><span class="code">register_all_kvcache_specs(vllm_config)</span></div></div>
+    </foreignObject>
+  </g>
+  <path class="call" d="M545 385 L545 420"/>
+  <g class="box">
+    <rect x="225" y="420" width="640" height="125" rx="16" fill="#ffffff" stroke="#6d91b4" stroke-width="3"/>
+    <foreignObject x="250" y="438" width="590" height="95">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code">model_executor.get_kv_cache_specs()</span><div class="box-body">收集每个 Worker 的 <span class="code">dict[layer_name, KVCacheSpec]</span></div></div>
+    </foreignObject>
+  </g>
+  <path class="call" d="M865 482 L930 482"/>
+  <g class="box">
+    <rect x="930" y="330" width="470" height="300" rx="16" fill="#f9fcff" stroke="#8fa9c2" stroke-width="2"/>
+    <foreignObject x="955" y="350" width="420" height="260">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title">Executor / Worker RPC<div class="box-body code">GPUWorker.get_kv_cache_spec()<br/>↓<br/>GPUModelRunner.get_kv_cache_spec()<br/>↓<br/>get_layers_from_vllm_config()<br/>↓<br/>Attention.get_kv_cache_spec()</div></div>
+    </foreignObject>
+  </g>
+  <path class="sequence" d="M545 545 L545 585"/>
+  <g class="box">
+    <rect x="225" y="585" width="640" height="100" rx="16" fill="#ffffff" stroke="#6d91b4" stroke-width="3"/>
+    <foreignObject x="250" y="604" width="590" height="70">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code">model_executor.determine_available_memory()</span><div class="box-body">执行 dummy/profile，得到 KV Cache 可用显存</div></div>
+    </foreignObject>
+  </g>
+
+  <!-- OLD: planner -->
+  <path class="sequence" d="M545 685 L545 735"/>
+  <g class="box">
+    <rect x="225" y="735" width="640" height="115" rx="16" fill="#ffffff" stroke="#6d91b4" stroke-width="3"/>
+    <foreignObject x="250" y="753" width="590" height="85">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code">get_kv_cache_configs(...)</span><div class="box-body">merge Worker specs → project groups → memory check</div></div>
+    </foreignObject>
+  </g>
+  <path class="call" d="M865 792 L930 792"/>
+  <g class="box">
+    <rect x="930" y="720" width="470" height="150" rx="16" fill="#ffffff" stroke="#8fa9c2" stroke-width="2"/>
+    <foreignObject x="955" y="740" width="420" height="115">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code">get_kv_cache_groups()</span><div class="box-body">按 cache type / page size 分组，保留旧的 group slot 对齐语义</div></div>
+    </foreignObject>
+  </g>
+  <path class="call" d="M545 850 L545 890"/>
+  <g class="box">
+    <rect x="225" y="890" width="640" height="155" rx="16" fill="#ffffff" stroke="#6d91b4" stroke-width="3"/>
+    <foreignObject x="250" y="908" width="590" height="120">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code">get_kv_cache_config_from_groups()</span> <span style="font-size:16px;color:#a64e0b;background:#fff0e2;padding:3px 8px;border-radius:9px">旧实现</span><div class="box-body">分支：单 UniformType / DeepSeek-V4 / general hybrid<br/>输出 <span class="code">KVCacheTensor(size, shared_by)</span></div></div>
+    </foreignObject>
+  </g>
+  <path class="sequence" d="M545 1045 L545 1085"/>
+  <g class="box">
+    <rect x="225" y="1085" width="640" height="105" rx="16" fill="#ffffff" stroke="#6d91b4" stroke-width="3"/>
+    <foreignObject x="250" y="1102" width="590" height="76">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code">generate_scheduler_kv_cache_config()</span><div class="box-body">生成 Scheduler 使用的 groups 与 num_blocks</div></div>
+    </foreignObject>
+  </g>
+
+  <!-- OLD: worker -->
+  <path class="sequence" d="M545 1190 L545 1260"/>
+  <g class="box">
+    <rect x="225" y="1260" width="640" height="115" rx="16" fill="#ffffff" stroke="#6d91b4" stroke-width="3"/>
+    <foreignObject x="250" y="1278" width="590" height="85">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code">model_executor.initialize_from_config()</span><div class="box-body">RPC → <span class="code">GPUWorker.initialize_from_config()</span></div></div>
+    </foreignObject>
+  </g>
+  <path class="call" d="M545 1375 L545 1415"/>
+  <g class="box">
+    <rect x="225" y="1415" width="640" height="105" rx="16" fill="#ffffff" stroke="#6d91b4" stroke-width="3"/>
+    <foreignObject x="250" y="1433" width="590" height="75">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code">model_runner.initialize_kv_cache()</span> <span style="font-size:16px;color:#a64e0b;background:#fff0e2;padding:3px 8px;border-radius:9px">内部路径不同</span><div class="box-body">调用 <span class="code">initialize_kv_cache_tensors()</span></div></div>
+    </foreignObject>
+  </g>
+  <path class="call" d="M545 1520 L545 1560"/>
+  <g class="box">
+    <rect x="225" y="1560" width="510" height="155" rx="16" fill="#fff7ee" stroke="#c96c21" stroke-width="3"/>
+    <foreignObject x="250" y="1578" width="460" height="120">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code old-code">_allocate_kv_cache_tensors()</span><div class="box-body"><span class="code">for KVCacheTensor:<br/>torch.zeros(tensor.size)</span><br/>按 <span class="code">shared_by</span> 绑定 layer name</div></div>
+    </foreignObject>
+  </g>
+  <path class="sequence" d="M735 1637 L895 1637"/>
+  <text x="815" y="1618" text-anchor="middle" class="note" style="font-size:15px">同一父函数内先后执行</text>
+  <g class="box">
+    <rect x="895" y="1560" width="505" height="155" rx="16" fill="#fff7ee" stroke="#c96c21" stroke-width="3"/>
+    <foreignObject x="920" y="1578" width="455" height="120">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code old-code">_reshape_kv_cache_tensors()</span><div class="box-body">backend 决定 shape / stride<br/><span class="code">view()</span> 或 <span class="code">as_strided()</span> → <span class="code">bind_kv_cache()</span></div></div>
+    </foreignObject>
+  </g>
+  <path class="annotation" d="M1147 1715 L1147 1750 L545 1750 L545 1775"/>
+  <rect x="225" y="1775" width="1175" height="80" rx="18" fill="#ffe5cf" stroke="#c25d10" stroke-width="3"/>
+  <text x="812" y="1808" text-anchor="middle" class="result-title" fill="#9b4305">结果：多个 raw tensors / 特例 packed backing</text>
+  <text x="812" y="1837" text-anchor="middle" class="result-body" fill="#6f4a2d">地址主要由 per-layer tensor + backend shape 推导；descriptor 未统一发布 layer_stride</text>
+
+  <!-- NEW: engine core -->
+  <g class="box">
+    <rect x="1705" y="270" width="640" height="115" rx="16" fill="#ffffff" stroke="#6d91b4" stroke-width="3"/>
+    <foreignObject x="1730" y="287" width="590" height="85">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code">EngineCore._initialize_kv_caches()</span><div class="box-body"><span class="code">register_all_kvcache_specs(vllm_config)</span></div></div>
+    </foreignObject>
+  </g>
+  <path class="call" d="M2025 385 L2025 420"/>
+  <g class="box">
+    <rect x="1705" y="420" width="640" height="125" rx="16" fill="#ffffff" stroke="#6d91b4" stroke-width="3"/>
+    <foreignObject x="1730" y="438" width="590" height="95">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code">model_executor.get_kv_cache_specs()</span><div class="box-body">Runner 获取 spec；backend 可执行 <span class="code">customize_spec()</span></div></div>
+    </foreignObject>
+  </g>
+  <path class="call" d="M2345 482 L2410 482"/>
+  <g class="box">
+    <rect x="2410" y="330" width="470" height="300" rx="16" fill="#f9fcff" stroke="#8fa9c2" stroke-width="2"/>
+    <foreignObject x="2435" y="350" width="420" height="260">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title">Executor / Worker RPC<div class="box-body code">GPUWorker.get_kv_cache_spec()<br/>↓<br/>GPUModelRunner.get_kv_cache_spec()<br/>↓<br/>get_layers_from_vllm_config()<br/>↓<br/>Attention.get_kv_cache_spec()</div></div>
+    </foreignObject>
+  </g>
+  <path class="sequence" d="M2025 545 L2025 580"/>
+  <g class="box">
+    <rect x="1705" y="580" width="640" height="145" rx="16" fill="#e9faf7" stroke="#159386" stroke-width="4"/>
+    <foreignObject x="1730" y="598" width="590" height="112">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code new-code">resolve_kv_cache_layout()</span> <span style="color:#b1462e">【新增关键点】</span><div class="box-body"><span class="code">get_supported_kv_cache_layouts()</span><br/>解析全模型 layout → <span class="code">set_kv_cache_layout(layout.name)</span></div></div>
+    </foreignObject>
+  </g>
+  <path class="sequence" d="M2025 725 L2025 780"/>
+  <g class="box">
+    <rect x="1705" y="780" width="640" height="100" rx="16" fill="#ffffff" stroke="#6d91b4" stroke-width="3"/>
+    <foreignObject x="1730" y="799" width="590" height="70">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code">model_executor.determine_available_memory()</span><div class="box-body">layout 已确定后再执行显存 profiling</div></div>
+    </foreignObject>
+  </g>
+
+  <!-- NEW: planner -->
+  <path class="sequence" d="M2025 880 L2025 920"/>
+  <g class="box">
+    <rect x="1705" y="920" width="640" height="115" rx="16" fill="#ffffff" stroke="#6d91b4" stroke-width="3"/>
+    <foreignObject x="1730" y="938" width="590" height="85">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code">get_kv_cache_configs(...)</span><div class="box-body">merge / registry → groups → per-Worker projection → memory check</div></div>
+    </foreignObject>
+  </g>
+  <path class="call" d="M2345 978 L2410 978"/>
+  <g class="box">
+    <rect x="2410" y="900" width="470" height="160" rx="16" fill="#ffffff" stroke="#8fa9c2" stroke-width="2"/>
+    <foreignObject x="2435" y="920" width="420" height="125">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code">get_kv_cache_groups()</span><div class="box-body">统一 hybrid specs；不同 group 可 overlay 相同 backing bytes</div></div>
+    </foreignObject>
+  </g>
+  <path class="call" d="M2025 1035 L2025 1075"/>
+  <g class="box">
+    <rect x="1705" y="1075" width="640" height="185" rx="16" fill="#ffffff" stroke="#6d91b4" stroke-width="3"/>
+    <foreignObject x="1730" y="1093" width="590" height="150">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code">get_kv_cache_config_from_groups()</span> <span style="font-size:16px;color:#07756a;background:#def6f2;padding:3px 8px;border-radius:9px">新实现</span><div class="box-body"><span class="code">validate_kv_cache_layout()</span> → <span class="code">compute_layout_strides()</span><br/>输出 <span class="code">KVCacheTensor(size, layers,<br/>layer_stride, block_stride, offset)</span></div></div>
+    </foreignObject>
+  </g>
+  <path class="annotation" d="M2345 1168 L2410 1168"/>
+  <g class="box">
+    <rect x="2410" y="1090" width="470" height="155" rx="16" fill="#f7f9fb" stroke="#9aa9b7" stroke-width="2"/>
+    <foreignObject x="2435" y="1110" width="420" height="120">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title">统一地址元数据<div class="box-body code">page(l,b) = base + offset<br/>+ l × layer_stride<br/>+ b × block_stride</div></div>
+    </foreignObject>
+  </g>
+  <path class="sequence" d="M2025 1260 L2025 1305"/>
+  <rect x="1705" y="1278" width="640" height="70" rx="16" fill="#ffffff" stroke="#6d91b4" stroke-width="3"/>
+  <text x="2025" y="1322" text-anchor="middle" class="box-title" fill="#18344f">generate_scheduler_kv_cache_config()</text>
+
+  <!-- NEW: worker -->
+  <path class="sequence" d="M2025 1348 L2025 1385"/>
+  <g class="box">
+    <rect x="1705" y="1385" width="640" height="112" rx="16" fill="#ffffff" stroke="#6d91b4" stroke-width="3"/>
+    <foreignObject x="1730" y="1403" width="590" height="80">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code">model_executor.initialize_from_config()</span><div class="box-body">RPC 调用 Worker；具体 Worker 调用链见右侧</div></div>
+    </foreignObject>
+  </g>
+  <path class="call" d="M2345 1441 L2410 1441"/>
+  <g class="box">
+    <rect x="2410" y="1355" width="470" height="145" rx="16" fill="#ffffff" stroke="#6d91b4" stroke-width="3"/>
+    <foreignObject x="2435" y="1372" width="420" height="115">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code">GPUWorker.initialize_from_config()</span><div class="box-body code">↓ model_runner.initialize_kv_cache()<br/>↓ initialize_kv_cache_tensors()</div><span style="font-size:15px;color:#07756a;background:#def6f2;padding:3px 8px;border-radius:9px">内部实现变化</span></div>
+    </foreignObject>
+  </g>
+  <path class="call" d="M2645 1500 L2645 1518 L1975 1518 L1975 1535"/>
+  <g class="box">
+    <rect x="1705" y="1535" width="540" height="170" rx="16" fill="#e9faf7" stroke="#078174" stroke-width="4"/>
+    <foreignObject x="1730" y="1553" width="490" height="135">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code new-code">allocate_kv_cache()</span><div class="box-body">校验所有 descriptor 的 <span class="code">size</span> 相同<br/><span class="code">buf = torch.zeros(raw_size, int8)</span><br/><b>只分配一个 backing</b></div></div>
+    </foreignObject>
+  </g>
+  <path class="call" d="M2245 1620 L2375 1620"/>
+  <text x="2310" y="1602" text-anchor="middle" class="note" style="font-size:15px">内部调用</text>
+  <g class="box">
+    <rect x="2375" y="1535" width="505" height="170" rx="16" fill="#e9faf7" stroke="#078174" stroke-width="4"/>
+    <foreignObject x="2400" y="1553" width="455" height="135">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="box-title"><span class="code new-code">create_kv_cache_views()</span><div class="box-body"><span class="code">compute_layout_strides()</span><br/><span class="code">torch.as_strided(storage_offset=offset)</span><br/>每层生成 <span class="code">[B,H,N,C]</span> view</div></div>
+    </foreignObject>
+  </g>
+  <path class="annotation" d="M2627 1705 L2627 1750 L2025 1750 L2025 1775"/>
+  <rect x="1705" y="1775" width="1175" height="80" rx="18" fill="#ccefe9" stroke="#087f72" stroke-width="3"/>
+  <text x="2292" y="1808" text-anchor="middle" class="result-title" fill="#05685f">结果：一个 backing allocation + 多个 descriptor views</text>
+  <text x="2292" y="1837" text-anchor="middle" class="result-body" fill="#315f5b">layout 决定物理轴顺序；descriptor 明确发布 offset / layer_stride / block_stride</text>
+
+  <!-- Bottom legend: color and line semantics are independent -->
+  <rect x="260" y="1907" width="2480" height="68" rx="20" fill="#ffffff" stroke="#cbd8e5" stroke-width="2"/>
+  <rect x="320" y="1925" width="34" height="30" rx="6" fill="#ffffff" stroke="#6d91b4" stroke-width="3"/>
+  <text x="370" y="1948" class="note">蓝框：新旧共有函数</text>
+  <rect x="690" y="1925" width="34" height="30" rx="6" fill="#fff7ee" stroke="#c96c21" stroke-width="3"/>
+  <text x="740" y="1948" class="note">橙框：旧版专有函数</text>
+  <rect x="1100" y="1925" width="34" height="30" rx="6" fill="#e9faf7" stroke="#078174" stroke-width="3"/>
+  <text x="1150" y="1948" class="note">绿框：新版专有函数</text>
+  <path class="call" d="M1535 1940 L1630 1940"/>
+  <text x="1650" y="1948" class="note">实线：函数调用</text>
+  <path class="sequence" d="M2000 1940 L2095 1940"/>
+  <text x="2115" y="1948" class="note">虚线：同一父函数内串行</text>
+</svg>

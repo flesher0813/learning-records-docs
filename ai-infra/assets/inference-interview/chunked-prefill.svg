@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" role="img" aria-labelledby="title desc">
+  <title id="title">Chunked prefill 让长 prompt 分三轮推进，已有 Decode 每轮继续</title>
+  <desc id="desc">每轮token预算为8，A和B每轮各处理一个Decode token。请求C的18个prompt token分为1到6、7到12、13到18三块。A和B三轮都能推进，C在第三轮完成Prefill。横轴为迭代，不表示等长耗时。</desc>
+  <style>
+    svg { --bg:#fff; --fg:#172332; --muted:#4b5c6d; --grid:#cbd5df; --d:#d4edf5; --p:#e4ddf3; }
+    @media(prefers-color-scheme:dark) { svg { --bg:#17202a; --fg:#edf3f8; --muted:#b6c4d0; --grid:#465461; --d:#234b5d; --p:#413651; } }
+    text { font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif; fill:var(--fg); font-size:22px; }
+    .small { font-size:18px; fill:var(--muted); }
+    .decode { fill:var(--d); } .prefill { fill:var(--p); }
+    .cell { rx:6; }
+  </style>
+  <rect width="1000" height="470" rx="8" fill="var(--bg)"/>
+  <text x="30" y="42" style="font-size:26px;font-weight:600">Chunked prefill：让长 prompt 分轮推进</text>
+  <text x="30" y="75" class="small">每轮预算 8 token = 2 个 Decode token + 6 个 Prefill token</text>
+  <text x="330" y="123" text-anchor="middle">第 1 轮</text><text x="585" y="123" text-anchor="middle">第 2 轮</text><text x="840" y="123" text-anchor="middle">第 3 轮</text>
+  <text x="30" y="183">A：Decode</text><text x="30" y="253">B：Decode</text><text x="30" y="323">C：Prefill</text>
+  <rect class="decode cell" x="215" y="145" width="230" height="56"/><rect class="decode cell" x="470" y="145" width="230" height="56"/><rect class="decode cell" x="725" y="145" width="230" height="56"/>
+  <rect class="decode cell" x="215" y="215" width="230" height="56"/><rect class="decode cell" x="470" y="215" width="230" height="56"/><rect class="decode cell" x="725" y="215" width="230" height="56"/>
+  <rect class="prefill cell" x="215" y="285" width="230" height="56"/><rect class="prefill cell" x="470" y="285" width="230" height="56"/><rect class="prefill cell" x="725" y="285" width="230" height="56"/>
+  <text x="330" y="182" text-anchor="middle">处理 1 token</text><text x="585" y="182" text-anchor="middle">处理 1 token</text><text x="840" y="182" text-anchor="middle">处理 1 token</text>
+  <text x="330" y="252" text-anchor="middle">处理 1 token</text><text x="585" y="252" text-anchor="middle">处理 1 token</text><text x="840" y="252" text-anchor="middle">处理 1 token</text>
+  <text x="330" y="322" text-anchor="middle">Prompt 1–6</text><text x="585" y="322" text-anchor="middle">Prompt 7–12</text><text x="840" y="322" text-anchor="middle">Prompt 13–18</text>
+  <path d="M215 370H955" stroke="var(--grid)"/><text x="330" y="399" class="small" text-anchor="middle">C 累计 6 / 18</text><text x="585" y="399" class="small" text-anchor="middle">C 累计 12 / 18</text><text x="840" y="399" class="small" text-anchor="middle">C 完成：首 token</text>
+  <text x="30" y="447" class="small">历史 KV 跨轮保留；后块仍关注前块。横轴是迭代，不代表每轮耗时相同。</text>
+</svg>

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1490" viewBox="0 0 1800 1490" role="img" aria-labelledby="title desc">
+  <title id="title">Qwen 3.5、GLM 5.3 与 GLM 5.3-Flash 的 KV Cache 初始化版本对照</title>
+  <desc id="desc">对比六种标准版或旧版实现从 cache specs、布局与分组到物理分配和 block 地址计算的差异。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#43627e"/>
+    </marker>
+    <style>
+      .title{font:500 30px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#18324a}
+      .subtitle{font:400 17px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#597084}
+      .flow{font:500 17px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#264660}
+      .head{font:500 18px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#24425b}
+      .row-title{font:500 22px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#18324a}
+      .badge{font:500 15px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif}
+      .body{font:400 17px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#334f66}
+      .mono{font:400 16px Consolas,'Cascadia Mono',monospace;fill:#294860}
+      .note{font:400 16px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#5c7183}
+      .divider{stroke:#cad5de;stroke-width:1}
+      .call{fill:none;stroke:#43627e;stroke-width:2.5;marker-end:url(#arrow)}
+      .serial{fill:none;stroke:#7a8d9e;stroke-width:2;stroke-dasharray:8 7;marker-end:url(#arrow)}
+    </style>
+  </defs>
+
+  <rect width="1800" height="1490" fill="#ffffff"/>
+  <text x="40" y="50" class="title">KV Cache 初始化：六种模型 / 版本静态对照</text>
+  <text x="40" y="82" class="subtitle">适合直接嵌入 GitHub Markdown；交互版用于逐步查看每个函数的产物。</text>
+
+  <g transform="translate(40 112)">
+    <rect x="0" y="0" width="250" height="58" rx="8" fill="#eef4f8" stroke="#9eb3c3"/>
+    <text x="125" y="35" text-anchor="middle" class="flow">模型 / cache 参数</text>
+    <path class="call" d="M250 29 H300"/>
+    <rect x="300" y="0" width="250" height="58" rx="8" fill="#eef4f8" stroke="#9eb3c3"/>
+    <text x="425" y="35" text-anchor="middle" class="flow">get_kv_cache_specs()</text>
+    <path class="serial" d="M550 29 H600"/>
+    <rect x="600" y="0" width="250" height="58" rx="8" fill="#eef4f8" stroke="#9eb3c3"/>
+    <text x="725" y="35" text-anchor="middle" class="flow">layout / groups</text>
+    <path class="serial" d="M850 29 H900"/>
+    <rect x="900" y="0" width="250" height="58" rx="8" fill="#eef4f8" stroke="#9eb3c3"/>
+    <text x="1025" y="35" text-anchor="middle" class="flow">KVCacheConfig</text>
+    <path class="call" d="M1150 29 H1200"/>
+    <rect x="1200" y="0" width="250" height="58" rx="8" fill="#eef4f8" stroke="#9eb3c3"/>
+    <text x="1325" y="35" text-anchor="middle" class="flow">Worker allocation</text>
+    <path class="serial" d="M1450 29 H1500"/>
+    <rect x="1500" y="0" width="220" height="58" rx="8" fill="#eef4f8" stroke="#9eb3c3"/>
+    <text x="1610" y="35" text-anchor="middle" class="flow">reshape / bind</text>
+  </g>
+
+  <g transform="translate(40 205)">
+    <line x1="0" y1="54" x2="1720" y2="54" class="divider"/>
+    <text x="125" y="36" text-anchor="middle" class="head">模型与版本</text>
+    <text x="420" y="36" text-anchor="middle" class="head">cache specs 产物</text>
+    <text x="780" y="36" text-anchor="middle" class="head">布局与配置产物</text>
+    <text x="1160" y="36" text-anchor="middle" class="head">Worker 物理产物</text>
+    <text x="1535" y="36" text-anchor="middle" class="head">怎样找到“某层的第 b 个 block”</text>
+  </g>
+
+  <!-- Qwen 3.5 standard -->
+  <g transform="translate(40 270)">
+    <rect x="0" y="0" width="1720" height="170" rx="12" fill="#f7fafc" stroke="#c6d3dd"/>
+    <rect x="0" y="0" width="12" height="170" rx="6" fill="#3d74a6"/>
+    <line x1="270" y1="18" x2="270" y2="152" class="divider"/><line x1="610" y1="18" x2="610" y2="152" class="divider"/><line x1="970" y1="18" x2="970" y2="152" class="divider"/><line x1="1360" y1="18" x2="1360" y2="152" class="divider"/>
+    <text x="28" y="45" class="row-title">Qwen 3.5</text><text x="28" y="76" class="badge" fill="#2f6798">标准版</text>
+    <text x="292" y="39" class="body"><tspan x="292" dy="0">40 entries</tspan><tspan x="292" dy="27">30 GDN + 10 Full Attention</tspan><tspan x="292" dy="27">GDN page 对齐到 P</tspan></text>
+    <text x="632" y="39" class="body"><tspan x="632" dy="0">resolved layout：LBNHC</tspan><tspan x="632" dy="27">4 groups / 4 个标准布局项</tspan><tspan x="632" dy="27">共同覆盖同一 backing</tspan></text>
+    <text x="992" y="39" class="body"><tspan x="992" dy="0">1 backing allocation</tspan><tspan x="992" dy="27">10 个 offset rows</tspan><tspan x="992" dy="27">40 raw views；bind 后 70 views</tspan></text>
+    <text x="1382" y="32" class="body"><tspan x="1382">① 先找到 backing 中第 i 条 row</tspan><tspan x="1382" dy="28">② row 起点 = base + i×NB×P</tspan><tspan x="1382" dy="28">③ 在该 row 内向后移动 b 个 page</tspan><tspan x="1382" dy="28" class="mono">结果 = row 起点 + b×P</tspan></text>
+  </g>
+
+  <!-- Qwen 3.5 legacy -->
+  <g transform="translate(40 452)">
+    <rect x="0" y="0" width="1720" height="170" rx="12" fill="#fffaf5" stroke="#dec9b5"/>
+    <rect x="0" y="0" width="12" height="170" rx="6" fill="#b56d32"/>
+    <line x1="270" y1="18" x2="270" y2="152" class="divider"/><line x1="610" y1="18" x2="610" y2="152" class="divider"/><line x1="970" y1="18" x2="970" y2="152" class="divider"/><line x1="1360" y1="18" x2="1360" y2="152" class="divider"/>
+    <text x="28" y="45" class="row-title">Qwen 3.5</text><text x="28" y="76" class="badge" fill="#a25d27">V0.23.0</text>
+    <text x="292" y="39" class="body"><tspan x="292" dy="0">40 entries</tspan><tspan x="292" dy="27">30 GDN + 10 Full Attention</tspan><tspan x="292" dy="27">cache 需求与标准版相同</tspan></text>
+    <text x="632" y="39" class="body"><tspan x="632" dy="0">无全模型 layout 解析</tspan><tspan x="632" dy="27">4 groups / 10 shared_by 配置项</tspan><tspan x="632" dy="27">每项包含同一 slot 的 4 个名字</tspan></text>
+    <text x="992" y="39" class="body"><tspan x="992" dy="0">10 个独立 allocations</tspan><tspan x="992" dy="27">10 个 storage_base[i]</tspan><tspan x="992" dy="27">40 raw views；bind 后 70 views</tspan></text>
+    <text x="1382" y="32" class="body"><tspan x="1382">① 先选择第 i 条独立 raw allocation</tspan><tspan x="1382" dy="28">② 它自己的起点记为 A[i]</tspan><tspan x="1382" dy="28">③ 在这块 allocation 内移动 b 个 page</tspan><tspan x="1382" dy="28" class="mono">结果 = A[i] + b×P</tspan></text>
+  </g>
+
+  <!-- GLM 5.3 standard -->
+  <g transform="translate(40 634)">
+    <rect x="0" y="0" width="1720" height="170" rx="12" fill="#f7fafc" stroke="#c6d3dd"/>
+    <rect x="0" y="0" width="12" height="170" rx="6" fill="#3d74a6"/>
+    <line x1="270" y1="18" x2="270" y2="152" class="divider"/><line x1="610" y1="18" x2="610" y2="152" class="divider"/><line x1="970" y1="18" x2="970" y2="152" class="divider"/><line x1="1360" y1="18" x2="1360" y2="152" class="divider"/>
+    <text x="28" y="45" class="row-title">GLM 5.3</text><text x="28" y="76" class="badge" fill="#2f6798">标准版</text>
+    <text x="292" y="39" class="body"><tspan x="292" dy="0">99 entries</tspan><tspan x="292" dy="27">78 MLA main + 21 full indexer</tspan><tspan x="292" dy="27">57 shared 层不新增 indexer cache</tspan></text>
+    <text x="632" y="39" class="body"><tspan x="632" dy="0">resolved layout：LBNHC</tspan><tspan x="632" dy="27">1 group / MLA 与 indexer 两类布局</tspan><tspan x="632" dy="27">每个 view 有独立 offset / stride</tspan></text>
+    <text x="992" y="39" class="body"><tspan x="992" dy="0">1 backing allocation</tspan><tspan x="992" dy="27">78 MLA + 21 indexer ranges</tspan><tspan x="992" dy="27">共 99 raw views</tspan></text>
+    <text x="1382" y="32" class="body"><tspan x="1382">① 读取第 l 个 cache view 的 offset[l]</tspan><tspan x="1382" dy="28">② view 起点 = base + offset[l]</tspan><tspan x="1382" dy="28">③ 按该 view 的 block_stride 前进 b 次</tspan><tspan x="1382" dy="28" class="mono">结果 = view 起点 + b×block_stride[l]</tspan></text>
+  </g>
+
+  <!-- GLM 5.3 legacy -->
+  <g transform="translate(40 816)">
+    <rect x="0" y="0" width="1720" height="170" rx="12" fill="#fffaf5" stroke="#dec9b5"/>
+    <rect x="0" y="0" width="12" height="170" rx="6" fill="#b56d32"/>
+    <line x1="270" y1="18" x2="270" y2="152" class="divider"/><line x1="610" y1="18" x2="610" y2="152" class="divider"/><line x1="970" y1="18" x2="970" y2="152" class="divider"/><line x1="1360" y1="18" x2="1360" y2="152" class="divider"/>
+    <text x="28" y="45" class="row-title">GLM 5.3</text><text x="28" y="76" class="badge" fill="#a25d27">V0.23.0</text>
+    <text x="292" y="39" class="body"><tspan x="292" dy="0">99 entries</tspan><tspan x="292" dy="27">78 MLA main + 21 full indexer</tspan><tspan x="292" dy="27">模型 cache 需求不变</tspan></text>
+    <text x="632" y="39" class="body"><tspan x="632" dy="0">无全模型 layout 解析</tspan><tspan x="632" dy="27">1 group / 99 legacy 配置项</tspan><tspan x="632" dy="27">shared_by 通常只有一个名字</tspan></text>
+    <text x="992" y="39" class="body"><tspan x="992" dy="0">99 个独立 allocations</tspan><tspan x="992" dy="27">78 MLA raw + 21 indexer raw</tspan><tspan x="992" dy="27">共 99 个 storage bases</tspan></text>
+    <text x="1382" y="32" class="body"><tspan x="1382">① MLA 第 l 层选择 A_mla[l]</tspan><tspan x="1382" dy="28">② Indexer 第 j 个选择 A_idx[j]</tspan><tspan x="1382" dy="28">③ 在选中的 allocation 内移动 b 个 page</tspan><tspan x="1382" dy="28" class="mono">结果 = A_type + b×P_type</tspan></text>
+  </g>
+
+  <!-- GLM 5.3-Flash standard -->
+  <g transform="translate(40 998)">
+    <rect x="0" y="0" width="1720" height="170" rx="12" fill="#f7fafc" stroke="#c6d3dd"/>
+    <rect x="0" y="0" width="12" height="170" rx="6" fill="#3d74a6"/>
+    <line x1="270" y1="18" x2="270" y2="152" class="divider"/><line x1="610" y1="18" x2="610" y2="152" class="divider"/><line x1="970" y1="18" x2="970" y2="152" class="divider"/><line x1="1360" y1="18" x2="1360" y2="152" class="divider"/>
+    <text x="28" y="45" class="row-title">GLM 5.3-Flash</text><text x="28" y="76" class="badge" fill="#2f6798">标准版</text>
+    <text x="292" y="39" class="body"><tspan x="292" dy="0">67 entries / 45 模型层</tspan><tspan x="292" dy="27">34 KDA + 11 MLA + 11 indexer</tspan><tspan x="292" dy="27">+ 11 tail states</tspan></text>
+    <text x="632" y="39" class="body"><tspan x="632" dy="0">显式标准 offset / stride</tspan><tspan x="632" dy="27">6 groups</tspan><tspan x="632" dy="27">KDA↔MLA、tail↔indexer alias</tspan></text>
+    <text x="992" y="39" class="body"><tspan x="992" dy="0">1 backing allocation</tspan><tspan x="992" dy="27">11 Pm + 11 Pi = 22 ranges</tspan><tspan x="992" dy="27">67 raw views</tspan></text>
+    <text x="1382" y="32" class="body"><tspan x="1382">① 先按 cache 类型选择 main 或 aux 区</tspan><tspan x="1382" dy="28">② 再读取第 i 个区段的显式 offset</tspan><tspan x="1382" dy="28">③ 在区段内向后移动 b 个 page</tspan><tspan x="1382" dy="28" class="mono">结果 = base + offset[i] + b×Pm/Pi</tspan></text>
+  </g>
+
+  <!-- GLM 5.3-Flash image -->
+  <g transform="translate(40 1180)">
+    <rect x="0" y="0" width="1720" height="170" rx="12" fill="#fffaf5" stroke="#dec9b5"/>
+    <rect x="0" y="0" width="12" height="170" rx="6" fill="#b56d32"/>
+    <line x1="270" y1="18" x2="270" y2="152" class="divider"/><line x1="610" y1="18" x2="610" y2="152" class="divider"/><line x1="970" y1="18" x2="970" y2="152" class="divider"/><line x1="1360" y1="18" x2="1360" y2="152" class="divider"/>
+    <text x="28" y="45" class="row-title">GLM 5.3-Flash</text><text x="28" y="76" class="badge" fill="#a25d27">镜像版</text>
+    <text x="292" y="39" class="body"><tspan x="292" dy="0">67 cache names / 45 模型层</tspan><tspan x="292" dy="27">34 KDA + 11 MLA + 11 indexer</tspan><tspan x="292" dy="27">+ 11 tail states</tspan></text>
+    <text x="632" y="39" class="body"><tspan x="632" dy="0">无标准 layout；专用 page-major</tspan><tspan x="632" dy="27">5 groups</tspan><tspan x="632" dy="27">Pmain / Psmall + shared_by</tspan></text>
+    <text x="992" y="39" class="body"><tspan x="992" dy="0">22 个独立 allocations</tspan><tspan x="992" dy="27">11 main slots + 11 small slots</tspan><tspan x="992" dy="27">67 raw / 101 component views</tspan></text>
+    <text x="1382" y="32" class="body"><tspan x="1382">① 先选第 s 条独立 allocation：A_s</tspan><tspan x="1382" dy="28">② 在其中向后移动 b 个 P_s</tspan><tspan x="1382" dy="28">③ KDA 组件再加 page 内偏移 δ</tspan><tspan x="1382" dy="28" class="mono">结果 = A_s + b×P_s + δ</tspan></text>
+  </g>
+
+  <g transform="translate(40 1380)">
+    <rect x="0" y="0" width="18" height="18" rx="3" fill="#3d74a6"/><text x="28" y="15" class="note">标准化布局：统一 backing，可用显式 offset / stride 定位</text>
+    <rect x="620" y="0" width="18" height="18" rx="3" fill="#b56d32"/><text x="648" y="15" class="note">旧版 / 镜像布局：多条独立 allocation，各自拥有 storage base</text>
+    <text x="0" y="50" class="note">统一读法：先确定属于哪块 allocation / backing 内哪个 row 或 view，再在其中按 page（block stride）向后移动 b 次；δ 只表示同一 page 内的组件偏移。</text>
+  </g>
+</svg>

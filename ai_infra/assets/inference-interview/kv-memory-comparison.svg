@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="492" viewBox="0 0 1000 492" role="img" aria-labelledby="title desc">
+  <title id="title">同等教学参数下，五种缓存方案的 KV 有效负载</title>
+  <desc id="desc">单请求32768 token，32层，32个Query头，head dimension128。MHA BF16为16 GiB，GQA八KV头BF16为4 GiB，MQA为0.5 GiB，MLA latent512加RoPE64为1.125 GiB，GQA八KV头FP8为2 GiB。不含scale、padding、额外状态、TP复制及权重。</desc>
+  <style>
+    svg { --bg:#ffffff; --fg:#172332; --muted:#4b5c6d; --grid:#ced7df; --bar:#26769b; --alt:#8170ae; }
+    @media (prefers-color-scheme:dark) { svg { --bg:#17202a; --fg:#edf3f8; --muted:#b6c4d0; --grid:#465461; --bar:#75c4e5; --alt:#bbabe6; } }
+    text { font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif; fill:var(--fg); font-size:21px; }
+    .note { font-size:18px; fill:var(--muted); }
+    .grid { stroke:var(--grid); stroke-width:1; }
+    .bar { fill:var(--bar); }
+  </style>
+  <rect width="1000" height="492" rx="8" fill="var(--bg)"/>
+  <text x="32" y="42" font-weight="600" style="font-size:26px">KV 占用由缓存结构决定，不由参数量直接决定</text>
+  <text class="note" x="32" y="76">统一教学参数：32 层 · 32 Query heads · head_dim 128 · 单请求 32K</text>
+  <path class="grid" d="M270 103V380 M410 103V380 M550 103V380 M690 103V380 M830 103V380"/>
+  <text x="32" y="139">MHA · BF16</text><rect class="bar" x="270" y="112" width="560" height="38"/><text x="846" y="139">16 GiB</text>
+  <text x="32" y="195">GQA 8 heads · BF16</text><rect class="bar" x="270" y="168" width="140" height="38"/><text x="426" y="195">4 GiB</text>
+  <text x="32" y="251">MQA · BF16</text><rect class="bar" x="270" y="224" width="17.5" height="38"/><text x="304" y="251">0.5 GiB</text>
+  <text x="32" y="307">MLA 512+64 · BF16</text><rect class="bar" x="270" y="280" width="39.375" height="38"/><text x="326" y="307">1.125 GiB</text>
+  <text x="32" y="363">GQA 8 heads · FP8</text><rect x="270" y="336" width="70" height="38" fill="var(--alt)"/><text x="356" y="363">2 GiB</text>
+  <text class="note" x="270" y="407" text-anchor="middle">0</text><text class="note" x="410" y="407" text-anchor="middle">4</text><text class="note" x="550" y="407" text-anchor="middle">8</text><text class="note" x="690" y="407" text-anchor="middle">12</text><text class="note" x="830" y="407" text-anchor="middle">16</text>
+  <text class="note" x="908" y="407">GiB</text>
+  <text class="note" x="32" y="445">只对比 KV 有效负载；不代表这些架构的模型质量、计算量或性能等价。</text>
+  <text class="note" x="32" y="474">不含权重、scale、padding、MTP、辅助状态及多卡复制。</text>
+</svg>

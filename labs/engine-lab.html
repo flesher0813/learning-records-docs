@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>引擎对比实验 · vLLM 与 SGLang</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#192f44;font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1280px;margin:auto;padding:18px}nav,footer,.row,.tools,.scale{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,select{font:inherit;color:inherit;border:1px solid #ccd9e3;border-radius:7px;background:white;padding:7px 12px;cursor:pointer}
+button:hover:not(:disabled),select:hover{border-color:#008477}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],#next{background:#116d64;color:white;border-color:#116d64}
+a{color:#006c65;text-decoration:none}a:hover{text-decoration:underline}nav a,.push{margin-left:auto}
+#settings,.track,.lane,footer{background:white;border:1px solid #dfe6ed;border-radius:12px;padding:14px;margin-top:12px}
+#settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+label{font-size:13px;color:#476078}output{float:right;font-weight:bold;color:#0b7169}
+input,select{display:block;width:100%;accent-color:#08796c;margin:8px 0 0}select{padding:3px}
+.row,.scale{justify-content:space-between}.scale{font-size:12px;color:#506479;margin-top:5px}
+#cells{display:flex;gap:2px;height:30px;margin:9px 0 3px}
+#cells button{flex:1;min-width:0;padding:0;border:0;background:#dce5ed;border-radius:3px;font-size:11px}
+#cells .hit{background:#a9e0d7}#cells .picked{background:#ffcf72;outline:2px solid #875119}
+#cells .boundary{margin-left:5px}
+#lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.lane{--ink:#096c63;--wash:#e4f6f0;min-width:0}
+.lane:nth-child(2){--ink:#2b589d;--wash:#e8f0ff}.lane:nth-child(3){--ink:#704390;--wash:#f5edff}
+h2{font-size:17px;color:var(--ink);margin:0}h3{margin:0;font-size:15px}b{font-weight:650}
+.stages{display:flex;gap:4px;margin:12px 0}
+.stages button{flex:1;padding:6px 1px;font-size:12px;white-space:nowrap;border:0;background:#f0f3f6;color:#506479}
+.stages .past{color:var(--ink);background:var(--wash)}.stages .now{background:var(--ink);color:white}
+.result{padding:12px;border-radius:8px;background:var(--wash);overflow-wrap:anywhere}
+.result b{display:block;font:600 18px/1.4 Consolas,system-ui;color:var(--ink);margin-bottom:5px}
+.lane p{margin:10px 0 0;font-size:13px}footer{gap:7px;padding:10px 14px}
+#hint{font-size:13px;color:#486176;margin:10px 2px}#full{display:none}
+@media(max-width:600px){main{padding:10px}button{padding:6px 8px}nav a{margin-left:0}#cells{gap:1px}.track{padding:10px}.push{margin-left:0}footer{position:sticky;bottom:0;z-index:1}#settings{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<nav><button data-mode="schedule">调度流程</button><button data-mode="cache">KV Cache 寻址</button><button data-mode="ucm">UCM 接入</button><a id="article" target="_top">查看对比原文 ↗</a><button id="full">全屏展示</button></nav>
+<div id="settings"></div>
+<div class="track"><div class="row"><h3 id="summary"></h3><span id="focus"></span></div><div id="cells"></div><div class="scale" id="legend"></div></div>
+<div id="lanes" aria-live="polite"></div>
+<footer><button id="prev">上一步</button><button id="next">下一步</button><button id="play">▶ 播放</button><b id="progress"></b><button class="push" id="restart">回到起点</button><button id="reset">恢复示例</button></footer>
+<div id="hint"></div></main>
+<script src="engine-lab.js"></script></html>

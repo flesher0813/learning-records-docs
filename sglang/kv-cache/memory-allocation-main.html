@@ -1,0 +1,6396 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://flesher0813.github.io/learning-records-docs/sglang/kv-cache/memory-allocation-main.html">
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="runtime.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>模型容量与显存计算 - Learning Records</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/handbook.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sglang-mainmlagqamamba-与-deepseek-v4-的内存显存初始化" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../index.html" title="Learning Records" class="md-header__button md-logo" aria-label="Learning Records" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning Records
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              模型容量与显存计算
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  学习指南
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../vllm/index.html" class="md-tabs__link">
+          
+  
+  
+  vLLM
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../index.html" class="md-tabs__link">
+          
+  
+  
+  SGLang
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ucm/index.html" class="md-tabs__link">
+          
+  
+  
+  UCM
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ai-agent/index.html" class="md-tabs__link">
+          
+  
+  
+  AI Agent
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ai-infra/index.html" class="md-tabs__link">
+          
+  
+  
+  AI Infra
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../comparison/index.html" class="md-tabs__link">
+          
+  
+  
+  引擎对比
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../labs/index.html" class="md-tabs__link">
+          
+  
+  
+  交互实验室
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../practice/index.html" class="md-tabs__link">
+          
+  
+  
+  工程实践
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Learning Records" class="md-nav__button md-logo" aria-label="Learning Records" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Learning Records
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    vLLM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM · KV Cache 与模型适配
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 原理与布局
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    KV Cache 原理与布局
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/concepts/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 概念与标准化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/concepts/terminology.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 核心术语与地址口径
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/concepts/layout-standardization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM RFC #42082：KV Cache 布局标准化、实现链路及 UCM 影响
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    初始化与分配
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    初始化与分配
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/initialization/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM 初始化 · 从配置到绑定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/initialization/call-chain.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM V1 KV Cache Initialization Walkthrough
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/initialization/step-products.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM KV Cache 初始化：每一步的产物与模型实例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/initialization/model-walkthroughs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qwen3.5 与 GLM-5.3-Flash：KV Cache 初始化逐步产物
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型实例
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    模型实例
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 模型专题
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2" id="__nav_2_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM KV Cache 模型索引
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM KV Cache 模型索引
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM KV Cache 模型索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2_2" id="__nav_2_4_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_4_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM-5.2 KV Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-2/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-2/vllm-cuda-main.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 在 vLLM 中的 KV Cache 结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2_3" id="__nav_2_4_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_4_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM-5.3 KV Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-3/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-3/kv-cache-layout.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3 KV Cache Layout 标准化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2_4" id="__nav_2_4_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash KV Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_4_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM-5.3-Flash KV Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-3-flash/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash KV Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2_4_2" id="__nav_2_4_2_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash：vLLM CUDA
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_4_2_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM-5.3-Flash：vLLM CUDA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-3-flash/vllm-cuda/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash：vLLM CUDA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-3-flash/vllm-cuda/image-vs-pr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash 在 vLLM 中的 KV Cache 结构及 UCM 适配分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_3" id="__nav_2_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qwen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Qwen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/qwen/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qwen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/qwen/qwen3-5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qwen3.5 KV Cache 索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM-Ascend
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    vLLM-Ascend
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/ascend/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM-Ascend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/ascend/glm-5-2-ascend-0-23-0rc1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 在 vLLM Ascend 0.23.0rc1 中的 KV Cache 结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/ascend/glm-5-2-ascend-main.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 在 vLLM Ascend main 中的 KV Cache 结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 图片与动图索引
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    KV Cache 图片与动图索引
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/images/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 图片与动图索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 动图生成脚本
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    KV Cache 动图生成脚本
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/scripts/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 动图生成脚本
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SGLang
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang 推理流程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scheduler
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scheduler
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scheduler/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scheduler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scheduler/scheduler-flow.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    调度主流程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scheduler/prefill-adder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    预填充准入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scheduler/scheduler-sequence.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    请求时序
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    KV Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang · 启动与缓存对象交接
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型容量与显存计算
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="memory-allocation-main.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型容量与显存计算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-基线范围与先给结论" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 基线、范围与先给结论
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-共同初始化流程预算先于-tensor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 共同初始化流程：预算先于 tensor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 共同初始化流程：预算先于 tensor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-可用显存预算" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 可用显存预算
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-所有模型都有的-request-to-token-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 所有模型都有的 request-to-token table
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-gqa每层独立-kv显存按-token-线性增长" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. GQA：每层独立 K/V，显存按 token 线性增长
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. GQA：每层独立 K/V，显存按 token 线性增长">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-初始化位置和形状" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 初始化位置和形状
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-指针位置直觉" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 指针/位置直觉
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-数值例子" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 数值例子
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-mla每层只有一个-latent-tensorv-是同一行的前缀视图" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. MLA：每层只有一个 latent tensor，V 是同一行的前缀视图
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. MLA：每层只有一个 latent tensor，V 是同一行的前缀视图">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-初始化位置和形状" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 初始化位置和形状
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-指针位置直觉" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 指针/位置直觉
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-数值例子" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 数值例子
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-dsa-不是纯-mla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 DSA 不是纯 MLA
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-mambagdnkda状态随-slotrequest-增长不随历史-token-增长" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Mamba/GDN/KDA：状态随 slot/request 增长，不随历史 token 增长
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Mamba/GDN/KDA：状态随 slot/request 增长，不随历史 token 增长">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-为什么初始化位置不同" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 为什么初始化位置不同
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-默认-state-tensor-形状和公式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 默认 state tensor 形状和公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-qwen3-nextqwen35-式-gdn-数值例子" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Qwen3-Next/Qwen3.5 式 GDN 数值例子
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-speculative-replayssm-的额外-tensor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 speculative / ReplaySSM 的额外 tensor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-enable-unified-memory-的含义" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 --enable-unified-memory 的含义
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-deepseek-v4不是一个-kv-pool而是多级缓存组合" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. DeepSeek V4：不是一个 KV pool，而是多级缓存组合
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. DeepSeek V4：不是一个 KV pool，而是多级缓存组合">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-容量配置与实际对象" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 容量配置与实际对象
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-cuda-默认-packed-kv-形状" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 CUDA 默认 packed KV 形状
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-compressor-state-形状" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 compressor state 形状
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-deepseek-v4-的地址直觉" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 DeepSeek V4 的地址直觉
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-deepseek-v4-的unified-kv不要与-enable-unified-memory-混淆" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 DeepSeek V4 的“unified KV”不要与 --enable-unified-memory 混淆
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-npuascend-的主要差异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 NPU/Ascend 的主要差异
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-四类模型的统一比较" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 四类模型的统一比较
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-后续提问时需要携带的参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 后续提问时需要携带的参数
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="runtime.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    运行时分配与前缀复用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    HiCache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hicache/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hicache/hf3fs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache HF3FS Storage Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hicache/page-buffer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache 页缓冲区与地址计算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unified Radix Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Unified Radix Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unified-radix-cache/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang Unified Radix Cache 集成
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UCM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM · 外部缓存接入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM Connector
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    vLLM Connector
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/vllm-connector/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM Connector · 接入契约与验收
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/vllm-connector/compatibility-matrix.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM KV Cache 兼容矩阵
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    HiCache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/hicache/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/hicache/optimization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM HiCache 性能改进记录
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/hicache/pp-support.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM HiCache 与 SGLang Pipeline Parallelism 支持分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Linker
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    External Linker
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Linker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/page-keys.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linker page keys、存储身份与 v2 兼容性设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/tp-blocks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linker v2 单机 TP 下的 Block ID、MLA 与 KV 头共享
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/tp-topology.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP 拓扑下的写入、读取与 Store 准入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/v2-current.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Store Adapter 实现
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/v2-communication.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linker v2 通信开销与故障路径
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/metrics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM 接入 SGLang metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/v2-block-size-alternatives.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM Store v2 的 FA 与 SWA 槽位放大解决方案对比
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/store-v2-upgrade.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM v2 升级设计与未解决问题
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    历史方案
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    历史方案
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/history/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    历史方案
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/history/integration-options-v1.2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    【历史】UCM 接入 SGLang：实现方案细化与架构评估（v1.2）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/history/linker-v1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    【历史】UCM 通过 External Linker 接入 SGLang L1 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/history/linker-v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    【历史】SGLang 通过 External Linker 接入 UCM Store v2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Agent
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI Agent
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-agent/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Agent 架构学习指南（2026版）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ReAct 精读
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ReAct 精读
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-agent/react/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ReAct 精读 · 五卷阅读路线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-agent/react/volume-01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一卷 · ReAct 与行动反馈
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-agent/react/volume-02.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二卷 · Transformer 与模型能力
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-agent/react/volume-03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第三卷 · 反思与搜索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-agent/react/volume-04.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第四卷 · 规划、多智能体与状态机
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-agent/react/volume-05.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第五卷 · 评测、安全与部署
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拓展阅读
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    拓展阅读
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-agent/topics/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拓展阅读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-agent/topics/01-rag-and-tool-augmented-agents.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 1 · RAG 与方案选择
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-agent/topics/02-tool-use-function-calling-and-mcp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 2 · 工具调用与 MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-agent/topics/03-memory-vector-databases-and-context-engineering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 3 · 记忆与上下文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-agent/topics/04-workflows-agents-and-state-machines.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 4 · 工作流与状态机
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-agent/topics/05-community-study-tips.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 5 · 项目学习方法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI Infra
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-infra/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra · 推理系统基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra 配图
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI Infra 配图
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-infra/assets/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra 配图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2_2" id="__nav_6_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    推理面试配图
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    推理面试配图
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-infra/assets/inference-interview/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    推理面试配图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-infra/compute-and-communication.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算与通信原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-infra/inference-interview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    推理面试与算例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-infra/review-checklist.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra · 复习清单
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    引擎对比
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    引擎对比
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comparison/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM V1 与 SGLang SRT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    配图索引
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    配图索引
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comparison/images/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    配图索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comparison/sglang-vllm-call-paths.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang 与 vLLM V1 的请求调用链
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    交互实验室
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    交互实验室
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    交互实验室
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/engine-comparison.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    引擎对比实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/hicache.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache 预取与请求等待
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/linker.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linker v2 · 单机 TP 图解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/kv-cache.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 布局模拟器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_6" id="__nav_8_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模拟器设计
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    模拟器设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/kv-layout/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM KV Cache Flow Lab 设计文档
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工程实践
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    工程实践
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工程实践
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/design.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    技术方案设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/source.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    源码分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/debug.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    问题排查
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/benchmark.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    性能测试
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/feature-template.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    技术特性写作模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/inventory.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    文档盘点
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_9_8" id="__nav_9_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    暂缓整理的 GLM 材料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    暂缓整理的 GLM 材料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/archive/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    暂缓整理的 GLM 材料
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/archive/glm-5-3-flash-a3-image-analysis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM-Ascend GLM-5.3-Flash A3 镜像实现分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-基线范围与先给结论" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 基线、范围与先给结论
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-共同初始化流程预算先于-tensor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 共同初始化流程：预算先于 tensor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 共同初始化流程：预算先于 tensor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-可用显存预算" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 可用显存预算
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-所有模型都有的-request-to-token-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 所有模型都有的 request-to-token table
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-gqa每层独立-kv显存按-token-线性增长" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. GQA：每层独立 K/V，显存按 token 线性增长
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. GQA：每层独立 K/V，显存按 token 线性增长">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-初始化位置和形状" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 初始化位置和形状
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-指针位置直觉" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 指针/位置直觉
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-数值例子" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 数值例子
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-mla每层只有一个-latent-tensorv-是同一行的前缀视图" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. MLA：每层只有一个 latent tensor，V 是同一行的前缀视图
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. MLA：每层只有一个 latent tensor，V 是同一行的前缀视图">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-初始化位置和形状" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 初始化位置和形状
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-指针位置直觉" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 指针/位置直觉
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-数值例子" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 数值例子
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-dsa-不是纯-mla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 DSA 不是纯 MLA
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-mambagdnkda状态随-slotrequest-增长不随历史-token-增长" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Mamba/GDN/KDA：状态随 slot/request 增长，不随历史 token 增长
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Mamba/GDN/KDA：状态随 slot/request 增长，不随历史 token 增长">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-为什么初始化位置不同" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 为什么初始化位置不同
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-默认-state-tensor-形状和公式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 默认 state tensor 形状和公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-qwen3-nextqwen35-式-gdn-数值例子" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Qwen3-Next/Qwen3.5 式 GDN 数值例子
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-speculative-replayssm-的额外-tensor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 speculative / ReplaySSM 的额外 tensor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-enable-unified-memory-的含义" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 --enable-unified-memory 的含义
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-deepseek-v4不是一个-kv-pool而是多级缓存组合" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. DeepSeek V4：不是一个 KV pool，而是多级缓存组合
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. DeepSeek V4：不是一个 KV pool，而是多级缓存组合">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-容量配置与实际对象" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 容量配置与实际对象
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-cuda-默认-packed-kv-形状" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 CUDA 默认 packed KV 形状
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-compressor-state-形状" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 compressor state 形状
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-deepseek-v4-的地址直觉" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 DeepSeek V4 的地址直觉
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-deepseek-v4-的unified-kv不要与-enable-unified-memory-混淆" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 DeepSeek V4 的“unified KV”不要与 --enable-unified-memory 混淆
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-npuascend-的主要差异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 NPU/Ascend 的主要差异
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-四类模型的统一比较" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 四类模型的统一比较
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-后续提问时需要携带的参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 后续提问时需要携带的参数
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sglang-mainmlagqamamba-与-deepseek-v4-的内存显存初始化">SGLang main：MLA、GQA、Mamba 与 DeepSeek V4 的内存/显存初始化</h1>
+<h2 id="1-基线范围与先给结论">1. 基线、范围与先给结论</h2>
+<ul>
+<li>分析日期：2026-09-08</li>
+<li>SGLang 分支：<code>main</code></li>
+<li>SGLang commit：<a href="https://github.com/sgl-project/sglang/tree/7d2d6624b1ee1c857320f36429758f421ebb4067"><code>7d2d6624b1ee1c857320f36429758f421ebb4067</code></a></li>
+<li>主要分析对象：模型加载完成后、SGLang 为 request table、KV cache 和线性注意力状态池进行的持久显存分配。</li>
+<li>不计入下文主公式：模型权重、CUDA Graph、attention 临时 workspace、通信 buffer、PyTorch allocator 的块级取整。所以下文是 tensor payload（<code>tensor.nbytes</code>）口径，不一定等于 <code>nvidia-smi</code> 中的 reserved memory。</li>
+<li>所有层数、head 数和容量均为<strong>当前 worker / 当前 PP stage / 当前 TP、DCP rank 的本地值</strong>。</li>
+</ul>
+<p>四类 cache 的核心差异如下。</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>容量单位</th>
+<th>实际初始化位置</th>
+<th>主 tensor 形状</th>
+<th>占用随什么增长</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GQA/MHA</td>
+<td>token slot</td>
+<td><code>MHATokenToKVPool._create_buffers_normal()</code></td>
+<td>每层各一个 K 和 V：<code>[T+P, Hkv, D]</code></td>
+<td>token 容量、层数、local KV heads</td>
+</tr>
+<tr>
+<td>MLA</td>
+<td>token slot</td>
+<td><code>MLATokenToKVPool._create_buffers()</code></td>
+<td>每层一个合并 latent：<code>[T+P, 1, Rkv+Dr]</code></td>
+<td>token 容量、层数、latent 宽度</td>
+</tr>
+<tr>
+<td>Mamba/GDN/KDA</td>
+<td>state slot，近似 request 生命周期</td>
+<td>创建 <code>HybridReqToTokenPool</code> 时进入 <code>MambaPool.__init__()</code></td>
+<td>conv：<code>[Lm, K+1, ...conv]</code>；temporal：<code>[Lm, K+1, ...state]</code></td>
+<td>Mamba slot 数、线性层数、状态矩阵大小</td>
+</tr>
+<tr>
+<td>DeepSeek V4</td>
+<td>SWA token/ring、C4 token、C128 token、request state 多种单位</td>
+<td><code>DeepSeekV4TokenToKVPool.__init__()</code></td>
+<td>CUDA 默认是每层二维 packed page；另有 indexer 和 compressor state</td>
+<td>layer ratio、压缩比、并发 request、平台 layout</td>
+</tr>
+</tbody>
+</table>
+<p>其中：</p>
+<ul>
+<li><code>T</code>：attention KV 的 <code>max_total_num_tokens</code>。</li>
+<li><code>P</code>：page size。普通 CUDA pool 会额外保留一个 padded page，所以行数是 <code>T + P</code>。</li>
+<li><code>K</code>：<code>max_mamba_cache_size</code>，是 Mamba state slot 数，不是 token 数。</li>
+<li><code>R</code>：每个 DP worker 的 <code>max_running_requests</code>。</li>
+<li><code>Lm</code>：本 PP stage 上的 Mamba/线性注意力层数。</li>
+<li><code>Hkv</code>：经过 attention TP/DCP 处理后的本地 KV head 数。</li>
+<li><code>Dk</code>、<code>Dv</code>：K/V head dim。</li>
+<li><code>Rkv</code>、<code>Dr</code>：MLA 的 <code>kv_lora_rank</code> 与 <code>qk_rope_head_dim</code>。</li>
+</ul>
+<blockquote>
+<p><strong>最重要的两个结论</strong></p>
+<ol>
+<li>Mamba state 在 request pool 初始化阶段分配，早于普通 attention KV pool；不要只跟踪 <code>_build_token_to_kv_pool()</code>。</li>
+<li>DeepSeek V4 的 <code>full_max_total_num_tokens=T</code> 是各压缩池的容量基准，不表示显存中存在一个 <code>[T, ...]</code> 的“full KV tensor”。</li>
+</ol>
+</blockquote>
+<h2 id="2-共同初始化流程预算先于-tensor">2. 共同初始化流程：预算先于 tensor</h2>
+<pre class="mermaid"><code>flowchart TD
+    A[KVCacheConfigurator.configure] --&gt; B[_resolve_memory_pool_config]
+    B --&gt; C[_profile_available_bytes]
+    C --&gt; D[create_memory_pool_configurator]
+    D --&gt; E[Default / HybridSWA / DSV4 configurator]
+    E --&gt; F[MemoryPoolConfig: token 与 state 容量]
+    F --&gt; G[_derive_pool_sizes]
+    G --&gt; H[_init_pools]
+    H --&gt; I[_build_req_to_token_pool]
+    I --&gt; J[_build_token_to_kv_pool]
+    J --&gt; K[_build_token_to_kv_pool_allocator]</code></pre>
+<p>关键步骤与产物：</p>
+<ol>
+<li><a href="https://github.com/sgl-project/sglang/blob/7d2d6624b1ee1c857320f36429758f421ebb4067/python/sglang/srt/mem_cache/kv_cache_configurator.py#L311"><code>KVCacheConfigurator.configure()</code></a> 是总入口。</li>
+<li><a href="https://github.com/sgl-project/sglang/blob/7d2d6624b1ee1c857320f36429758f421ebb4067/python/sglang/srt/mem_cache/kv_cache_configurator.py#L2087"><code>_profile_available_bytes()</code></a> 先读取当前空闲显存，再扣掉运行时 slack、多模态预留；若是 Mamba hybrid，还会先处理 Mamba state 预算。</li>
+<li><a href="https://github.com/sgl-project/sglang/blob/7d2d6624b1ee1c857320f36429758f421ebb4067/python/sglang/srt/model_executor/pool_configurator.py#L1249"><code>create_memory_pool_configurator()</code></a> 选择容量算法：</li>
+<li>DeepSeek V4 hybrid SWA → <code>DSV4PoolConfigurator</code>；</li>
+<li>其他 hybrid SWA → <code>HybridSWAPoolConfigurator</code>；</li>
+<li>普通 GQA、MLA、Mamba hybrid → <code>DefaultPoolConfigurator</code>。</li>
+<li>容量算法只先产生 <code>MemoryPoolConfig</code>，包含 <code>T</code>、<code>R</code>、SWA/C4/C128/state pool 大小等；此时还没有创建主 KV tensor。</li>
+<li><a href="https://github.com/sgl-project/sglang/blob/7d2d6624b1ee1c857320f36429758f421ebb4067/python/sglang/srt/mem_cache/kv_cache_configurator.py#L435"><code>_init_pools()</code></a> 依次创建 request table、具体 KV/state pool 和 allocator。</li>
+</ol>
+<h3 id="21-可用显存预算">2.1 可用显存预算</h3>
+<p>简化后：</p>
+<div class="highlight"><pre><span></span><code>KV/state 可用预算
+  = 当前空闲显存
+  - pre_model_load_memory × (1 - mem_fraction_static)
+  - 多模态运行时预留
+  - Mamba 固定/推测状态预留（仅 hybrid Mamba）
+</code></pre></div>
+<p>模型权重已经驻留在“当前空闲显存”之前，因此自然被排除在 KV 预算之外。Mamba 的状态以 request/state slot 为单位，必须先从预算中扣除；剩余部分才按 bytes/token 求 attention KV 的 <code>T</code>。</p>
+<h3 id="22-所有模型都有的-request-to-token-table">2.2 所有模型都有的 request-to-token table</h3>
+<p><a href="https://github.com/sgl-project/sglang/blob/7d2d6624b1ee1c857320f36429758f421ebb4067/python/sglang/srt/mem_cache/memory_pool.py#L258"><code>ReqToTokenPool</code></a> 创建：</p>
+<div class="highlight"><pre><span></span><code>req_to_token.shape = [R + 1, max_context_len + extra_context_len]
+dtype              = int32
+payload bytes      = (R + 1) × effective_context_len × 4
+</code></pre></div>
+<p>多出的第 0 行是 CUDA Graph padding 的 dummy sink。它只是“request 的第几个 token 映射到哪个 KV slot”的索引表，不保存 K/V 内容。<code>req_generation</code> 默认在 CPU 上，也不应算进主 KV 显存。</p>
+<h2 id="3-gqa每层独立-kv显存按-token-线性增长">3. GQA：每层独立 K/V，显存按 token 线性增长</h2>
+<h3 id="31-初始化位置和形状">3.1 初始化位置和形状</h3>
+<p>调用路径：</p>
+<div class="highlight"><pre><span></span><code>_build_token_to_kv_pool()
+  → _build_mha_kv_pool()
+    → MHATokenToKVPool.__init__()
+      → _create_buffers_normal()
+</code></pre></div>
+<p>CUDA 默认 NHD layout 在 <a href="https://github.com/sgl-project/sglang/blob/7d2d6624b1ee1c857320f36429758f421ebb4067/python/sglang/srt/mem_cache/memory_pool.py#L2147"><code>MHATokenToKVPool._create_buffers_normal()</code></a> 中分配：</p>
+<div class="highlight"><pre><span></span><code>k_buffer = L 个 tensor，每个 [T + P, Hkv, Dk]
+v_buffer = L 个 tensor，每个 [T + P, Hkv, Dv]
+</code></pre></div>
+<p>总 payload：</p>
+<div class="highlight"><pre><span></span><code>M_GQA = (T + P) × L × Hkv × (Dk + Dv) × bytes(dtype)
+bytes_per_token = L × Hkv × (Dk + Dv) × bytes(dtype)
+</code></pre></div>
+<p><code>Hkv</code> 已经是当前 rank 的本地 KV head 数。GQA 的显存收益来自 <code>Hkv &lt; Hq</code>；公式中不出现 query head 数。</p>
+<p>若启用 HND 或 ROCm vectorized-5D，shape 会改成 page/head 优先形式，但元素总数基本不变：</p>
+<div class="highlight"><pre><span></span><code>HND K: [num_pages, Hkv, P, Dk]
+HND V: [num_pages, Hkv, P, Dv]
+</code></pre></div>
+<h3 id="32-指针位置直觉">3.2 指针/位置直觉</h3>
+<p>普通 CUDA 每层、K/V 各自拥有 tensor：</p>
+<div class="highlight"><pre><span></span><code>第 l 层 K 的第 s 个 token slot
+  = k_buffer[l].base + s × Hkv × Dk × bytes(dtype)
+
+第 l 层 V 的第 s 个 token slot
+  = v_buffer[l].base + s × Hkv × Dv × bytes(dtype)
+</code></pre></div>
+<p>因此默认 pool 是“层之间不同 allocation，层内 token 连续”。</p>
+<h3 id="33-数值例子">3.3 数值例子</h3>
+<p>假设 <code>L=32, Hkv=8, Dk=Dv=128, BF16</code>：</p>
+<div class="highlight"><pre><span></span><code>bytes_per_token = 32 × 8 × (128 + 128) × 2
+                = 131,072 B = 128 KiB
+100,000 token   ≈ 12.21 GiB（未计 padded page）
+</code></pre></div>
+<p>若 TP 后每 rank 只保存 <code>Hkv=1</code>，则每 rank：</p>
+<div class="highlight"><pre><span></span><code>bytes_per_token = 16,384 B
+100,000 token   ≈ 1.53 GiB
+</code></pre></div>
+<p>注意：某些模型在 <code>num_kv_heads &lt; TP</code> 时会复制 KV heads，而不是继续除以 TP；应以 <code>model_config.get_num_kv_heads(attn_tp_size, attn_dcp_size)</code> 的实际结果代入。</p>
+<h2 id="4-mla每层只有一个-latent-tensorv-是同一行的前缀视图">4. MLA：每层只有一个 latent tensor，V 是同一行的前缀视图</h2>
+<h3 id="41-初始化位置和形状">4.1 初始化位置和形状</h3>
+<p>调用路径：</p>
+<div class="highlight"><pre><span></span><code>_build_token_to_kv_pool()
+  → _build_mla_kv_pool()
+    → MLATokenToKVPool.__init__()
+      → _create_buffers()
+</code></pre></div>
+<p><a href="https://github.com/sgl-project/sglang/blob/7d2d6624b1ee1c857320f36429758f421ebb4067/python/sglang/srt/mem_cache/memory_pool.py#L4271"><code>MLATokenToKVPool._create_buffers()</code></a> 为每层创建一个合并 tensor：</p>
+<div class="highlight"><pre><span></span><code>kv_buffer = L 个 tensor
+每个 tensor.shape = [T + P, 1, Rkv + Dr]
+</code></pre></div>
+<p>其中一行排列为：</p>
+<div class="highlight"><pre><span></span><code>[ compressed latent / k-nope: Rkv | k-rope: Dr ]
+</code></pre></div>
+<p><code>get_value_buffer()</code> 只是返回同一行的 <code>[..., :Rkv]</code>；并没有第二个 V allocation。</p>
+<p>总 payload：</p>
+<div class="highlight"><pre><span></span><code>M_MLA = (T + P) × L × (Rkv + Dr) × bytes(dtype)
+bytes_per_token = L × (Rkv + Dr) × bytes(dtype)
+</code></pre></div>
+<p>这也正是 <a href="https://github.com/sgl-project/sglang/blob/7d2d6624b1ee1c857320f36429758f421ebb4067/python/sglang/srt/model_executor/pool_configurator.py#L312"><code>DefaultPoolConfigurator</code></a> 用来反推 <code>T</code> 的普通 MLA 单位成本。</p>
+<h3 id="42-指针位置直觉">4.2 指针/位置直觉</h3>
+<div class="highlight"><pre><span></span><code>第 l 层、第 s 个 token 的合并 latent 行
+  = kv_buffer[l].base + s × (Rkv + Dr) × bytes(dtype)
+</code></pre></div>
+<p>同一层的 nope、rope、value 都从这一行切片，不需要跨 tensor 找另一个 V 指针。</p>
+<h3 id="43-数值例子">4.3 数值例子</h3>
+<p>假设一个 DeepSeek-style MLA 配置在当前 worker 有 <code>L=61, Rkv=512, Dr=64, BF16</code>：</p>
+<div class="highlight"><pre><span></span><code>bytes_per_token = 61 × (512 + 64) × 2
+                = 70,272 B
+100,000 token   ≈ 6.54 GiB（未计 padded page）
+</code></pre></div>
+<p>这比上一个 TP=1 的 GQA 例子小，但不能跨模型只看“MLA/GQA”标签；层数、本地 head 数、dtype 和 DSA indexer 都会改变结论。</p>
+<h3 id="44-dsa-不是纯-mla">4.4 DSA 不是纯 MLA</h3>
+<p>DeepSeek V3.2/GLM DSA 路径使用 <code>DSATokenToKVPool</code>，除 MLA latent 外还分配 index K 与 scale。普通 FP8 indexer 的单位成本为：</p>
+<div class="highlight"><pre><span></span><code>index_head_dim + index_head_dim / 128 × 4 bytes
+</code></pre></div>
+<p>因此 DSA 必须在 MLA 公式上加 indexer；不能拿纯 MLA 的 <code>Rkv+Dr</code> 直接估算。</p>
+<h2 id="5-mambagdnkda状态随-slotrequest-增长不随历史-token-增长">5. Mamba/GDN/KDA：状态随 slot/request 增长，不随历史 token 增长</h2>
+<h3 id="51-为什么初始化位置不同">5.1 为什么初始化位置不同</h3>
+<p>Mamba hybrid 的路径是：</p>
+<div class="highlight"><pre><span></span><code>_init_pools()
+  → _build_req_to_token_pool()
+    → _build_hybrid_req_pool()
+      → HybridReqToTokenPool(...)
+        → MambaPool.__init__()       # 在这里已经分配 state tensor
+
+  → _build_token_to_kv_pool()
+    → HybridLinearKVPool(...)
+      → 创建 full-attention 的 GQA 或 MLA pool
+      → 持有上面已经创建的 mamba_pool
+</code></pre></div>
+<p>对应代码：<a href="https://github.com/sgl-project/sglang/blob/7d2d6624b1ee1c857320f36429758f421ebb4067/python/sglang/srt/mem_cache/kv_cache_configurator.py#L1091"><code>_build_hybrid_req_pool()</code></a>、<a href="https://github.com/sgl-project/sglang/blob/7d2d6624b1ee1c857320f36429758f421ebb4067/python/sglang/srt/mem_cache/memory_pool.py#L381"><code>MambaPool</code></a> 和 <a href="https://github.com/sgl-project/sglang/blob/7d2d6624b1ee1c857320f36429758f421ebb4067/python/sglang/srt/mem_cache/memory_pool.py#L3663"><code>HybridLinearKVPool</code></a>。</p>
+<p>所以 Mamba hybrid 实际有两套不同生命周期的存储：</p>
+<ul>
+<li>full-attention 层：按 token slot 分配的 GQA/MLA KV；</li>
+<li>Mamba/GDN/KDA 层：按 state slot 分配的 recurrent state。</li>
+</ul>
+<h3 id="52-默认-state-tensor-形状和公式">5.2 默认 state tensor 形状和公式</h3>
+<p><a href="https://github.com/sgl-project/sglang/blob/7d2d6624b1ee1c857320f36429758f421ebb4067/python/sglang/srt/mem_cache/memory_pool.py#L503"><code>MambaPool.__init__()</code></a> 分配：</p>
+<div class="highlight"><pre><span></span><code>conv[j].shape = [Lm, K + 1, *conv_shape[j]]
+temporal.shape = [Lm, K + 1, *temporal_shape]
+</code></pre></div>
+<p>其中 <code>+1</code> 是 dummy slot。每个 Mamba slot 的 payload：</p>
+<div class="highlight"><pre><span></span><code>bytes_per_mamba_slot
+  = Lm × (
+      Σ product(conv_shape[j]) × bytes(conv_dtype)
+      + product(temporal_shape) × bytes(ssm_dtype)
+    )
+
+M_persistent_mamba = (K + 1) × bytes_per_mamba_slot
+</code></pre></div>
+<p>默认 dtype 是 conv BF16、temporal/SSM FP32；<code>SGLANG_MAMBA_SSM_DTYPE=bfloat16</code> 会将通常占大头的 temporal state 减半。</p>
+<p>Mamba slot 与 request 不是严格 1:1。当前基础比率是每个运行 request 至少约 3 个 slot；overlap extra buffer、lazy extra buffer、radix checkpoint 和 speculative decode 会进一步改变比率。最终限制为：</p>
+<div class="highlight"><pre><span></span><code>max_running_requests &lt;= max_mamba_cache_size / mamba_slot_ratio
+</code></pre></div>
+<h3 id="53-qwen3-nextqwen35-式-gdn-数值例子">5.3 Qwen3-Next/Qwen3.5 式 GDN 数值例子</h3>
+<p>以下是<strong>用于理解公式的明确假设</strong>：48 层、每 4 层一个 full attention，因此 <code>Lm=36</code>；TP=8；linear key heads=16、value heads=32；key/value dim=128；conv kernel=4；conv BF16、SSM FP32。</p>
+<p>由 <a href="https://github.com/sgl-project/sglang/blob/7d2d6624b1ee1c857320f36429758f421ebb4067/python/sglang/srt/configs/mamba_utils.py#L194"><code>Mamba2StateShape.create()</code></a> 得到：</p>
+<div class="highlight"><pre><span></span><code>conv_shape     = [1024, 3]
+temporal_shape = [4, 128, 128]
+</code></pre></div>
+<p>于是：</p>
+<div class="highlight"><pre><span></span><code>单层单 slot conv     = 1024 × 3 × 2       =   6,144 B
+单层单 slot temporal = 4 × 128 × 128 × 4 = 262,144 B
+36 层单 slot 合计                           = 9,658,368 B ≈ 9.21 MiB
+</code></pre></div>
+<p>若按基础 3 slots/request 粗估，一个并发 request 约锁定 <code>27.63 MiB</code> Mamba state；128 个 request 约为 <code>3.45 GiB</code>。把 SSM 改成 BF16 后，单 slot 约降至 <code>4.71 MiB</code>。</p>
+<p>同一模型的 12 个 full-attention 层仍按 token 计费。若当前 TP rank 的 <code>Hkv=1, Dk=Dv=256, BF16</code>：</p>
+<div class="highlight"><pre><span></span><code>full-attention bytes_per_token = 12 × 1 × (256 + 256) × 2
+                               = 12,288 B
+</code></pre></div>
+<p>这说明 hybrid 模型不能只报“每 token KV 大小”：必须同时报告 token pool 和 request/state pool。</p>
+<h3 id="54-speculative-replayssm-的额外-tensor">5.4 speculative / ReplaySSM 的额外 tensor</h3>
+<p>开启 speculative decode 且未使用 ReplaySSM 时，会额外分配：</p>
+<div class="highlight"><pre><span></span><code>intermediate_ssm:
+  [Lm, R + 1, draft_tokens, *temporal_shape]
+
+intermediate_conv_window:
+  逻辑形状 [Lm, R + 1, draft_tokens, *conv_shape]
+</code></pre></div>
+<p>CUDA 的 conv window 可用重叠 <code>as_strided</code> 物理存储，把窗口轴从 <code>draft × (kernel-1)</code> 降到 <code>draft + kernel - 2</code>；NPU/CPU 或 tree verify 可能保留 dense 形式。ReplaySSM 会跳过占用最大的 <code>intermediate_ssm</code>，但改为分配 d/k/g ring，不能只看到一个 tensor 消失就认为所有 speculative state 都消失。</p>
+<h3 id="55-enable-unified-memory-的含义">5.5 <code>--enable-unified-memory</code> 的含义</h3>
+<p>最新 main 对 hybrid Mamba/SWA 提供实验性 shared backing：<a href="https://github.com/sgl-project/sglang/blob/7d2d6624b1ee1c857320f36429758f421ebb4067/python/sglang/srt/mem_cache/unified_memory_pool.py#L293"><code>UnifiedKVPool</code></a>。</p>
+<div class="highlight"><pre><span></span><code>一个 uint8 _raw backing
+  ├─ full attention 的 per-layer K/V 或 MLA views（按 page 增长）
+  └─ Mamba conv/temporal views（按 state slot 增长）
+</code></pre></div>
+<p>它不是把两类 tensor 变成相同 shape，而是让不同 shape 的 view 共享同一 byte address space，由 multi-ended allocator 保证当前占用区间不重叠。speculative intermediate buffers 仍因 outer size 不同而单独分配。</p>
+<p>限制：该开关当前只支持 hybrid Mamba 和 hybrid SWA；普通纯 GQA/纯 MLA 不走这条路径，DeepSeek V4 也明确排除。</p>
+<h2 id="6-deepseek-v4不是一个-kv-pool而是多级缓存组合">6. DeepSeek V4：不是一个 KV pool，而是多级缓存组合</h2>
+<h3 id="61-容量配置与实际对象">6.1 容量配置与实际对象</h3>
+<p><a href="https://github.com/sgl-project/sglang/blob/7d2d6624b1ee1c857320f36429758f421ebb4067/python/sglang/srt/model_executor/pool_configurator.py#L874"><code>DSV4PoolConfigurator</code></a> 根据 checkpoint 的 <code>compress_ratios</code> 将本 PP stage 的层分成：</p>
+<ul>
+<li><code>L0</code>：ratio 0，只保留近期 SWA；</li>
+<li><code>L4</code>：ratio 4，SWA + C4 压缩 KV + C4 indexer + C4 compressor state；</li>
+<li><code>L128</code>：ratio 128，SWA + C128 压缩 KV + C128 compressor state。</li>
+</ul>
+<p>得到的容量为：</p>
+<div class="highlight"><pre><span></span><code>T_swa  = floor_to_page(T × swa_full_tokens_ratio)   # DeepSeek V4 默认 override 为 0.1
+T_c4   = T / 4                                      # HiSparse 时再除 shrink factor
+T_c128 = T / 128
+</code></pre></div>
+<p><code>T</code> 本身不直接创建 full KV tensor；它是推导三个实际容量的母尺度。</p>
+<p><a href="https://github.com/sgl-project/sglang/blob/7d2d6624b1ee1c857320f36429758f421ebb4067/python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py#L518"><code>DeepSeekV4TokenToKVPool.__init__()</code></a> 创建：</p>
+<div class="highlight"><pre><span></span><code>所有 stage layers: SWA KV pool
+L4 layers:         C4 KV pool + C4 indexer KV pool
+L128 layers:       C128 KV pool
+L4/L128 layers:    attention compressor state
+L4 layers:         indexer compressor state
+</code></pre></div>
+<h3 id="62-cuda-默认-packed-kv-形状">6.2 CUDA 默认 packed KV 形状</h3>
+<p>当前配置维度是 <code>qk_nope_head_dim=448</code>、<code>qk_rope_head_dim=64</code>、<code>index_head_dim=128</code>。默认 CUDA <code>DeepSeekV4SingleKVPool</code> 把每个 KV token 编成：</p>
+<div class="highlight"><pre><span></span><code>448 B FP8 nope + 64 × 2 B BF16 rope + 8 B scale/pad = 584 B/token
+</code></pre></div>
+<p>每层 tensor 不是 <code>[token, 584]</code>，而是：</p>
+<div class="highlight"><pre><span></span><code>[num_pages, padded_bytes_per_page] uint8
+
+num_pages = (pool_size + pool_page_size + 1) // pool_page_size
+          = ceil((pool_size + 1) / pool_page_size)
+padded_bytes_per_page = ceil(pool_page_size × 584 / 576) × 576
+</code></pre></div>
+<p>创建位置：<a href="https://github.com/sgl-project/sglang/blob/7d2d6624b1ee1c857320f36429758f421ebb4067/python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py#L128"><code>DeepSeekV4SingleKVPool.create_buffer()</code></a>。若全局 <code>P=256</code>：</p>
+<table>
+<thead>
+<tr>
+<th>pool</th>
+<th style="text-align: right;">自己的 page size</th>
+<th style="text-align: right;">原始 bytes/page</th>
+<th style="text-align: right;">576 对齐后</th>
+<th style="text-align: right;">有效 bytes/压缩 token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SWA</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">149,504</td>
+<td style="text-align: right;">149,760</td>
+<td style="text-align: right;">585</td>
+</tr>
+<tr>
+<td>C4</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">37,376</td>
+<td style="text-align: right;">37,440</td>
+<td style="text-align: right;">585</td>
+</tr>
+<tr>
+<td>C128</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1,168</td>
+<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">864</td>
+</tr>
+</tbody>
+</table>
+<p>C128 的压缩 token 很少，所以总量仍然小；但若按“584 × C128 token 数”估物理 tensor，会漏掉小 page 带来的约 48% page-padding 开销。</p>
+<p>C4 indexer 每个压缩 token 默认需要：</p>
+<div class="highlight"><pre><span></span><code>128 B FP8 index K + 4 B scale = 132 B
+shape = [num_pages_c4, page_size_c4 × 132] uint8，每个 C4 layer 一个
+</code></pre></div>
+<h3 id="63-compressor-state-形状">6.3 compressor state 形状</h3>
+<p>默认 <code>SGLANG_DSV4_COMPRESS_STATE_DTYPE=float32</code>。每个相关层各自创建一个二维 tensor：</p>
+<div class="highlight"><pre><span></span><code>state.shape = [aligned_state_rows, last_dim]
+</code></pre></div>
+<p>其中：</p>
+<table>
+<thead>
+<tr>
+<th>state</th>
+<th style="text-align: right;">last_dim</th>
+<th style="text-align: right;">FP32 bytes/row/layer</th>
+<th>生命周期/寻址</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C4 attention</td>
+<td style="text-align: right;"><code>4 × 512 = 2048</code></td>
+<td style="text-align: right;">8,192</td>
+<td>默认 CUDA 跟随 SWA 物理页 ring</td>
+</tr>
+<tr>
+<td>C4 indexer</td>
+<td style="text-align: right;"><code>4 × 128 = 512</code></td>
+<td style="text-align: right;">2,048</td>
+<td>默认 CUDA 跟随 SWA 物理页 ring</td>
+</tr>
+<tr>
+<td>C128 offline attention</td>
+<td style="text-align: right;"><code>2 × 512 = 1024</code></td>
+<td style="text-align: right;">4,096</td>
+<td>每 request 一个 128-row ring</td>
+</tr>
+<tr>
+<td>C128 online attention</td>
+<td style="text-align: right;"><code>3 × 512 = 1536</code></td>
+<td style="text-align: right;">6,144</td>
+<td>每 request 一个 online state；实验开关</td>
+</tr>
+</tbody>
+</table>
+<p>实际行数还会加 <code>ring_size + 1</code> 的尾部/dummy，并按 ratio 对齐。C128 offline 的主量级近似：</p>
+<div class="highlight"><pre><span></span><code>Rslots × 128 rows × 4,096 B × L128
+</code></pre></div>
+<p>因此 DeepSeek V4 的 C128 KV 本身虽然因 128:1 压缩很小，C128 request state 却可能随并发数显著增长。容量求解器会先把这部分 fixed bytes 从预算中减掉，再计算 <code>T</code>。</p>
+<h3 id="64-deepseek-v4-的地址直觉">6.4 DeepSeek V4 的地址直觉</h3>
+<p>CUDA packed pool 先把逻辑位置拆成 page 与 page 内 offset：</p>
+<div class="highlight"><pre><span></span><code>page_id = loc // pool_page_size
+in_page = loc % pool_page_size
+</code></pre></div>
+<p>但页内还包含 FP8 nope、BF16 rope 和 scale 的专用 packing，最终地址由 accessor/kernel 计算，不能简单写成 <code>base + loc × 584</code>；page 尾部存在 576-byte alignment padding。</p>
+<p>压缩池使用不同 loc 空间：</p>
+<div class="highlight"><pre><span></span><code>full logical token → SWA ring loc
+full logical token → 每 4 token 产生一个 C4 loc
+full logical token → 每 128 token 产生一个 C128 loc
+request + position → C128 state ring loc
+</code></pre></div>
+<p>这也是 DeepSeek V4 不能用一个普通 <code>PagedTokenToKVPoolAllocator</code> 位置公式完整描述的原因。</p>
+<h3 id="65-deepseek-v4-的unified-kv不要与-enable-unified-memory-混淆">6.5 DeepSeek V4 的“unified KV”不要与 <code>--enable-unified-memory</code> 混淆</h3>
+<p>ROCm 的 <code>SGLANG_HACK_FLASHMLA_BACKEND=unified_kv_triton</code> 路径会让<strong>每一层自己的</strong> SWA 与压缩区共用一个 BF16 tensor：</p>
+<div class="highlight"><pre><span></span><code>unified_kv[layer].shape
+  = [num_req_slots × swa_ring_size + compressed_rows + padding_rows, 512]
+</code></pre></div>
+<p>前半段是 request-scoped SWA ring，后半段是该层的 C4/C128 compressed rows。它仍然是“一层一个 tensor”，并不是所有 DeepSeek V4 层共用一个全局 backing；也不是 generic <code>--enable-unified-memory</code>。</p>
+<h3 id="66-npuascend-的主要差异">6.6 NPU/Ascend 的主要差异</h3>
+<p>NPU 的普通 GQA pool 把所有层放进成块的 page-major tensor：</p>
+<div class="highlight"><pre><span></span><code>K: [L, T/P + 1, P, Hkv, Dk]
+V: [L, T/P + 1, P, Hkv, Dv]
+</code></pre></div>
+<p>总元素数与 CUDA 普通 GQA 基本一致，但 allocation 数量和地址 layout 不同。</p>
+<p>NPU 的普通 MLA 把 latent 与 rope 分开：</p>
+<div class="highlight"><pre><span></span><code>k_buffer: [L, T/P + 1, P, 1, Rkv]
+v_buffer: [L, T/P + 1, P, 1, Dr]
+</code></pre></div>
+<p>两者总宽度仍是 <code>Rkv+Dr</code>，所以非 DSA 的 payload 公式不变；但 pointer 数量与 CUDA 的“每层一个合并 latent tensor”不同。</p>
+<p>DeepSeek V4 NPU 使用 PA_ND：</p>
+<div class="highlight"><pre><span></span><code>[num_pages, kernel_page_size, 1, kv_dim]
+</code></pre></div>
+<ul>
+<li>A3：<code>kv_dim=512, BF16</code>，即约 1,024 B/token，高于 CUDA packed 的 584 B/token；</li>
+<li>A5：nope/rope/scale 打包并按 128 B 对齐，当前参数下 <code>kv_dim=640, FP8</code>，即 640 B/token；</li>
+<li>C4 indexer 除兼容用 packed buffer 外，还额外创建 NPU 专用 K 与 scale tensor，因此不能只套 CUDA indexer 的 132 B/token；</li>
+<li>compressor state 强制 FP32，并以 NPU kernel 需要的三维 page/ring view 暴露。</li>
+</ul>
+<p>对应实现位于 <a href="https://github.com/sgl-project/sglang/blob/7d2d6624b1ee1c857320f36429758f421ebb4067/python/sglang/srt/hardware_backend/npu/dsv4/dsv4_memory_pool.py#L39"><code>dsv4_memory_pool.py</code></a>。</p>
+<h2 id="7-四类模型的统一比较">7. 四类模型的统一比较</h2>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>GQA</th>
+<th>MLA</th>
+<th>Mamba/GDN/KDA</th>
+<th>DeepSeek V4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主要容量单位</td>
+<td>token</td>
+<td>token</td>
+<td>state slot/request</td>
+<td>token + SWA ring + request state</td>
+</tr>
+<tr>
+<td>历史越长是否线性增大</td>
+<td>是</td>
+<td>是</td>
+<td>否，状态大小固定</td>
+<td>SWA 固定窗口；C4/C128 随历史压缩增长</td>
+</tr>
+<tr>
+<td>每层 tensor 数（CUDA 默认）</td>
+<td>2：K、V</td>
+<td>1：latent+rope</td>
+<td>conv 个数 + 1 个 temporal，跨层堆叠</td>
+<td>SWA/C4/C128/indexer/state 多套，按 ratio 出现</td>
+</tr>
+<tr>
+<td>最容易漏算</td>
+<td>V、KV-head replication、量化 scale</td>
+<td>DSA indexer、FP4 scale</td>
+<td><code>K+1</code>、slot/request 比、spec intermediate、ReplaySSM ring</td>
+<td>state fixed bytes、C128 page padding、indexer、平台额外副本</td>
+</tr>
+<tr>
+<td>初始化最早发生处</td>
+<td>token pool</td>
+<td>token pool</td>
+<td>request pool</td>
+<td>专用 DSV4 token/state pool</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-后续提问时需要携带的参数">8. 后续提问时需要携带的参数</h2>
+<p>若要从本说明继续计算某个真实启动命令的精确显存，请提供下列值或完整 server log：</p>
+<div class="highlight"><pre><span></span><code>SGLang commit / 平台（CUDA、ROCm、NPU A3/A5）
+model config：层类型列表、compress_ratios、head dims、KV heads
+TP / PP / DP / DCP
+kv_cache_dtype、mamba conv/ssm dtype
+page_size、max_total_tokens、max_running_requests、max_mamba_cache_size
+mem_fraction_static、mamba_full_memory_ratio、swa_full_tokens_ratio
+是否 speculative decode、draft tokens、ReplaySSM
+是否 enable_unified_memory / page-major / HiSparse / online C128
+</code></pre></div>
+<p>建议优先从启动日志记录这几行：<code>Memory pool end</code>、<code>Mamba Cache is allocated</code>、<code>DSV4 pool sizes</code>、<code>DSV4 memory calculation</code>、各 pool 的 allocation log。这样可以同时核对“求解器估算”和“实际 tensor.nbytes”，及时发现 page padding、量化 scale 或平台专用副本造成的差额。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="index.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: SGLang · 启动与缓存对象交接">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                SGLang · 启动与缓存对象交接
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="runtime.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 运行时分配与前缀复用">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                运行时分配与前缀复用
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "navigation.top", "navigation.tabs", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/viewer.js"></script>
+      
+    
+  </body>
+</html>

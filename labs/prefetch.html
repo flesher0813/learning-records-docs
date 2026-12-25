@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HiCache 预取与请求等待</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#192e40;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:980px;margin:auto;padding:32px 20px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(25px,4vw,36px)}h2{font-size:19px}small,footer{color:#506478}section{background:white;border:1px solid #dbe3ea;border-radius:14px;padding:22px;margin:18px 0}label{display:block;font-weight:600}select{display:block;width:100%;font:inherit;background:white;color:inherit;border:1px solid #a9bac9;padding:8px;border-radius:7px;margin-top:6px}.controls,.states{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.track{height:45px;display:flex;border-radius:7px;overflow:hidden;margin:4px 0 10px}.track span{display:grid;place-items:center;font-weight:700;color:#fff}.resident{background:#405c79}.ready{background:#0d746c}.pending{background:repeating-linear-gradient(120deg,#975406 0 9px,#854a07 9px 18px)}.compute{background:#705494}.scale{display:flex;justify-content:space-between;font-size:13px;color:#56677a}.states div{border-left:4px solid #178378;padding-left:14px}.states strong{display:block;font-size:19px;margin:4px 0}.states p{font-size:15px;margin:0}#headline{padding:13px 16px;border-radius:8px;background:#e6f3f1;color:#10574e;font-size:18px;margin-bottom:22px}code{overflow-wrap:anywhere}summary{cursor:pointer;font-weight:bold}footer{font-size:14px;margin-top:20px}input{width:100%;accent-color:#0d746c} @media(max-width:700px){.controls,.states{grid-template-columns:1fr}section{padding:16px}main{padding:20px 12px}.track{font-size:13px}}
+</style>
+<main>
+<small>SGLang · UCM HiCache · PP=1 · 普通 Host Cache</small>
+<h1>预取边界确定后，请求在哪等？</h1>
+<p>32K 输入中，设备和 Host 已覆盖前 8K。Lookup 确认 L3 能恢复到 24K，后台计划读取中间 16K。下面模拟调度器检查请求的这一刻。</p>
+<section>
+<div class="controls">
+<label>预取策略<select id="policy"><option value="wait">wait_complete</option><option value="timeout">timeout · 未到期</option><option value="expired">timeout · 已确认到期</option><option value="best">best_effort</option></select></label>
+<label>HBM 准入预算<select id="memory"><option value="yes">充足</option><option value="no">不足</option></select></label>
+<label>已确认读入 <output id="amount"></output> / 16K<input type="range" id="loaded" min="0" max="16" step="1" value="8"></label>
+</div></section>
+<section aria-live="polite"><h2 id="headline"></h2>
+<div class="states"><div><small>请求</small><strong id="request"></strong><p id="why"></p></div><div><small>后台读取</small><strong id="io"></strong><p id="detail"></p></div><div><small>调度器</small><strong id="action"></strong><p id="next"></p></div></div></section>
+<section><h2>哪些 token 来自缓存？</h2>
+<div class="scale"><span>0</span><span>8K</span><span>16K</span><span>24K</span><span>32K</span></div>
+<div class="track" id="bar"></div>
+<p id="legend"></p><p id="estimate"></p>
+<small>假设纯 Full KV、按页对齐且连续前缀有效。滑块表示已经处理 ACK 的进度。Hybrid 辅助池校验失败时，可用前缀可能更短。</small></section>
+<details><summary>对照源码看三个判断</summary>
+<p><code>_can_terminate_prefetch() == False</code> 表示此刻不能提前结束预取。普通等待路径上，<code>check_prefetch_progress()</code> 返回 False，调度循环执行 <code>continue</code>，继续检查其他请求。</p>
+<p><code>terminate_prefetch()</code> 设置终止标记。已提交的 IO 可能还在执行，相关 Host 页要等安全回收。预取检查通过后还需检查设备预算。</p>
+<small>取自 SGLang 33c3d594 · scheduler.py:5895 · unified_radix_cache.py:3625、3829 · cache_controller.py:1403</small></details>
+<footer>各选项展示独立的调度快照。完成状态假设结果已发布，未模拟排队期间的淘汰和重试。</footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+function render() {
+  const n = Number(byId('loaded').value);
+  const policy = byId('policy').value;
+  const space = byId('memory').value === 'yes';
+  const done = n === 16;
+  const wait = !done && (policy === 'wait' || policy === 'timeout');
+  const stop = !done && !wait;
+  const missing = 16 - n;
+  const compute = stop ? 8 + missing : 8;
+  function show(id, value) { byId(id).textContent = value; }
+  show('amount', n+'K');
+  show('headline',wait?'请求留在等待队列，后台继续预取。':space?'预取检查通过，设备预算允许进入 Prefill。':'预取检查已通过，请求还在等 HBM 空间。');
+  show('request',wait?'等待预取':space?'可进入 Prefill':'等待设备空间');
+  show('why',wait?'本轮跳过此请求。尚未检查 HBM 准入预算。':space?'按需将 Host KV 回载到设备。':'本轮无法分配足够的 KV 空间。');
+  show('io',done?'本轮已完成':wait?'继续读取':'标记提前终止');
+  show('detail',done?'16K 已读入并发布。':wait?'还有 '+missing+'K 等待完成确认。':'停止后续分批读取，已提交的 IO 可能仍在收尾。');
+  show('action',wait?'检查其他请求':space?'准备计算':'后续重新检查');
+  show('next',wait?'下一轮再次检查预取进度。':space?'前缀可用后，计算剩余 '+compute+'K。':'重新匹配缓存。若前缀被淘汰，可能重查 L3。');
+  const parts = [['resident',8,'本地命中'],['ready',n,'已确认预取'],['pending',wait?missing:0,'等待确认'],['compute',compute,'需计算']];
+  const bar = byId('bar');
+  bar.replaceChildren();
+  const labels = [];
+  for (const [kind,size,label] of parts) {
+    if (!size) continue;
+    const segment = document.createElement('span');
+    segment.className = kind;
+    segment.style.width = 100*size/32+'%';
+    segment.textContent = size>=3 ? size+'K' : '';
+    segment.title = label+' '+size+'K';
+    bar.append(segment);
+    labels.push(segment.title);
+  }
+  show('legend',labels.join(' · '));
+  show('estimate',wait?'若剩余读取全部成功，预计只需计算尾部 8K。':'按当前有效前缀，32K − 8K − '+n+'K = '+compute+'K 需要计算。');
+}
+for (const id of ['policy','memory','loaded']) byId(id).addEventListener('input',render);
+render();
+</script></html>

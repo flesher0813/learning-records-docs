@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img"><title>engine-ucm</title>
+<defs><marker id="end" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#60788a"/></marker></defs>
+<rect width="800" height="480" fill="#f7f9fc" rx="15"/><g font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle">
+<text x="144" y="37" font-size="21" font-weight="700" fill="#126459">vLLM · Connector</text>
+<rect x="35.0" y="56" rx="9" width="218.0" height="74" fill="#e3f5f0"/><text x="144" y="85" font-size="20" font-weight="600" fill="#126459">调度侧查询</text><text x="144" y="112" font-size="17" fill="#233b51">计算可复用长度</text>
+<rect x="35.0" y="158" rx="9" width="218.0" height="74" fill="#e3f5f0"/><text x="144" y="187" font-size="20" font-weight="600" fill="#126459">传递 metadata</text><text x="144" y="214" font-size="17" fill="#233b51">指定目标块与传输计划</text>
+<path d="M144 132v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+<rect x="35.0" y="260" rx="9" width="218.0" height="74" fill="#e3f5f0"/><text x="144" y="289" font-size="20" font-weight="600" fill="#126459">Worker 加载</text><text x="144" y="316" font-size="17" fill="#233b51">等待需要的层就绪</text>
+<path d="M144 234v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+<rect x="35.0" y="362" rx="9" width="218.0" height="74" fill="#e3f5f0"/><text x="144" y="391" font-size="20" font-weight="600" fill="#126459">模型消费 KV</text><text x="144" y="418" font-size="17" fill="#233b51">按 layer / block 访问</text>
+<path d="M144 336v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+<text x="400" y="37" font-size="21" font-weight="700" fill="#315a98">SGLang · HiCache</text>
+<rect x="291.0" y="56" rx="9" width="218.0" height="74" fill="#eaf1ff"/><text x="400" y="85" font-size="20" font-weight="600" fill="#315a98">检查设备与主机</text><text x="400" y="112" font-size="17" fill="#233b51">查找 L3 可恢复前缀</text>
+<rect x="291.0" y="158" rx="9" width="218.0" height="74" fill="#eaf1ff"/><text x="400" y="187" font-size="20" font-weight="600" fill="#315a98">预取到 Host</text><text x="400" y="214" font-size="17" fill="#233b51">等待策略决定可用范围</text>
+<path d="M400 132v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+<rect x="291.0" y="260" rx="9" width="218.0" height="74" fill="#eaf1ff"/><text x="400" y="289" font-size="20" font-weight="600" fill="#315a98">Host → 设备</text><text x="400" y="316" font-size="17" fill="#233b51">分配槽位并回载</text>
+<path d="M400 234v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+<rect x="291.0" y="362" rx="9" width="218.0" height="74" fill="#eaf1ff"/><text x="400" y="391" font-size="20" font-weight="600" fill="#315a98">模型消费 KV</text><text x="400" y="418" font-size="17" fill="#233b51">按设备池槽位访问</text>
+<path d="M400 336v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+<text x="656" y="37" font-size="21" font-weight="700" fill="#704895">SGLang · Linker</text>
+<rect x="547.0" y="56" rx="9" width="218.0" height="74" fill="#f3ecfa"/><text x="656" y="85" font-size="20" font-weight="600" fill="#704895">缓存树匹配</text><text x="656" y="112" font-size="17" fill="#233b51">Wrapper 查询外部页</text>
+<rect x="547.0" y="158" rx="9" width="218.0" height="74" fill="#f3ecfa"/><text x="656" y="187" font-size="20" font-weight="600" fill="#704895">准备读窗口</text><text x="656" y="214" font-size="17" fill="#233b51">确定对象片段与目标地址</text>
+<path d="M656 132v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+<rect x="547.0" y="260" rx="9" width="218.0" height="74" fill="#f3ecfa"/><text x="656" y="289" font-size="20" font-weight="600" fill="#704895">Store Worker 传输</text><text x="656" y="316" font-size="17" fill="#233b51">发布本地层就绪信号</text>
+<path d="M656 234v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+<rect x="547.0" y="362" rx="9" width="218.0" height="74" fill="#f3ecfa"/><text x="656" y="391" font-size="20" font-weight="600" fill="#704895">模型消费 KV</text><text x="656" y="418" font-size="17" fill="#233b51">按层等待所需片段</text>
+<path d="M656 336v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+</g></svg>

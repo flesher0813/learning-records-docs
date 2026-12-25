@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img"><title>engine-scheduling</title>
+<defs><marker id="end" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#60788a"/></marker></defs>
+<rect width="800" height="480" fill="#f7f9fc" rx="15"/><g font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle">
+<text x="208" y="37" font-size="21" font-weight="700" fill="#126459">vLLM · 追踪 token 进度</text>
+<rect x="35.0" y="56" rx="9" width="346.0" height="74" fill="#e3f5f0"/><text x="208" y="85" font-size="20" font-weight="600" fill="#126459">检查 running 请求</text><text x="208" y="112" font-size="17" fill="#233b51">计算未完成位置和本轮可用预算</text>
+<rect x="35.0" y="158" rx="9" width="346.0" height="74" fill="#e3f5f0"/><text x="208" y="187" font-size="20" font-weight="600" fill="#126459">尝试接纳 waiting 请求</text><text x="208" y="214" font-size="17" fill="#233b51">查前缀，检查剩余预算与可用块</text>
+<path d="M208 132v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+<rect x="35.0" y="260" rx="9" width="346.0" height="74" fill="#e3f5f0"/><text x="208" y="289" font-size="20" font-weight="600" fill="#126459">输出 SchedulerOutput</text><text x="208" y="316" font-size="17" fill="#233b51">每个请求的 token 数与块映射</text>
+<path d="M208 234v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+<rect x="35.0" y="362" rx="9" width="346.0" height="74" fill="#e3f5f0"/><text x="208" y="391" font-size="20" font-weight="600" fill="#126459">执行并更新请求进度</text><text x="208" y="418" font-size="17" fill="#233b51">完成时释放引用，否则进入下一轮</text>
+<path d="M208 336v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+<path d="M381.0 399h12V93h-10" fill="none" stroke="#60788a" stroke-dasharray="5 3" stroke-width="2" marker-end="url(#end)"/>
+<text x="592" y="37" font-size="21" font-weight="700" fill="#315a98">SGLang · 选择下一批次</text>
+<rect x="419.0" y="56" rx="9" width="346.0" height="74" fill="#eaf1ff"/><text x="592" y="85" font-size="20" font-weight="600" fill="#315a98">整理上轮批次</text><text x="592" y="112" font-size="17" fill="#233b51">将可继续生成的请求并入运行批次</text>
+<rect x="419.0" y="158" rx="9" width="346.0" height="74" fill="#eaf1ff"/><text x="592" y="187" font-size="20" font-weight="600" fill="#315a98">尝试构造 prefill 批次</text><text x="592" y="214" font-size="17" fill="#233b51">前缀匹配，PrefillAdder 检查预算</text>
+<path d="M592 132v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+<rect x="419.0" y="260" rx="9" width="346.0" height="74" fill="#eaf1ff"/><text x="592" y="289" font-size="20" font-weight="600" fill="#315a98">选择 ScheduleBatch</text><text x="592" y="316" font-size="17" fill="#233b51">有新批次则执行，否则推进 decode</text>
+<path d="M592 234v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+<rect x="419.0" y="362" rx="9" width="346.0" height="74" fill="#eaf1ff"/><text x="592" y="391" font-size="20" font-weight="600" fill="#315a98">处理输出并更新前缀树</text><text x="592" y="418" font-size="17" fill="#233b51">结束时回收，否则进入下一轮</text>
+<path d="M592 336v22" stroke="#60788a" stroke-width="2" marker-end="url(#end)"/>
+<path d="M765.0 399h12V93h-10" fill="none" stroke="#60788a" stroke-dasharray="5 3" stroke-width="2" marker-end="url(#end)"/>
+</g></svg>

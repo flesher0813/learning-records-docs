@@ -1,0 +1,10047 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://flesher0813.github.io/learning-records-docs/ai-agent/react/volume-02.html">
+      
+      
+        <link rel="prev" href="volume-01.html">
+      
+      
+        <link rel="next" href="volume-03.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>第二卷 · Transformer 与模型能力 - Learning Records</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/handbook.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#第二卷-transformer-与模型能力" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../index.html" title="Learning Records" class="md-header__button md-logo" aria-label="Learning Records" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning Records
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第二卷 · Transformer 与模型能力
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  学习指南
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../vllm/index.html" class="md-tabs__link">
+          
+  
+  
+  vLLM
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sglang/index.html" class="md-tabs__link">
+          
+  
+  
+  SGLang
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ucm/index.html" class="md-tabs__link">
+          
+  
+  
+  UCM
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../index.html" class="md-tabs__link">
+          
+  
+  
+  AI Agent
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ai-infra/index.html" class="md-tabs__link">
+          
+  
+  
+  AI Infra
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../comparison/index.html" class="md-tabs__link">
+          
+  
+  
+  引擎对比
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../labs/index.html" class="md-tabs__link">
+          
+  
+  
+  交互实验室
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../practice/index.html" class="md-tabs__link">
+          
+  
+  
+  工程实践
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Learning Records" class="md-nav__button md-logo" aria-label="Learning Records" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Learning Records
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    vLLM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM · KV Cache 与模型适配
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 原理与布局
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    KV Cache 原理与布局
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/concepts/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 概念与标准化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/concepts/terminology.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 核心术语与地址口径
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/concepts/layout-standardization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM RFC #42082：KV Cache 布局标准化、实现链路及 UCM 影响
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    初始化与分配
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    初始化与分配
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/initialization/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM 初始化 · 从配置到绑定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/initialization/call-chain.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM V1 KV Cache Initialization Walkthrough
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/initialization/step-products.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM KV Cache 初始化：每一步的产物与模型实例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/initialization/model-walkthroughs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qwen3.5 与 GLM-5.3-Flash：KV Cache 初始化逐步产物
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型实例
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    模型实例
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 模型专题
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2" id="__nav_2_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM KV Cache 模型索引
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM KV Cache 模型索引
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM KV Cache 模型索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2_2" id="__nav_2_4_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_4_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM-5.2 KV Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-2/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-2/vllm-cuda-main.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 在 vLLM 中的 KV Cache 结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2_3" id="__nav_2_4_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_4_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM-5.3 KV Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-3/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-3/kv-cache-layout.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3 KV Cache Layout 标准化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2_4" id="__nav_2_4_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash KV Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_4_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM-5.3-Flash KV Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-3-flash/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash KV Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2_4_2" id="__nav_2_4_2_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash：vLLM CUDA
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_4_2_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM-5.3-Flash：vLLM CUDA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-3-flash/vllm-cuda/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash：vLLM CUDA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-3-flash/vllm-cuda/image-vs-pr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash 在 vLLM 中的 KV Cache 结构及 UCM 适配分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_3" id="__nav_2_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qwen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Qwen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/qwen/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qwen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/qwen/qwen3-5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qwen3.5 KV Cache 索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM-Ascend
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    vLLM-Ascend
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/ascend/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM-Ascend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/ascend/glm-5-2-ascend-0-23-0rc1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 在 vLLM Ascend 0.23.0rc1 中的 KV Cache 结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/ascend/glm-5-2-ascend-main.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 在 vLLM Ascend main 中的 KV Cache 结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 图片与动图索引
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    KV Cache 图片与动图索引
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/images/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 图片与动图索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 动图生成脚本
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    KV Cache 动图生成脚本
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/scripts/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 动图生成脚本
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SGLang
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang 推理流程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scheduler
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scheduler
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/scheduler/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scheduler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/scheduler/scheduler-flow.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    调度主流程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/scheduler/prefill-adder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    预填充准入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/scheduler/scheduler-sequence.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    请求时序
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    KV Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/kv-cache/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang · 启动与缓存对象交接
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/kv-cache/memory-allocation-main.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型容量与显存计算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/kv-cache/runtime.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    运行时分配与前缀复用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    HiCache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/hicache/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/hicache/hf3fs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache HF3FS Storage Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/hicache/page-buffer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache 页缓冲区与地址计算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unified Radix Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Unified Radix Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/unified-radix-cache/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang Unified Radix Cache 集成
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/faq.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UCM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM · 外部缓存接入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM Connector
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    vLLM Connector
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/vllm-connector/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM Connector · 接入契约与验收
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/vllm-connector/compatibility-matrix.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM KV Cache 兼容矩阵
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    HiCache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/hicache/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/hicache/optimization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM HiCache 性能改进记录
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/hicache/pp-support.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM HiCache 与 SGLang Pipeline Parallelism 支持分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Linker
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    External Linker
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Linker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/page-keys.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linker page keys、存储身份与 v2 兼容性设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/tp-blocks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linker v2 单机 TP 下的 Block ID、MLA 与 KV 头共享
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/tp-topology.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP 拓扑下的写入、读取与 Store 准入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/v2-current.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Store Adapter 实现
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/v2-communication.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linker v2 通信开销与故障路径
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/metrics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM 接入 SGLang metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/v2-block-size-alternatives.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM Store v2 的 FA 与 SWA 槽位放大解决方案对比
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/store-v2-upgrade.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM v2 升级设计与未解决问题
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    历史方案
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    历史方案
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/history/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    历史方案
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/history/integration-options-v1.2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    【历史】UCM 接入 SGLang：实现方案细化与架构评估（v1.2）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/history/linker-v1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    【历史】UCM 通过 External Linker 接入 SGLang L1 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/history/linker-v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    【历史】SGLang 通过 External Linker 接入 UCM Store v2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Agent
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI Agent
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Agent 架构学习指南（2026版）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ReAct 精读
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ReAct 精读
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ReAct 精读 · 五卷阅读路线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="volume-01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一卷 · ReAct 与行动反馈
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二卷 · Transformer 与模型能力
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="volume-02.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二卷 · Transformer 与模型能力
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#目录" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#卷首语" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卷首语
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#学习路线图" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        学习路线图
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第一章-为什么-rnn-不够" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第一章 为什么 RNN 不够？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第一章 为什么 RNN 不够？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-nlp-最初的梦想" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 NLP 最初的梦想
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-rnn语言-顺序-记忆" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 RNN：语言 = 顺序 + 记忆
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-长期依赖rnn-的第一道裂缝" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 长期依赖：RNN 的第一道裂缝
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-无法并行rnn-的致命缺陷" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 无法并行：RNN 的致命缺陷
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-全局关系弱语言不只是顺序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 全局关系弱：语言不只是顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-lstm更好的记忆但仍然是记忆" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 LSTM：更好的记忆，但仍然是记忆
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-范式转换从记忆到关系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 范式转换：从记忆到关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#延伸阅读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第二章-attention-到底是什么" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第二章 Attention 到底是什么？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第二章 Attention 到底是什么？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-attention-的直觉把注意力放在重点上" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Attention 的直觉：把注意力放在重点上
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-rnn-与-attention-的根本区别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 RNN 与 Attention 的根本区别
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-attention-最早是怎么出现的" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Attention 最早是怎么出现的？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-self-attention真正改变世界的想法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Self-Attention：真正改变世界的想法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-self-attention-的三大优势" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Self-Attention 的三大优势
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5 Self-Attention 的三大优势">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#251-解决长期依赖" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.1 解决长期依赖
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#252-支持并行计算" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.2 支持并行计算
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#253-全局关系建模" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.3 全局关系建模
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-attention-真的是注意力吗" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Attention 真的是“注意力”吗？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-attention-与-agent-的关系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 Attention 与 Agent 的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#延伸阅读_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第三章-transformer-到底长什么样" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第三章 Transformer 到底长什么样？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第三章 Transformer 到底长什么样？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#31-transformer-的整体结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Transformer 的整体结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-embedding让机器看懂文字" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Embedding：让机器看懂文字
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-positional-encoding把顺序补回来" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Positional Encoding：把顺序补回来
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-self-attention理解关系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Self-Attention：理解关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-multi-head-attention多个视角的小专家" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Multi-Head Attention：多个视角的小专家
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-feed-forward消化信息" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Feed Forward：消化信息
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-layer-n不断深化理解" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Layer × N：不断深化理解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-transformer-与-agent-的联系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Transformer 与 Agent 的联系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#延伸阅读_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第四章-gpt为什么预测下一个词会产生智能" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第四章 GPT：为什么预测下一个词会产生智能？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第四章 GPT：为什么预测下一个词会产生智能？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#41-gpt-的训练目标" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 GPT 的训练目标
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-为什么猜词没有那么简单" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 为什么猜词没有那么简单？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-惊人的链路" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 惊人的链路
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-gpt-的真正老师互联网" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 GPT 的真正老师：互联网
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-gpt-真的是理解吗" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 GPT 真的是“理解”吗？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-gpt-与-agent-的关系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 GPT 与 Agent 的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#延伸阅读_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第五章-scaling-law-与-emergence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第五章 Scaling Law 与 Emergence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第五章 Scaling Law 与 Emergence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#51-scaling-law规模定律" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Scaling Law：规模定律
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-三个决定能力的因素" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 三个决定能力的因素
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2 三个决定能力的因素">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#参数规模" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参数规模
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#数据规模" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数据规模
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#训练算力" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        训练算力
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-emergence最神秘的现象" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Emergence：最神秘的现象
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-为什么会涌现" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 为什么会涌现？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-cot-为什么突然有效" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 CoT 为什么突然有效？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-react-为什么成立" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 ReAct 为什么成立？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-scalingemergence-与-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Scaling、Emergence 与 Agent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#延伸阅读_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第六章-cot推理能力是如何被激活的" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第六章 CoT：推理能力是如何被激活的？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第六章 CoT：推理能力是如何被激活的？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#61-一个奇怪的现象" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 一个奇怪的现象
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-cot-的核心思想" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 CoT 的核心思想
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-cot-真正震撼的地方" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 CoT 真正震撼的地方
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-草稿纸的比喻" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 草稿纸的比喻
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-few-shot-cot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Few-shot CoT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-zero-shot-cot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 Zero-shot CoT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#67-cot-的局限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 CoT 的局限
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.7 CoT 的局限">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#错误传播" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        错误传播
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#不会探索" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不会探索
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#不会行动" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不会行动
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#68-cot-与-react-的关系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8 CoT 与 ReAct 的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#延伸阅读_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第七章-从-cot-到-react" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第七章 从 CoT 到 ReAct
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第七章 从 CoT 到 ReAct">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#71-cot一个优秀的思想家" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 CoT：一个优秀的思想家
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-会思考为什么还不够" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 会思考为什么还不够？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-agent-的真正需求与世界交互" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Agent 的真正需求：与世界交互
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-reactreasoning-acting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 ReAct：Reasoning + Acting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-react-的工作方式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5 ReAct 的工作方式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#76-observationagent-最容易被忽略的部分" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6 Observation：Agent 最容易被忽略的部分
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#77-react-为什么有效" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.7 ReAct 为什么有效？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#78-从-chatbot-到-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.8 从 ChatBot 到 Agent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#延伸阅读_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#卷末总结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卷末总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第二卷核心认知框架" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第二卷核心认知框架
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#衍生阅读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        衍生阅读
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第三卷导读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第三卷导读
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="volume-03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第三卷 · 反思与搜索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="volume-04.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第四卷 · 规划、多智能体与状态机
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="volume-05.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第五卷 · 评测、安全与部署
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拓展阅读
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    拓展阅读
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拓展阅读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/01-rag-and-tool-augmented-agents.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 1 · RAG 与方案选择
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/02-tool-use-function-calling-and-mcp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 2 · 工具调用与 MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/03-memory-vector-databases-and-context-engineering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 3 · 记忆与上下文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/04-workflows-agents-and-state-machines.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 4 · 工作流与状态机
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/05-community-study-tips.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 5 · 项目学习方法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI Infra
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-infra/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra · 推理系统基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra 配图
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI Infra 配图
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-infra/assets/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra 配图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2_2" id="__nav_6_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    推理面试配图
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    推理面试配图
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-infra/assets/inference-interview/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    推理面试配图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-infra/compute-and-communication.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算与通信原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-infra/inference-interview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    推理面试与算例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-infra/review-checklist.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra · 复习清单
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    引擎对比
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    引擎对比
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comparison/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM V1 与 SGLang SRT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    配图索引
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    配图索引
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comparison/images/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    配图索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comparison/sglang-vllm-call-paths.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang 与 vLLM V1 的请求调用链
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    交互实验室
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    交互实验室
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    交互实验室
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/engine-comparison.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    引擎对比实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/hicache.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache 预取与请求等待
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/linker.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linker v2 · 单机 TP 图解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/kv-cache.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 布局模拟器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_6" id="__nav_8_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模拟器设计
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    模拟器设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/kv-layout/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM KV Cache Flow Lab 设计文档
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工程实践
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    工程实践
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工程实践
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/design.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    技术方案设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/source.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    源码分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/debug.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    问题排查
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/benchmark.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    性能测试
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/feature-template.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    技术特性写作模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/inventory.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    文档盘点
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_9_8" id="__nav_9_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    暂缓整理的 GLM 材料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    暂缓整理的 GLM 材料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/archive/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    暂缓整理的 GLM 材料
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/archive/glm-5-3-flash-a3-image-analysis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM-Ascend GLM-5.3-Flash A3 镜像实现分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#目录" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#卷首语" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卷首语
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#学习路线图" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        学习路线图
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第一章-为什么-rnn-不够" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第一章 为什么 RNN 不够？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第一章 为什么 RNN 不够？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-nlp-最初的梦想" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 NLP 最初的梦想
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-rnn语言-顺序-记忆" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 RNN：语言 = 顺序 + 记忆
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-长期依赖rnn-的第一道裂缝" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 长期依赖：RNN 的第一道裂缝
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-无法并行rnn-的致命缺陷" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 无法并行：RNN 的致命缺陷
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-全局关系弱语言不只是顺序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 全局关系弱：语言不只是顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-lstm更好的记忆但仍然是记忆" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 LSTM：更好的记忆，但仍然是记忆
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-范式转换从记忆到关系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 范式转换：从记忆到关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#延伸阅读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第二章-attention-到底是什么" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第二章 Attention 到底是什么？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第二章 Attention 到底是什么？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-attention-的直觉把注意力放在重点上" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Attention 的直觉：把注意力放在重点上
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-rnn-与-attention-的根本区别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 RNN 与 Attention 的根本区别
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-attention-最早是怎么出现的" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Attention 最早是怎么出现的？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-self-attention真正改变世界的想法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Self-Attention：真正改变世界的想法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-self-attention-的三大优势" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Self-Attention 的三大优势
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5 Self-Attention 的三大优势">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#251-解决长期依赖" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.1 解决长期依赖
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#252-支持并行计算" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.2 支持并行计算
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#253-全局关系建模" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.3 全局关系建模
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-attention-真的是注意力吗" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Attention 真的是“注意力”吗？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-attention-与-agent-的关系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 Attention 与 Agent 的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#延伸阅读_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第三章-transformer-到底长什么样" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第三章 Transformer 到底长什么样？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第三章 Transformer 到底长什么样？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#31-transformer-的整体结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Transformer 的整体结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-embedding让机器看懂文字" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Embedding：让机器看懂文字
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-positional-encoding把顺序补回来" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Positional Encoding：把顺序补回来
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-self-attention理解关系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Self-Attention：理解关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-multi-head-attention多个视角的小专家" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Multi-Head Attention：多个视角的小专家
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-feed-forward消化信息" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Feed Forward：消化信息
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-layer-n不断深化理解" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Layer × N：不断深化理解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-transformer-与-agent-的联系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Transformer 与 Agent 的联系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#延伸阅读_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第四章-gpt为什么预测下一个词会产生智能" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第四章 GPT：为什么预测下一个词会产生智能？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第四章 GPT：为什么预测下一个词会产生智能？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#41-gpt-的训练目标" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 GPT 的训练目标
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-为什么猜词没有那么简单" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 为什么猜词没有那么简单？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-惊人的链路" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 惊人的链路
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-gpt-的真正老师互联网" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 GPT 的真正老师：互联网
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-gpt-真的是理解吗" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 GPT 真的是“理解”吗？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-gpt-与-agent-的关系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 GPT 与 Agent 的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#延伸阅读_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第五章-scaling-law-与-emergence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第五章 Scaling Law 与 Emergence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第五章 Scaling Law 与 Emergence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#51-scaling-law规模定律" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Scaling Law：规模定律
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-三个决定能力的因素" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 三个决定能力的因素
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2 三个决定能力的因素">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#参数规模" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参数规模
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#数据规模" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数据规模
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#训练算力" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        训练算力
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-emergence最神秘的现象" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Emergence：最神秘的现象
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-为什么会涌现" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 为什么会涌现？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-cot-为什么突然有效" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 CoT 为什么突然有效？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-react-为什么成立" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 ReAct 为什么成立？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-scalingemergence-与-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Scaling、Emergence 与 Agent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#延伸阅读_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第六章-cot推理能力是如何被激活的" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第六章 CoT：推理能力是如何被激活的？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第六章 CoT：推理能力是如何被激活的？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#61-一个奇怪的现象" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 一个奇怪的现象
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-cot-的核心思想" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 CoT 的核心思想
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-cot-真正震撼的地方" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 CoT 真正震撼的地方
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-草稿纸的比喻" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 草稿纸的比喻
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-few-shot-cot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Few-shot CoT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-zero-shot-cot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 Zero-shot CoT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#67-cot-的局限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 CoT 的局限
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.7 CoT 的局限">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#错误传播" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        错误传播
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#不会探索" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不会探索
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#不会行动" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不会行动
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#68-cot-与-react-的关系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8 CoT 与 ReAct 的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#延伸阅读_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第七章-从-cot-到-react" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第七章 从 CoT 到 ReAct
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第七章 从 CoT 到 ReAct">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#71-cot一个优秀的思想家" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 CoT：一个优秀的思想家
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-会思考为什么还不够" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 会思考为什么还不够？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-agent-的真正需求与世界交互" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Agent 的真正需求：与世界交互
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-reactreasoning-acting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 ReAct：Reasoning + Acting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-react-的工作方式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5 ReAct 的工作方式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#76-observationagent-最容易被忽略的部分" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6 Observation：Agent 最容易被忽略的部分
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#77-react-为什么有效" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.7 ReAct 为什么有效？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#78-从-chatbot-到-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.8 从 ChatBot 到 Agent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#延伸阅读_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#卷末总结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卷末总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第二卷核心认知框架" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第二卷核心认知框架
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#衍生阅读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        衍生阅读
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第三卷导读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第三卷导读
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="第二卷-transformer-与模型能力">第二卷 · Transformer 与模型能力</h1>
+<p>上下文和注意力机制怎样影响模型输出？</p>
+<p><a href="index.html">五卷总纲</a> · <a href="../topics/01-rag-and-tool-augmented-agents.html">配套阅读</a> · <a href="volume-01.html">上一篇</a> · <a href="volume-03.html">下一篇</a></p>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#卷首语">卷首语</a></li>
+<li><a href="#学习路线图">学习路线图</a></li>
+<li><a href="#第一章-为什么-rnn-不够">第一章 为什么 RNN 不够？</a></li>
+<li><a href="#第二章-attention-到底是什么">第二章 Attention 到底是什么？</a></li>
+<li><a href="#第三章-transformer-到底长什么样">第三章 Transformer 到底长什么样？</a></li>
+<li><a href="#第四章-gpt为什么预测下一个词会产生智能">第四章 GPT：为什么预测下一个词会产生智能？</a></li>
+<li><a href="#第五章-scaling-law-与-emergence">第五章 Scaling Law 与 Emergence</a></li>
+<li><a href="#第六章-cot推理能力是如何被激活的">第六章 CoT：推理能力是如何被激活的？</a></li>
+<li><a href="#第七章-从-cot-到-react">第七章 从 CoT 到 ReAct</a></li>
+<li><a href="#卷末总结">卷末总结</a></li>
+<li><a href="#第二卷核心认知框架">第二卷核心认知框架</a></li>
+<li><a href="#第三卷导读">第三卷导读</a></li>
+</ul>
+<p><a id="卷首语"></a></p>
+<h2 id="卷首语">卷首语</h2>
+<p>如果说第一卷《ReAct论文精读》回答的是：</p>
+<blockquote>
+<p>Agent 是什么？</p>
+</blockquote>
+<p>那么第二卷试图回答一个更底层的问题：</p>
+<blockquote>
+<p>Agent 为什么会出现？<br />
+或者更准确地说：Agent 的智力从哪里来？</p>
+</blockquote>
+<p>Agent 并不是凭空诞生的。</p>
+<p>它不是一种新的模型。</p>
+<p>它更像是一棵不断生长的大树。这棵树的根，深深扎在 Transformer 之中。</p>
+<p>Transformer 赋予模型建立关系的能力；GPT 赋予模型理解世界的能力；Scaling 激发出隐藏的推理潜力；CoT 让这种推理显性化；ReAct 则将推理与行动连接起来。</p>
+<p>最终，一个原本只会“预测下一个词”的模型，逐渐演化成了能够执行复杂任务的 Agent。</p>
+<p>因此，本卷并不是一本 Transformer 技术手册。我们不会从矩阵乘法开始，也不会陷入公式推导。本卷真正想回答的是：</p>
+<blockquote>
+<p>为什么 Transformer 最终会演化出 Agent？</p>
+</blockquote>
+<p>当你读完这一卷时，希望你能够真正理解：</p>
+<blockquote>
+<p>Agent 的智力，不是后来人为添加的，而是在 Transformer 的基础上，随着规模增长逐渐涌现，并最终通过 CoT 与 ReAct 被激活出来的。</p>
+</blockquote>
+<hr />
+<p><a id="学习路线图"></a></p>
+<h2 id="学习路线图">学习路线图</h2>
+<p>本卷的学习路径如下：</p>
+<div class="highlight"><pre><span></span><code>RNN
+↓
+Attention
+↓
+Transformer
+↓
+GPT
+↓
+Scaling Law
+↓
+Emergence
+↓
+CoT
+↓
+ReAct
+</code></pre></div>
+<p>如果翻译成人类语言，它其实是在讲述：</p>
+<div class="highlight"><pre><span></span><code>记忆
+↓
+关系
+↓
+理解
+↓
+知识
+↓
+涌现
+↓
+推理
+↓
+行动
+</code></pre></div>
+<p>这就是 Agent 智力诞生的全过程。</p>
+<hr />
+<p><a id="第一章-为什么-rnn-不够"></a></p>
+<h2 id="第一章-为什么-rnn-不够">第一章 为什么 RNN 不够？</h2>
+<h3 id="本章导读">本章导读</h3>
+<p>理解 Transformer 的第一步，不是 Attention。</p>
+<p>而是回答：</p>
+<blockquote>
+<p>Transformer 为什么会出现？</p>
+</blockquote>
+<p>很多人学习 Transformer 时，一上来就看到那张复杂的结构图：</p>
+<div class="highlight"><pre><span></span><code>Input
+↓
+Embedding
+↓
+Positional Encoding
+↓
+Multi-Head Attention
+↓
+Feed Forward
+↓
+Output
+</code></pre></div>
+<p>然后开始背公式。</p>
+<p>但如果不知道 Transformer 想解决什么问题，那么后面的 Self-Attention、Multi-Head Attention、Feed Forward 都会变成孤立的技术名词。</p>
+<p>所以，我们需要先回到 Transformer 之前的时代。</p>
+<p>在 Transformer 出现之前，NLP 的主流想法是：</p>
+<blockquote>
+<p>语言是按顺序出现的，所以机器也应该按顺序理解语言。</p>
+</blockquote>
+<p>这个想法非常自然，也非常像人类阅读。但它最终被证明存在严重限制。</p>
+<hr />
+<h3 id="11-nlp-最初的梦想">1.1 NLP 最初的梦想</h3>
+<p>假设有一句话：</p>
+<div class="highlight"><pre><span></span><code>I love ChatGPT.
+</code></pre></div>
+<p>人类阅读它时，似乎是按顺序读的：</p>
+<div class="highlight"><pre><span></span><code>I
+↓
+love
+↓
+ChatGPT
+</code></pre></div>
+<p>于是研究者产生了一个很自然的想法：</p>
+<blockquote>
+<p>既然人是一个词一个词理解语言的，机器是不是也应该这样做？</p>
+</blockquote>
+<p>这就是 RNN 的起点。</p>
+<p>RNN，全称是 Recurrent Neural Network，循环神经网络。</p>
+<p>它的核心思想是：</p>
+<blockquote>
+<p>一边阅读，一边记忆。</p>
+</blockquote>
+<hr />
+<h3 id="12-rnn语言-顺序-记忆">1.2 RNN：语言 = 顺序 + 记忆</h3>
+<p>RNN 认为：</p>
+<div class="highlight"><pre><span></span><code>语言 = 顺序 + 记忆
+</code></pre></div>
+<p>假设模型维护着一个隐藏状态：</p>
+<div class="highlight"><pre><span></span><code>h₀
+</code></pre></div>
+<p>每读入一个词，就更新一次：</p>
+<div class="highlight"><pre><span></span><code>h₀
+↓
+I
+↓
+h₁
+↓
+love
+↓
+h₂
+↓
+ChatGPT
+↓
+h₃
+</code></pre></div>
+<p>隐藏状态记录的是：</p>
+<blockquote>
+<p>“到目前为止，我已经读到了什么。”</p>
+</blockquote>
+<p>这听起来非常合理。</p>
+<p>比如你读：</p>
+<div class="highlight"><pre><span></span><code>今天下雨了，所以我带了伞。
+</code></pre></div>
+<p>你脑子里大概会不断更新：</p>
+<div class="highlight"><pre><span></span><code>今天
+↓
+下雨
+↓
+需要带伞
+</code></pre></div>
+<p>RNN 的设计者想做的，就是让模型也拥有这种“连续记忆”的能力。</p>
+<p>因此在很长一段时间里，RNN 以及后来的 LSTM、GRU，都是 NLP 的主流架构。</p>
+<p>它们被广泛用于：</p>
+<ul>
+<li>文本分类；</li>
+<li>机器翻译；</li>
+<li>语音识别；</li>
+<li>语言建模；</li>
+<li>序列标注。</li>
+</ul>
+<p>但问题很快出现了。</p>
+<hr />
+<h3 id="13-长期依赖rnn-的第一道裂缝">1.3 长期依赖：RNN 的第一道裂缝</h3>
+<p>来看一句经典例子：</p>
+<div class="highlight"><pre><span></span><code>The animal didn't cross the street because it was too tired.
+</code></pre></div>
+<p>这里的：</p>
+<div class="highlight"><pre><span></span><code>it
+</code></pre></div>
+<p>指的是谁？</p>
+<p>显然是：</p>
+<div class="highlight"><pre><span></span><code>animal
+</code></pre></div>
+<p>而不是：</p>
+<div class="highlight"><pre><span></span><code>street
+</code></pre></div>
+<p>但对 RNN 来说，这并不容易。</p>
+<p>它必须按照顺序处理：</p>
+<div class="highlight"><pre><span></span><code>The
+↓
+animal
+↓
+didn't
+↓
+cross
+↓
+the
+↓
+street
+↓
+because
+↓
+it
+</code></pre></div>
+<p>当模型读到 <code>it</code> 时，它必须依赖当前隐藏状态还记得前面的 <code>animal</code>。</p>
+<p>如果句子更长：</p>
+<div class="highlight"><pre><span></span><code>animal
+↓
+……
+↓
+几十个词
+↓
+……
+↓
+it
+</code></pre></div>
+<p>那么问题就变成：</p>
+<blockquote>
+<p>这么久以前的信息，还能被完整保留下来吗？</p>
+</blockquote>
+<p>事实证明，很难。</p>
+<p>这就是著名的：</p>
+<blockquote>
+<p>Long-Term Dependency（长期依赖）问题。</p>
+</blockquote>
+<p>它不是一个小问题，而是 RNN 架构的根本问题。</p>
+<p>因为 RNN 只能靠隐藏状态不断传递信息，而信息在传递过程中会被压缩、覆盖和遗忘。</p>
+<hr />
+<h3 id="14-无法并行rnn-的致命缺陷">1.4 无法并行：RNN 的致命缺陷</h3>
+<p>RNN 还有一个非常严重的问题：</p>
+<blockquote>
+<p>它必须按顺序计算。</p>
+</blockquote>
+<p>也就是说：</p>
+<div class="highlight"><pre><span></span><code>h₁
+↓
+h₂
+↓
+h₃
+↓
+……
+↓
+hₙ
+</code></pre></div>
+<p>必须先算完 <code>h₁</code>，才能算 <code>h₂</code>；先算完 <code>h₂</code>，才能算 <code>h₃</code>。</p>
+<p>这对 GPU 非常不友好。</p>
+<p>GPU 最擅长的是：</p>
+<blockquote>
+<p>同时计算大量任务。</p>
+</blockquote>
+<p>但 RNN 的计算方式是：</p>
+<blockquote>
+<p>排队。</p>
+</blockquote>
+<p>这意味着：</p>
+<ul>
+<li>序列越长，训练越慢；</li>
+<li>模型越大，效率越差；</li>
+<li>很难利用大规模并行计算；</li>
+<li>扩展到超大模型时会遇到瓶颈。</li>
+</ul>
+<p>这也是 Transformer 能够后来居上的重要原因之一。</p>
+<p>Transformer 不只是更聪明，它还更适合现代硬件。</p>
+<hr />
+<h3 id="15-全局关系弱语言不只是顺序">1.5 全局关系弱：语言不只是顺序</h3>
+<p>还有一个更深层的问题：</p>
+<blockquote>
+<p>语言理解真的主要靠记忆吗？</p>
+</blockquote>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code>The book on the table near the window that John bought yesterday is expensive.
+</code></pre></div>
+<p>真正关键的关系是：</p>
+<div class="highlight"><pre><span></span><code>book ↔ is expensive
+</code></pre></div>
+<p>但在 RNN 中，这种关系需要通过很长的路径传递。</p>
+<p>人类理解句子时，并不只是把词一个个塞进记忆里。很多时候，我们是在建立关系：</p>
+<div class="highlight"><pre><span></span><code>book ↔ is
+book ↔ expensive
+John ↔ bought
+window ↔ table
+</code></pre></div>
+<p>也就是说：</p>
+<blockquote>
+<p>理解语言，本质上可能不是“记住前面发生了什么”，而是“建立词与词之间的关系”。</p>
+</blockquote>
+<p>这就是 Transformer 诞生前最重要的思想转变。</p>
+<hr />
+<h3 id="16-lstm更好的记忆但仍然是记忆">1.6 LSTM：更好的记忆，但仍然是记忆</h3>
+<p>为了解决 RNN 容易遗忘的问题，研究者提出了 LSTM。</p>
+<p>LSTM 引入了三种门控机制：</p>
+<div class="highlight"><pre><span></span><code>遗忘门（Forget Gate）
+输入门（Input Gate）
+输出门（Output Gate）
+</code></pre></div>
+<p>简单理解：</p>
+<blockquote>
+<p>LSTM 给 RNN 加了一个更好的记事本。</p>
+</blockquote>
+<p>重要的信息保留下来；不重要的信息忘掉。</p>
+<p>这确实改善了长期依赖问题，也让 RNN 系列模型在很长时间里保持强大竞争力。</p>
+<p>但 LSTM 并没有改变根本范式。</p>
+<p>它仍然是：</p>
+<div class="highlight"><pre><span></span><code>顺序处理
++
+记忆传递
+</code></pre></div>
+<p>它只是更会记忆，并没有跳出“语言 = 顺序 + 记忆”的框架。</p>
+<hr />
+<h3 id="17-范式转换从记忆到关系">1.7 范式转换：从记忆到关系</h3>
+<p>RNN 的核心是：</p>
+<div class="highlight"><pre><span></span><code>语言 = 顺序 + 记忆
+</code></pre></div>
+<p>但后来研究者逐渐意识到：</p>
+<div class="highlight"><pre><span></span><code>语言 = 关系 + 聚焦
+</code></pre></div>
+<p>模型真正需要的，也许不是把所有东西都记住，而是在需要的时候找到最相关的信息。</p>
+<p>这就是 Attention 的思想。</p>
+<hr />
+<h3 id="本章小结">本章小结</h3>
+<p>本章回答了一个关键问题：</p>
+<blockquote>
+<p>Transformer 为什么会出现？</p>
+</blockquote>
+<p>因为 RNN 虽然直觉上合理，但存在三个根本限制：</p>
+<div class="highlight"><pre><span></span><code>长期依赖困难
++
+无法并行
++
+全局关系建模弱
+</code></pre></div>
+<p>LSTM 改善了记忆，但没有改变范式。</p>
+<p>于是，新的方向出现了：</p>
+<div class="highlight"><pre><span></span><code>RNN：
+语言 = 顺序 + 记忆
+
+↓
+
+LSTM：
+更好的记忆
+
+↓
+
+Attention：
+语言 = 关系 + 聚焦
+</code></pre></div>
+<p>从下一章开始，我们进入整个 Transformer 革命真正的起点：</p>
+<blockquote>
+<p>Attention。</p>
+</blockquote>
+<hr />
+<h3 id="思考题">思考题</h3>
+<ol>
+<li>为什么 RNN 的“顺序处理”看起来合理，却最终成为限制？</li>
+<li>长期依赖问题的本质是什么？</li>
+<li>LSTM 解决了什么？又没有解决什么？</li>
+<li>为什么 GPU 不适合 RNN 的计算方式？</li>
+<li>如果你重新设计 NLP 模型，你会选择“记忆”还是“关系”作为核心？</li>
+</ol>
+<hr />
+<h3 id="延伸阅读">延伸阅读</h3>
+<ul>
+<li>Learning representations by back-propagating errors（1986）</li>
+<li>Long Short-Term Memory（1997）</li>
+<li>Sequence to Sequence Learning with Neural Networks（2014）</li>
+</ul>
+<hr />
+<h3 id="本章对应论文">本章对应论文</h3>
+<ul>
+<li>Recurrent Neural Network 早期工作</li>
+<li>Long Short-Term Memory（1997）</li>
+<li>Sequence to Sequence Learning with Neural Networks（2014）</li>
+</ul>
+<hr />
+<p><a id="第二章-attention-到底是什么"></a></p>
+<h2 id="第二章-attention-到底是什么">第二章 Attention 到底是什么？</h2>
+<h3 id="本章导读_1">本章导读</h3>
+<p>上一章，我们停在了一个非常重要的问题：</p>
+<blockquote>
+<p>如果语言理解不是“记住前面发生了什么”，而是“找到谁和谁有关系”，机器应该怎么做？</p>
+</blockquote>
+<p>这个问题，彻底改变了 NLP 的发展方向。</p>
+<p>如果说：</p>
+<div class="highlight"><pre><span></span><code>RNN 的核心是 Memory（记忆）
+</code></pre></div>
+<p>那么：</p>
+<div class="highlight"><pre><span></span><code>Attention 的核心是 Relation（关系）
+</code></pre></div>
+<p>这不仅改变了 Transformer，也决定了后来 GPT、CoT、ReAct 乃至整个 Agent 世界的诞生方式。</p>
+<p>因为从这一刻开始：</p>
+<blockquote>
+<p>模型不再依赖“记住所有事情”，而是学会“关注最重要的事情”。</p>
+</blockquote>
+<hr />
+<h3 id="21-attention-的直觉把注意力放在重点上">2.1 Attention 的直觉：把注意力放在重点上</h3>
+<p>继续看这句话：</p>
+<div class="highlight"><pre><span></span><code>The animal didn't cross the street because it was too tired.
+</code></pre></div>
+<p>当你读到：</p>
+<div class="highlight"><pre><span></span><code>it
+</code></pre></div>
+<p>的时候，你会做什么？</p>
+<p>你不会重新背诵整句话，而是会快速判断：</p>
+<div class="highlight"><pre><span></span><code>it
+↓
+谁最相关？
+↓
+animal？
+street？
+</code></pre></div>
+<p>然后得出：</p>
+<div class="highlight"><pre><span></span><code>animal 更合理
+</code></pre></div>
+<p>这个过程就是 Attention 的直觉。</p>
+<p>Attention 的核心不是“记住全部”，而是：</p>
+<blockquote>
+<p>在需要时找到最相关的信息。</p>
+</blockquote>
+<hr />
+<h3 id="22-rnn-与-attention-的根本区别">2.2 RNN 与 Attention 的根本区别</h3>
+<p>RNN 的方式是：</p>
+<div class="highlight"><pre><span></span><code>当前词
+↓
+依赖隐藏状态
+↓
+希望过去的信息还在
+</code></pre></div>
+<p>可以理解为：</p>
+<blockquote>
+<p>我努力不要忘记。</p>
+</blockquote>
+<p>Attention 的方式是：</p>
+<div class="highlight"><pre><span></span><code>当前词
+↓
+查看所有词
+↓
+决定谁最重要
+</code></pre></div>
+<p>可以理解为：</p>
+<blockquote>
+<p>我直接去看。</p>
+</blockquote>
+<p>例如：</p>
+<p>当处理 <code>it</code> 时，Attention 可能给出权重：</p>
+<div class="highlight"><pre><span></span><code>animal：0.80
+street：0.05
+cross：0.03
+其他：0.12
+</code></pre></div>
+<p>于是模型知道：</p>
+<blockquote>
+<p><code>it</code> 的理解主要来自 <code>animal</code>。</p>
+</blockquote>
+<p>从这一刻开始，模型从“持续记忆”转向了“动态检索”。</p>
+<hr />
+<h3 id="23-attention-最早是怎么出现的">2.3 Attention 最早是怎么出现的？</h3>
+<p>很多人误以为 Transformer 发明了 Attention。</p>
+<p>其实不是。</p>
+<p>Attention 最早在机器翻译中大放异彩。</p>
+<p>早期 Seq2Seq 模型的流程是：</p>
+<div class="highlight"><pre><span></span><code>英文句子
+↓
+Encoder
+↓
+固定长度向量
+↓
+Decoder
+↓
+中文句子
+</code></pre></div>
+<p>问题在于：</p>
+<blockquote>
+<p>所有信息都被压缩进一个固定长度向量。</p>
+</blockquote>
+<p>句子一长，信息就会丢失。</p>
+<p>于是研究者提出：</p>
+<blockquote>
+<p>Decoder 在翻译每个词时，为什么不能回头看看原文中最相关的部分？</p>
+</blockquote>
+<p>例如翻译：</p>
+<div class="highlight"><pre><span></span><code>I love ChatGPT.
+</code></pre></div>
+<p>生成“我”时关注 <code>I</code>；</p>
+<p>生成“喜欢”时关注 <code>love</code>；</p>
+<p>生成“ChatGPT”时关注 <code>ChatGPT</code>。</p>
+<p>这就是 Bahdanau Attention 的基本思想。</p>
+<hr />
+<h3 id="24-self-attention真正改变世界的想法">2.4 Self-Attention：真正改变世界的想法</h3>
+<p>Attention 已经很好，但 Transformer 提出了一个更大胆的问题：</p>
+<blockquote>
+<p>为什么 Attention 只能发生在 Encoder 和 Decoder 之间？</p>
+</blockquote>
+<p>为什么不能让一句话内部自己关注自己？</p>
+<p>于是 Self-Attention 诞生了。</p>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code>I love ChatGPT
+</code></pre></div>
+<p>每个词都可以查看所有词：</p>
+<div class="highlight"><pre><span></span><code>I          ↔ love
+I          ↔ ChatGPT
+love       ↔ ChatGPT
+</code></pre></div>
+<p>更准确地说：</p>
+<div class="highlight"><pre><span></span><code>I：
+谁对我重要？
+
+love：
+谁对我重要？
+
+ChatGPT：
+谁对我重要？
+</code></pre></div>
+<p>于是，每个词都获得了全局视野。</p>
+<p>这就是 Transformer 革命真正的起点。</p>
+<hr />
+<h3 id="25-self-attention-的三大优势">2.5 Self-Attention 的三大优势</h3>
+<h4 id="251-解决长期依赖">2.5.1 解决长期依赖</h4>
+<p>RNN 中：</p>
+<div class="highlight"><pre><span></span><code>x₁ → x₂ → x₃ → …… → x₁₀₀
+</code></pre></div>
+<p>信息传播需要 99 步。</p>
+<p>Self-Attention 中：</p>
+<div class="highlight"><pre><span></span><code>x₁ ↔ x₁₀₀
+</code></pre></div>
+<p>只需要 1 步。</p>
+<p>无论距离多远，都能直接建立联系。</p>
+<h4 id="252-支持并行计算">2.5.2 支持并行计算</h4>
+<p>RNN 必须按顺序：</p>
+<div class="highlight"><pre><span></span><code>h₁
+↓
+h₂
+↓
+h₃
+</code></pre></div>
+<p>Self-Attention 可以同时计算所有 token 的关系：</p>
+<div class="highlight"><pre><span></span><code>词1 同时计算
+词2 同时计算
+词3 同时计算
+……
+</code></pre></div>
+<p>这让 Transformer 极其适合 GPU，也为后来训练超大模型提供了可能。</p>
+<h4 id="253-全局关系建模">2.5.3 全局关系建模</h4>
+<p>Self-Attention 天然可以看到全局上下文。</p>
+<p>它不需要一步步传播，而是直接判断：</p>
+<blockquote>
+<p>谁和谁最相关？</p>
+</blockquote>
+<p>这让它在复杂句子、长距离依赖、指代消解、语义组合等任务中更具优势。</p>
+<hr />
+<h3 id="26-attention-真的是注意力吗">2.6 Attention 真的是“注意力”吗？</h3>
+<p>严格来说，Attention 并不等同于人类注意力。</p>
+<p>它不会真正“意识到”自己在看什么。</p>
+<p>它只是学会：</p>
+<blockquote>
+<p>给不同信息分配不同的重要程度。</p>
+</blockquote>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code>animal：0.82
+street：0.03
+because：0.07
+……
+</code></pre></div>
+<p>这种权重分布就是 Attention Weight。</p>
+<p>因此，Attention 的本质其实是：</p>
+<blockquote>
+<p>学习信息之间的重要性关系。</p>
+</blockquote>
+<hr />
+<h3 id="27-attention-与-agent-的关系">2.7 Attention 与 Agent 的关系</h3>
+<p>现在回到本书主线。</p>
+<p>Transformer：</p>
+<div class="highlight"><pre><span></span><code>输入
+↓
+Attention
+↓
+理解关系
+↓
+输出
+</code></pre></div>
+<p>GPT：</p>
+<div class="highlight"><pre><span></span><code>语言关系
+↓
+知识关系
+↓
+逻辑关系
+</code></pre></div>
+<p>CoT：</p>
+<div class="highlight"><pre><span></span><code>当前思路
+↓
+关注前面的推理步骤
+↓
+产生下一步推理
+</code></pre></div>
+<p>ReAct：</p>
+<div class="highlight"><pre><span></span><code>Observation
+↓
+关注当前环境
+↓
+决定下一步 Action
+</code></pre></div>
+<p>现代 Agent：</p>
+<div class="highlight"><pre><span></span><code>Memory
+↓
+Tool
+↓
+Observation
+↓
+Attention
+↓
+Decision
+</code></pre></div>
+<p>你会发现：</p>
+<blockquote>
+<p>Agent 并不是在 Transformer 之上外挂出来的。</p>
+</blockquote>
+<p>它之所以能成立，是因为 Attention 让模型具备了动态选择信息、建立关系、聚焦重点的能力。</p>
+<hr />
+<h3 id="本章小结_1">本章小结</h3>
+<p>本章完成了一次重要的认知升级：</p>
+<div class="highlight"><pre><span></span><code>RNN：
+语言 = 顺序 + 记忆
+
+↓
+
+Attention：
+语言 = 关系 + 聚焦
+
+↓
+
+Self-Attention：
+每个词都能看到所有词
+
+↓
+
+Transformer：
+建立在 Self-Attention 之上
+</code></pre></div>
+<p>从这一章开始，NLP 的核心问题从“如何记住”变成了“如何建立关系”。</p>
+<p>这也是 Agent 智力真正诞生的第一块基石。</p>
+<hr />
+<h3 id="思考题_1">思考题</h3>
+<ol>
+<li>Attention 和人类注意力有什么相似与不同？</li>
+<li>为什么“查看所有词”比“记住所有词”更有效？</li>
+<li>Self-Attention 为什么适合 GPU？</li>
+<li>Attention 为什么能解决长期依赖？</li>
+<li>Agent 为什么需要“动态选择信息”的能力？</li>
+</ol>
+<hr />
+<h3 id="延伸阅读_1">延伸阅读</h3>
+<ul>
+<li>Neural Machine Translation by Jointly Learning to Align and Translate（2014）</li>
+<li>Effective Approaches to Attention-based Neural Machine Translation（2015）</li>
+<li>Attention Is All You Need（2017）</li>
+</ul>
+<hr />
+<h3 id="本章对应论文_1">本章对应论文</h3>
+<ul>
+<li>Bahdanau Attention（2014）</li>
+<li>Luong Attention（2015）</li>
+<li>Attention Is All You Need（2017）</li>
+</ul>
+<hr />
+<p><a id="第三章-transformer-到底长什么样"></a></p>
+<h2 id="第三章-transformer-到底长什么样">第三章 Transformer 到底长什么样？</h2>
+<h3 id="本章导读_2">本章导读</h3>
+<p>到目前为止，我们已经知道：</p>
+<div class="highlight"><pre><span></span><code>RNN：
+语言 = 顺序 + 记忆
+
+↓
+
+Attention：
+语言 = 关系 + 聚焦
+
+↓
+
+Self-Attention：
+每个词都能看到所有词
+</code></pre></div>
+<p>但还有一个问题：</p>
+<blockquote>
+<p>Attention 很厉害，可它究竟是如何组成 Transformer 的？</p>
+</blockquote>
+<p>很多教程一上来就是复杂结构图，然后开始讲公式。但如果你以后还想理解 GPT、CoT、ReAct、vLLM、DeepSeek，那么最好先把 Transformer 理解成一条流水线。</p>
+<p>这条流水线只做两件事：</p>
+<div class="highlight"><pre><span></span><code>收集信息
+↓
+加工信息
+</code></pre></div>
+<p>反复重复。</p>
+<hr />
+<h3 id="31-transformer-的整体结构">3.1 Transformer 的整体结构</h3>
+<p>简化来看：</p>
+<div class="highlight"><pre><span></span><code>Input
+↓
+Embedding
+↓
+Positional Encoding
+↓
+Multi-Head Self-Attention
+↓
+Feed Forward Network
+↓
+Layer × N
+↓
+Output
+</code></pre></div>
+<p>翻译成人类语言：</p>
+<div class="highlight"><pre><span></span><code>文字
+↓
+变成向量
+↓
+加入顺序
+↓
+理解关系
+↓
+加工关系
+↓
+重复深化
+↓
+输出结果
+</code></pre></div>
+<p>Transformer 的秘密，就藏在这条流水线里。</p>
+<hr />
+<h3 id="32-embedding让机器看懂文字">3.2 Embedding：让机器看懂文字</h3>
+<p>机器不认识：</p>
+<div class="highlight"><pre><span></span><code>I
+love
+ChatGPT
+</code></pre></div>
+<p>Tokenizer 会先把它们变成 token ID：</p>
+<div class="highlight"><pre><span></span><code>I         → 154
+love      → 732
+ChatGPT   → 9812
+</code></pre></div>
+<p>但这些数字只是编号，并没有语义。</p>
+<p>于是模型需要把 token ID 转换成向量：</p>
+<div class="highlight"><pre><span></span><code>154
+↓
+[0.2, -0.8, 1.1, ...]
+
+732
+↓
+[-1.4, 0.3, 0.5, ...]
+
+9812
+↓
+[0.7, 1.8, -0.2, ...]
+</code></pre></div>
+<p>这就是 Embedding。</p>
+<p>Embedding 不只是查表，它更像是把语言放到一个语义空间中。</p>
+<p>例如经典直觉：</p>
+<div class="highlight"><pre><span></span><code>king − man + woman ≈ queen
+</code></pre></div>
+<p>这说明向量空间中可以表达某些语义关系。</p>
+<hr />
+<h3 id="33-positional-encoding把顺序补回来">3.3 Positional Encoding：把顺序补回来</h3>
+<p>Attention 有一个问题：</p>
+<blockquote>
+<p>它天生不知道顺序。</p>
+</blockquote>
+<p>如果只看 Self-Attention：</p>
+<div class="highlight"><pre><span></span><code>I love ChatGPT
+</code></pre></div>
+<p>和：</p>
+<div class="highlight"><pre><span></span><code>ChatGPT love I
+</code></pre></div>
+<p>可能差异不明显。</p>
+<p>但语言显然有顺序。</p>
+<p>于是 Transformer 给每个 token 加入位置信息：</p>
+<div class="highlight"><pre><span></span><code>I         + Position 1
+love      + Position 2
+ChatGPT   + Position 3
+</code></pre></div>
+<p>最终每个 token 同时拥有：</p>
+<div class="highlight"><pre><span></span><code>语义
++
+位置
+</code></pre></div>
+<p>Attention 告诉模型：</p>
+<blockquote>
+<p>谁和谁有关。</p>
+</blockquote>
+<p>Position 告诉模型：</p>
+<blockquote>
+<p>谁在前，谁在后。</p>
+</blockquote>
+<p>两者结合，语言理解才成立。</p>
+<hr />
+<h3 id="34-self-attention理解关系">3.4 Self-Attention：理解关系</h3>
+<p>现在，每个词都拥有：</p>
+<div class="highlight"><pre><span></span><code>Embedding
++
+Position
+</code></pre></div>
+<p>接下来，每个词开始观察整句话。</p>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code>I love ChatGPT
+</code></pre></div>
+<p>Self-Attention 会让每个词问：</p>
+<div class="highlight"><pre><span></span><code>谁和我有关？
+</code></pre></div>
+<p>于是形成：</p>
+<div class="highlight"><pre><span></span><code>I          ↔ love
+love       ↔ ChatGPT
+I          ↔ ChatGPT
+</code></pre></div>
+<p>在更复杂的句子中，它会捕捉指代、语义、语法、因果等关系。</p>
+<hr />
+<h3 id="35-multi-head-attention多个视角的小专家">3.5 Multi-Head Attention：多个视角的小专家</h3>
+<p>Self-Attention 已经很强，但 Transformer 又提出一个问题：</p>
+<blockquote>
+<p>为什么只能有一种关注方式？</p>
+</blockquote>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code>John gave Mary a book because she liked reading.
+</code></pre></div>
+<p>模型需要同时理解：</p>
+<p>语法关系：</p>
+<div class="highlight"><pre><span></span><code>gave ↔ John
+gave ↔ Mary
+</code></pre></div>
+<p>指代关系：</p>
+<div class="highlight"><pre><span></span><code>she ↔ Mary
+</code></pre></div>
+<p>语义关系：</p>
+<div class="highlight"><pre><span></span><code>reading ↔ book
+</code></pre></div>
+<p>如果只有一个 Attention，很容易顾此失彼。</p>
+<p>于是 Transformer 使用多个 Head：</p>
+<div class="highlight"><pre><span></span><code>Head 1：语法专家
+Head 2：指代专家
+Head 3：语义专家
+Head 4：长距离关系专家
+……
+</code></pre></div>
+<p>最后再把结果融合。</p>
+<p>这就是 Multi-Head Attention。</p>
+<p>一个重要直觉是：</p>
+<blockquote>
+<p>Transformer 不是一个万能大脑，而是一群观察角度不同的小专家。</p>
+</blockquote>
+<hr />
+<h3 id="36-feed-forward消化信息">3.6 Feed Forward：消化信息</h3>
+<p>Attention 负责：</p>
+<blockquote>
+<p>收集情报。</p>
+</blockquote>
+<p>但收集之后，还需要加工。</p>
+<p>每个 token 会进入一个小网络：</p>
+<div class="highlight"><pre><span></span><code>Attention Output
+↓
+Linear
+↓
+Activation
+↓
+Linear
+↓
+New Representation
+</code></pre></div>
+<p>这就是 Feed Forward Network，简称 FFN。</p>
+<p>如果说 Attention 是：</p>
+<blockquote>
+<p>听别人讲话。</p>
+</blockquote>
+<p>那么 FFN 是：</p>
+<blockquote>
+<p>把听到的内容整理成自己的理解。</p>
+</blockquote>
+<p>例如：</p>
+<p>原始关系：</p>
+<div class="highlight"><pre><span></span><code>animal 很重要
+</code></pre></div>
+<p>进一步加工后可能变成：</p>
+<div class="highlight"><pre><span></span><code>animal 是主语
+animal 是疲惫的对象
+animal 与 cross 存在因果关系
+</code></pre></div>
+<hr />
+<h3 id="37-layer-n不断深化理解">3.7 Layer × N：不断深化理解</h3>
+<p>如果只有一层 Transformer，能力其实有限。</p>
+<p>真正的力量来自重复。</p>
+<div class="highlight"><pre><span></span><code>第1层：
+局部关系
+
+↓
+
+第5层：
+语法关系
+
+↓
+
+第12层：
+语义关系
+
+↓
+
+第24层：
+逻辑关系
+
+↓
+
+第32层：
+抽象概念
+</code></pre></div>
+<p>每一层都在重复：</p>
+<div class="highlight"><pre><span></span><code>收集信息
+↓
+加工信息
+</code></pre></div>
+<p>这有点像人类阅读。</p>
+<p>第一次读，理解字面意思；第二次读，理解句法结构；第三次读，理解作者意图；再往后，开始领会深层含义。</p>
+<p>Transformer 也是这样：不断聚焦，不断加工。</p>
+<hr />
+<h3 id="38-transformer-与-agent-的联系">3.8 Transformer 与 Agent 的联系</h3>
+<p>Transformer：</p>
+<div class="highlight"><pre><span></span><code>Attention
+↓
+选择重要信息
+↓
+FFN
+↓
+加工信息
+↓
+重复
+</code></pre></div>
+<p>CoT：</p>
+<div class="highlight"><pre><span></span><code>当前推理
+↓
+回顾前文
+↓
+生成下一步推理
+↓
+重复
+</code></pre></div>
+<p>ReAct：</p>
+<div class="highlight"><pre><span></span><code>Observation
+↓
+关注环境
+↓
+决定 Action
+↓
+重复
+</code></pre></div>
+<p>现代 Agent：</p>
+<div class="highlight"><pre><span></span><code>Memory
+↓
+Tool
+↓
+Observation
+↓
+Attention
+↓
+Decision
+↓
+重复
+</code></pre></div>
+<p>你会发现：</p>
+<blockquote>
+<p>Agent 的外部控制流，其实很像 Transformer 的内部控制流。</p>
+</blockquote>
+<p>Transformer 不断聚焦、不断加工。</p>
+<p>Agent 不断观察、不断行动。</p>
+<p>它们拥有相同的哲学：</p>
+<blockquote>
+<p>智能不是一次性得到答案，而是在循环中逐渐形成理解。</p>
+</blockquote>
+<hr />
+<h3 id="本章小结_2">本章小结</h3>
+<p>Transformer 的本质可以总结为：</p>
+<div class="highlight"><pre><span></span><code>文字
+↓
+Embedding
+（变成向量）
+
+↓
+
+Positional Encoding
+（加入顺序）
+
+↓
+
+Multi-Head Self-Attention
+（理解关系）
+
+↓
+
+Feed Forward
+（加工关系）
+
+↓
+
+Layer × N
+（重复深化）
+
+↓
+
+输出结果
+</code></pre></div>
+<p>因此，Transformer 并不是复杂公式的堆砌。</p>
+<p>它真正伟大的地方在于：</p>
+<blockquote>
+<p>它把“理解语言”从记忆问题变成了关系问题，再通过不断重复，让关系逐渐抽象成知识。</p>
+</blockquote>
+<hr />
+<h3 id="思考题_2">思考题</h3>
+<ol>
+<li>为什么 Attention 必须配合位置信息？</li>
+<li>Multi-Head Attention 的价值是什么？</li>
+<li>Attention 和 FFN 的职责有什么不同？</li>
+<li>为什么 Layer 越多，模型可能越强？</li>
+<li>Transformer 的内部循环和 Agent 的外部循环有什么相似之处？</li>
+</ol>
+<hr />
+<h3 id="延伸阅读_2">延伸阅读</h3>
+<ul>
+<li>Attention Is All You Need（2017）</li>
+<li>The Illustrated Transformer</li>
+<li>BERT: Pre-training of Deep Bidirectional Transformers（2018）</li>
+<li>Language Models are Unsupervised Multitask Learners（2019）</li>
+</ul>
+<hr />
+<h3 id="本章对应论文_2">本章对应论文</h3>
+<ul>
+<li>Attention Is All You Need（2017）</li>
+<li>BERT（2018）</li>
+<li>GPT（2018）</li>
+</ul>
+<hr />
+<p><a id="第四章-gpt为什么预测下一个词会产生智能"></a></p>
+<h2 id="第四章-gpt为什么预测下一个词会产生智能">第四章 GPT：为什么预测下一个词会产生智能？</h2>
+<h3 id="本章导读_3">本章导读</h3>
+<p>学到这里，很多人都会产生一个疑问：</p>
+<blockquote>
+<p>Transformer 很厉害，Attention 很优雅，但 GPT 到底在做什么？</p>
+</blockquote>
+<p>如果用一句话概括 GPT 的训练目标，它简单得令人难以置信：</p>
+<blockquote>
+<p>预测下一个 token。</p>
+</blockquote>
+<p>第一次听到这里，很多人的反应都是：</p>
+<blockquote>
+<p>就这？</p>
+</blockquote>
+<p>一个耗费巨大算力训练出来的模型，最后居然只是在玩“猜词游戏”？</p>
+<p>然而，就是这个看似幼稚的目标，最终孕育出了推理、编程、翻译、知识问答，甚至 Agent。</p>
+<hr />
+<h3 id="41-gpt-的训练目标">4.1 GPT 的训练目标</h3>
+<p>假设有一句话：</p>
+<div class="highlight"><pre><span></span><code>I love ChatGPT.
+</code></pre></div>
+<p>GPT 的训练过程是：</p>
+<div class="highlight"><pre><span></span><code>输入：
+I
+
+预测：
+love
+</code></pre></div>
+<p>再输入：</p>
+<div class="highlight"><pre><span></span><code>I love
+</code></pre></div>
+<p>预测：</p>
+<div class="highlight"><pre><span></span><code>ChatGPT
+</code></pre></div>
+<p>再输入：</p>
+<div class="highlight"><pre><span></span><code>I love ChatGPT
+</code></pre></div>
+<p>预测：</p>
+<div class="highlight"><pre><span></span><code>.
+</code></pre></div>
+<p>不断重复。</p>
+<p>整个训练过程中，没有数学课、没有编程课、没有推理课、没有工具使用课。</p>
+<p>只有：</p>
+<blockquote>
+<p>预测下一个 token。</p>
+</blockquote>
+<hr />
+<h3 id="42-为什么猜词没有那么简单">4.2 为什么猜词没有那么简单？</h3>
+<p>如果只是：</p>
+<div class="highlight"><pre><span></span><code>今天下雨了，所以我带上……
+</code></pre></div>
+<p>预测：</p>
+<div class="highlight"><pre><span></span><code>雨伞
+</code></pre></div>
+<p>好像没什么了不起。</p>
+<p>但真实世界中的“猜词”远比这复杂。</p>
+<p>来看一句话：</p>
+<div class="highlight"><pre><span></span><code>The capital of France is ______.
+</code></pre></div>
+<p>如果模型想预测：</p>
+<div class="highlight"><pre><span></span><code>Paris
+</code></pre></div>
+<p>它需要知道：</p>
+<div class="highlight"><pre><span></span><code>France 是国家
+国家通常有首都
+法国的首都是 Paris
+</code></pre></div>
+<p>也就是说，它必须拥有世界知识。</p>
+<p>再看数学题：</p>
+<div class="highlight"><pre><span></span><code>Tom has 3 apples.
+He buys 2 more.
+Now he has ______ apples.
+</code></pre></div>
+<p>如果模型想预测：</p>
+<div class="highlight"><pre><span></span><code>5
+</code></pre></div>
+<p>它需要：</p>
+<div class="highlight"><pre><span></span><code>理解数字
+理解 buy
+完成加法
+</code></pre></div>
+<p>再看代码：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">factorial</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">*</span> <span class="n">______</span>
+</code></pre></div>
+<p>如果模型想补全：</p>
+<div class="highlight"><pre><span></span><code><span class="n">factorial</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</code></pre></div>
+<p>它需要理解 Python、递归和函数调用。</p>
+<p>于是我们发现：</p>
+<blockquote>
+<p>想把猜词做好，就必须理解世界。</p>
+</blockquote>
+<hr />
+<h3 id="43-惊人的链路">4.3 惊人的链路</h3>
+<p>GPT 从来没有被明确教过：</p>
+<div class="highlight"><pre><span></span><code>这是数学
+这是代码
+这是推理
+这是工具使用
+</code></pre></div>
+<p>它只是被要求把预测下一个 token 这件事做好。</p>
+<p>但想把这件事做好，就必须学习：</p>
+<div class="highlight"><pre><span></span><code>语言规律
++
+知识规律
++
+逻辑规律
++
+代码规律
+</code></pre></div>
+<p>于是出现了一条令人震惊的链路：</p>
+<div class="highlight"><pre><span></span><code>预测下一个词
+↓
+理解语言
+↓
+理解知识
+↓
+理解逻辑
+↓
+获得通用能力
+</code></pre></div>
+<p>这就是 GPT 最伟大的地方。</p>
+<hr />
+<h3 id="44-gpt-的真正老师互联网">4.4 GPT 的真正老师：互联网</h3>
+<p>如果训练数据只有一本小说，模型不会太强。</p>
+<p>但如果训练数据包括：</p>
+<div class="highlight"><pre><span></span><code>小说
+百科
+新闻
+论坛
+论文
+代码仓库
+问答网站
+教程
+</code></pre></div>
+<p>会发生什么？</p>
+<p>模型开始学习：</p>
+<div class="highlight"><pre><span></span><code>语言规律
+知识规律
+推理规律
+编程规律
+写作规律
+对话规律
+</code></pre></div>
+<p>这些规律被压缩进同一个神经网络中。</p>
+<p>因此，有人说：</p>
+<blockquote>
+<p>LLM 是互联网的压缩器。</p>
+</blockquote>
+<p>这个说法不完全严谨，但非常形象。</p>
+<p>GPT 并不是简单背下互联网，而是在学习互联网文本背后的生成规律。</p>
+<hr />
+<h3 id="45-gpt-真的是理解吗">4.5 GPT 真的是“理解”吗？</h3>
+<p>这是一个有争议的问题。</p>
+<p>有人认为 GPT 只是高级鹦鹉，只是在统计和复读。</p>
+<p>也有人认为，如果一个系统能够稳定地运用知识解决问题，那么它已经具备某种意义上的理解。</p>
+<p>本书不试图给出哲学答案。</p>
+<p>但有一点是明确的：</p>
+<blockquote>
+<p>GPT 展现出的能力，已经远远超出了简单记忆。</p>
+</blockquote>
+<p>它至少拥有：</p>
+<div class="highlight"><pre><span></span><code>模式抽象
+知识迁移
+复杂生成
+</code></pre></div>
+<p>这些能力。</p>
+<hr />
+<h3 id="46-gpt-与-agent-的关系">4.6 GPT 与 Agent 的关系</h3>
+<p>Transformer 给予模型：</p>
+<div class="highlight"><pre><span></span><code>关系建模能力
+</code></pre></div>
+<p>GPT 给予模型：</p>
+<div class="highlight"><pre><span></span><code>知识与泛化能力
+</code></pre></div>
+<p>于是 CoT 才能成立：</p>
+<div class="highlight"><pre><span></span><code>Question
+↓
+Thought
+↓
+Thought
+↓
+Answer
+</code></pre></div>
+<p>ReAct 才能成立：</p>
+<div class="highlight"><pre><span></span><code>Observation
+↓
+Thought
+↓
+Action
+↓
+Observation
+</code></pre></div>
+<p>换句话说：</p>
+<blockquote>
+<p>ReAct 并没有创造智力，它只是利用了 GPT 已经拥有的智力。</p>
+</blockquote>
+<p>Agent 的大脑，其实是 GPT。</p>
+<p>GPT 的大脑，其实是 Transformer。</p>
+<hr />
+<h3 id="本章小结_3">本章小结</h3>
+<p>本章完成了一次重要认知升级：</p>
+<div class="highlight"><pre><span></span><code>GPT：
+预测下一个 token
+
+↓
+
+为了做好预测
+
+↓
+
+理解语言
+
+↓
+
+理解知识
+
+↓
+
+理解逻辑
+
+↓
+
+获得通用能力
+</code></pre></div>
+<p>一个猜词模型，最终变成了互联网规律的压缩器。</p>
+<p>而 Agent，正是建立在这种压缩能力之上的。</p>
+<hr />
+<h3 id="思考题_3">思考题</h3>
+<ol>
+<li>为什么预测下一个 token 并不像表面看起来那么简单？</li>
+<li>GPT 的能力来自记忆，还是来自规律抽象？</li>
+<li>如果训练数据中没有代码，GPT 还能写代码吗？</li>
+<li>“LLM 是互联网压缩器”这个比喻有什么合理之处？有什么局限？</li>
+<li>Agent 为什么必须建立在 GPT 这样的通用模型之上？</li>
+</ol>
+<hr />
+<h3 id="延伸阅读_3">延伸阅读</h3>
+<ul>
+<li>Improving Language Understanding by Generative Pre-Training（2018）</li>
+<li>Language Models are Unsupervised Multitask Learners（2019）</li>
+<li>GPT-3: Language Models are Few-Shot Learners（2020）</li>
+<li>On the Opportunities and Risks of Foundation Models（2021）</li>
+</ul>
+<hr />
+<h3 id="本章对应论文_3">本章对应论文</h3>
+<ul>
+<li>GPT（2018）</li>
+<li>GPT-2（2019）</li>
+<li>GPT-3（2020）</li>
+<li>Foundation Models（2021）</li>
+</ul>
+<hr />
+<p><a id="第五章-scaling-law-与-emergence"></a></p>
+<h2 id="第五章-scaling-law-与-emergence">第五章 Scaling Law 与 Emergence</h2>
+<h3 id="本章导读_4">本章导读</h3>
+<p>上一章，我们得出一个令人震惊的结论：</p>
+<blockquote>
+<p>GPT 从头到尾只是在预测下一个 token。</p>
+</blockquote>
+<p>然而，随着模型越来越大，它开始表现出令人难以置信的能力：</p>
+<ul>
+<li>写代码；</li>
+<li>做数学题；</li>
+<li>总结论文；</li>
+<li>翻译语言；</li>
+<li>规划任务；</li>
+<li>进行推理。</li>
+</ul>
+<p>于是，一个新的问题出现了：</p>
+<blockquote>
+<p>如果训练目标从来没有改变，为什么能力却越来越强？</p>
+</blockquote>
+<p>更奇怪的是，很多能力并不是“慢慢变强”的，而是像突然出现一样。</p>
+<p>这就是 Scaling Law 与 Emergence。</p>
+<hr />
+<h3 id="51-scaling-law规模定律">5.1 Scaling Law：规模定律</h3>
+<p>研究者发现，如果同时增加：</p>
+<div class="highlight"><pre><span></span><code>模型参数
+训练数据
+训练算力
+</code></pre></div>
+<p>模型性能会按照某种规律持续提升。</p>
+<p>这就是 Scaling Law。</p>
+<p>简单来说：</p>
+<div class="highlight"><pre><span></span><code>更大的模型
++
+更多的数据
++
+更多的训练
+
+↓
+
+更强的能力
+</code></pre></div>
+<p>这听起来似乎理所当然。</p>
+<p>但真正令人震惊的是：</p>
+<blockquote>
+<p>这种关系非常稳定。</p>
+</blockquote>
+<p>在很长一段时间里，AI 研究更强调设计更好的模型结构和更复杂的算法。Scaling Law 改变了这个范式。</p>
+<p>它告诉大家：</p>
+<blockquote>
+<p>规模本身就是一种方法。</p>
+</blockquote>
+<hr />
+<h3 id="52-三个决定能力的因素">5.2 三个决定能力的因素</h3>
+<h4 id="参数规模">参数规模</h4>
+<p>参数越多，模型能够表示和存储的模式越丰富。</p>
+<p>可以理解为：</p>
+<blockquote>
+<p>更大的大脑。</p>
+</blockquote>
+<h4 id="数据规模">数据规模</h4>
+<p>数据越丰富，模型见过的世界越广。</p>
+<p>可以理解为：</p>
+<blockquote>
+<p>更多的人生经验。</p>
+</blockquote>
+<h4 id="训练算力">训练算力</h4>
+<p>训练越充分，模型学得越完整。</p>
+<p>可以理解为：</p>
+<blockquote>
+<p>更长的学习时间。</p>
+</blockquote>
+<p>于是，模型能力可以粗略理解为：</p>
+<div class="highlight"><pre><span></span><code>能力
+≈
+大脑容量
++
+人生经验
++
+学习时间
+</code></pre></div>
+<hr />
+<h3 id="53-emergence最神秘的现象">5.3 Emergence：最神秘的现象</h3>
+<p>如果 Scaling Law 只是“越大越强”，还不算最神奇。</p>
+<p>真正震惊行业的是：</p>
+<blockquote>
+<p>Emergence（涌现）。</p>
+</blockquote>
+<p>研究者发现，某些能力不是渐进提升的，而是突然出现的。</p>
+<div class="highlight"><pre><span></span><code>模型A：
+不会
+
+模型B：
+不会
+
+模型C：
+还是不会
+
+模型D：
+突然会了
+</code></pre></div>
+<p>像这样：</p>
+<div class="highlight"><pre><span></span><code>0
+↓
+1
+↓
+2
+↓
+85
+</code></pre></div>
+<p>不是线性提升，而是突然“开窍”。</p>
+<hr />
+<h3 id="54-为什么会涌现">5.4 为什么会涌现？</h3>
+<p>坦率地说，今天没有人能够完全解释。</p>
+<p>一种直觉理解是：</p>
+<p>当模型足够大时，内部表示开始发生质变。</p>
+<p>原本分散的模式开始组合：</p>
+<div class="highlight"><pre><span></span><code>语言规律
++
+知识规律
++
+逻辑规律
+
+↓
+
+推理能力
+</code></pre></div>
+<p>智能并不是被一条规则硬写进去的，而是在规模中自然生长出来。</p>
+<hr />
+<h3 id="55-cot-为什么突然有效">5.5 CoT 为什么突然有效？</h3>
+<p>现在，我们可以解释 CoT 的一个奇怪现象。</p>
+<p>在小模型上，加一句：</p>
+<div class="highlight"><pre><span></span><code>Let's think step by step.
+</code></pre></div>
+<p>往往没什么效果。</p>
+<p>因为小模型内部可能还没有形成足够强的推理表示。</p>
+<p>但在大模型上，这句话突然有效：</p>
+<div class="highlight"><pre><span></span><code>Question
+↓
+Let's think step by step.
+↓
+Thought
+↓
+Thought
+↓
+Answer
+</code></pre></div>
+<p>为什么？</p>
+<p>因为 CoT 并没有创造推理能力。</p>
+<p>它只是激活了已经涌现出来的推理能力。</p>
+<hr />
+<h3 id="56-react-为什么成立">5.6 ReAct 为什么成立？</h3>
+<p>ReAct 也一样。</p>
+<p>ReAct 有效的前提是 GPT 已经拥有：</p>
+<div class="highlight"><pre><span></span><code>理解 Observation
+生成 Thought
+规划下一步
+</code></pre></div>
+<p>这些能力。</p>
+<p>ReAct 并没有创造新的智力，它只是改变了控制流：</p>
+<div class="highlight"><pre><span></span><code>Thought
+↓
+Thought
+↓
+Answer
+</code></pre></div>
+<p>变成：</p>
+<div class="highlight"><pre><span></span><code>Thought
+↓
+Action
+↓
+Observation
+↓
+Thought
+↓
+Answer
+</code></pre></div>
+<p>因此：</p>
+<blockquote>
+<p>ReAct 成立的前提，其实是 Emergence。</p>
+</blockquote>
+<p>没有涌现，就没有 Agent。</p>
+<hr />
+<h3 id="57-scalingemergence-与-agent">5.7 Scaling、Emergence 与 Agent</h3>
+<p>现在我们可以串起主线：</p>
+<div class="highlight"><pre><span></span><code>Transformer
+↓
+GPT
+↓
+Scaling
+↓
+Emergence
+↓
+CoT
+↓
+ReAct
+↓
+Agent
+</code></pre></div>
+<p>Transformer 提供关系建模能力。</p>
+<p>GPT 提供知识与泛化能力。</p>
+<p>Scaling 不断放大这些能力。</p>
+<p>Emergence 让新的能力突然出现。</p>
+<p>CoT 激活推理。</p>
+<p>ReAct 激活行动。</p>
+<p>Agent 因此诞生。</p>
+<hr />
+<h3 id="本章小结_4">本章小结</h3>
+<p>本章最重要的结论是：</p>
+<div class="highlight"><pre><span></span><code>Scaling：
+能力越来越强
+
+Emergence：
+能力突然出现
+</code></pre></div>
+<p>Agent 的智力不是后来人为添加的，而是在 Transformer 的基础上，随着规模扩大逐渐涌现出来的。</p>
+<hr />
+<h3 id="思考题_4">思考题</h3>
+<ol>
+<li>为什么 Scaling Law 改变了 AI 研究范式？</li>
+<li>参数、数据和算力分别对应什么能力来源？</li>
+<li>Emergence 真的是突然出现的吗？还是观察方式的问题？</li>
+<li>为什么 CoT 在小模型上效果有限？</li>
+<li>如果没有 Emergence，ReAct 还能成立吗？</li>
+</ol>
+<hr />
+<h3 id="延伸阅读_4">延伸阅读</h3>
+<ul>
+<li>Scaling Laws for Neural Language Models（2020）</li>
+<li>Language Models are Few-Shot Learners（2020）</li>
+<li>Training Compute-Optimal Large Language Models（Chinchilla, 2022）</li>
+<li>Emergent Abilities of Large Language Models（2022）</li>
+</ul>
+<hr />
+<h3 id="本章对应论文_4">本章对应论文</h3>
+<ul>
+<li>Scaling Laws for Neural Language Models（2020）</li>
+<li>GPT-3: Language Models are Few-Shot Learners（2020）</li>
+<li>Chinchilla（2022）</li>
+<li>Emergent Abilities of Large Language Models（2022）</li>
+</ul>
+<hr />
+<p><a id="第六章-cot推理能力是如何被激活的"></a></p>
+<h2 id="第六章-cot推理能力是如何被激活的">第六章 CoT：推理能力是如何被激活的？</h2>
+<h3 id="本章导读_5">本章导读</h3>
+<p>上一章我们知道，推理能力可能随着规模增长逐渐涌现。</p>
+<p>但新的问题来了：</p>
+<blockquote>
+<p>如果模型已经会推理，为什么有时候又表现得像个笨蛋？</p>
+</blockquote>
+<p>同一道题，直接问可能错；加一句：</p>
+<div class="highlight"><pre><span></span><code>Let's think step by step.
+</code></pre></div>
+<p>却可能正确。</p>
+<p>为什么？</p>
+<p>这就是 CoT。</p>
+<hr />
+<h3 id="61-一个奇怪的现象">6.1 一个奇怪的现象</h3>
+<p>来看一道经典题。</p>
+<blockquote>
+<p>Roger 有 5 个网球。<br />
+他买了 2 罐网球。<br />
+每罐有 3 个网球。<br />
+现在 Roger 一共有多少个网球？</p>
+</blockquote>
+<p>如果直接问模型：</p>
+<div class="highlight"><pre><span></span><code>Question
+↓
+Answer
+</code></pre></div>
+<p>模型可能回答：</p>
+<div class="highlight"><pre><span></span><code>8
+</code></pre></div>
+<p>或者：</p>
+<div class="highlight"><pre><span></span><code>10
+</code></pre></div>
+<p>但如果要求它一步一步思考，它可能会输出：</p>
+<div class="highlight"><pre><span></span><code>Roger 原来有 5 个网球。
+
+买了 2 罐，每罐 3 个。
+
+新增：
+2 × 3 = 6。
+
+总数：
+5 + 6 = 11。
+
+答案：11。
+</code></pre></div>
+<p>准确率大幅提升。</p>
+<hr />
+<h3 id="62-cot-的核心思想">6.2 CoT 的核心思想</h3>
+<p>CoT，全称 Chain of Thought，思维链。</p>
+<p>它的核心思想是：</p>
+<blockquote>
+<p>让模型把推理过程显式写出来。</p>
+</blockquote>
+<p>普通回答：</p>
+<div class="highlight"><pre><span></span><code>Question
+↓
+Answer
+</code></pre></div>
+<p>CoT：</p>
+<div class="highlight"><pre><span></span><code>Question
+↓
+Thought
+↓
+Thought
+↓
+Answer
+</code></pre></div>
+<p>也就是：</p>
+<blockquote>
+<p>把隐式推理显式化。</p>
+</blockquote>
+<hr />
+<h3 id="63-cot-真正震撼的地方">6.3 CoT 真正震撼的地方</h3>
+<p>很多人以为：</p>
+<blockquote>
+<p>CoT 教会了模型推理。</p>
+</blockquote>
+<p>事实上不是。</p>
+<p>真正震撼的是：</p>
+<blockquote>
+<p>CoT 并没有创造推理能力。</p>
+</blockquote>
+<p>它只是把模型本来就拥有的能力激活出来。</p>
+<p>模型内部原本可能是：</p>
+<div class="highlight"><pre><span></span><code>Question
+↓
+Hidden Reasoning
+↓
+Answer
+</code></pre></div>
+<p>CoT 做的是：</p>
+<div class="highlight"><pre><span></span><code>Question
+↓
+Thought
+↓
+Thought
+↓
+Answer
+</code></pre></div>
+<p>把隐藏过程暴露出来。</p>
+<hr />
+<h3 id="64-草稿纸的比喻">6.4 草稿纸的比喻</h3>
+<p>想象两个人考试。</p>
+<p>第一个人：</p>
+<div class="highlight"><pre><span></span><code>看题
+↓
+心算
+↓
+写答案
+</code></pre></div>
+<p>第二个人：</p>
+<div class="highlight"><pre><span></span><code>看题
+↓
+列草稿
+↓
+检查
+↓
+写答案
+</code></pre></div>
+<p>谁更容易正确？</p>
+<p>显然是第二个。</p>
+<p>CoT 就像：</p>
+<blockquote>
+<p>给 LLM 发了一张草稿纸。</p>
+</blockquote>
+<p>复杂任务被拆成：</p>
+<div class="highlight"><pre><span></span><code>简单任务
++
+简单任务
++
+简单任务
+</code></pre></div>
+<p>单步难度下降，整体准确率自然提升。</p>
+<hr />
+<h3 id="65-few-shot-cot">6.5 Few-shot CoT</h3>
+<p>最早的 CoT，不是只加一句 <code>Let's think step by step.</code>。</p>
+<p>而是给模型看例子：</p>
+<div class="highlight"><pre><span></span><code>Q：
+……
+
+A：
+推理过程……
+
+Q：
+……
+
+A：
+推理过程……
+
+Q：
+新问题
+
+A：
+？
+</code></pre></div>
+<p>模型观察这些例子后，学会：</p>
+<blockquote>
+<p>原来回答这种问题时应该先推理。</p>
+</blockquote>
+<p>这就是 Few-shot CoT。</p>
+<p>缺点是：</p>
+<ul>
+<li>Prompt 很长；</li>
+<li>占用上下文；</li>
+<li>需要人工准备示例。</li>
+</ul>
+<hr />
+<h3 id="66-zero-shot-cot">6.6 Zero-shot CoT</h3>
+<p>后来研究者做了一件看似简单的事。</p>
+<p>他们只在 Prompt 后面加一句：</p>
+<div class="highlight"><pre><span></span><code>Let's think step by step.
+</code></pre></div>
+<p>结果大模型真的开始推理。</p>
+<p>这就是 Zero-shot CoT。</p>
+<p>这句话之所以有效，不是因为它有魔法，而是因为大模型内部已经涌现出推理能力。</p>
+<p>它只是一个触发器。</p>
+<hr />
+<h3 id="67-cot-的局限">6.7 CoT 的局限</h3>
+<p>虽然 CoT 很伟大，但它并不完美。</p>
+<h4 id="错误传播">错误传播</h4>
+<p>如果第一步错了：</p>
+<div class="highlight"><pre><span></span><code>Step 1 ✗
+↓
+Step 2 ✗
+↓
+Step 3 ✗
+↓
+Answer ✗
+</code></pre></div>
+<p>后面往往全错。</p>
+<h4 id="不会探索">不会探索</h4>
+<p>CoT 通常只有一条路径：</p>
+<div class="highlight"><pre><span></span><code>Thought A
+↓
+Thought B
+↓
+Thought C
+</code></pre></div>
+<p>如果一开始选错方向，它不会自动尝试其他路径。</p>
+<p>这也是 Tree of Thoughts 后来出现的重要原因。</p>
+<h4 id="不会行动">不会行动</h4>
+<p>CoT 的所有知识都来自模型内部。</p>
+<p>面对：</p>
+<blockquote>
+<p>今天新加坡天气怎么样？</p>
+</blockquote>
+<p>CoT 只能想，不能查。</p>
+<p>它不能：</p>
+<div class="highlight"><pre><span></span><code>Search()
+Call Tool()
+</code></pre></div>
+<p>这正是 ReAct 出现的原因。</p>
+<hr />
+<h3 id="68-cot-与-react-的关系">6.8 CoT 与 ReAct 的关系</h3>
+<p>CoT：</p>
+<div class="highlight"><pre><span></span><code>Question
+↓
+Thought
+↓
+Thought
+↓
+Answer
+</code></pre></div>
+<p>解决的是：</p>
+<blockquote>
+<p>不会显式推理。</p>
+</blockquote>
+<p>ReAct：</p>
+<div class="highlight"><pre><span></span><code>Question
+↓
+Thought
+↓
+Action
+↓
+Observation
+↓
+Thought
+↓
+Answer
+</code></pre></div>
+<p>解决的是：</p>
+<blockquote>
+<p>不会行动。</p>
+</blockquote>
+<p>因此：</p>
+<div class="highlight"><pre><span></span><code>ReAct
+=
+CoT
++
+Action
++
+Observation
+</code></pre></div>
+<p>这也是 Agent 真正诞生的时刻。</p>
+<hr />
+<h3 id="本章小结_5">本章小结</h3>
+<p>本章我们理解了：</p>
+<div class="highlight"><pre><span></span><code>Emergence
+↓
+隐藏推理
+
+↓
+
+CoT
+↓
+显式推理
+
+↓
+
+ReAct
+↓
+推理 + 行动
+</code></pre></div>
+<p>CoT 不是教会模型推理，而是显式化推理。</p>
+<p>它给模型一张草稿纸。</p>
+<p>而 Agent，则是在这张草稿纸的基础上，第一次学会伸手触碰真实世界。</p>
+<hr />
+<h3 id="思考题_5">思考题</h3>
+<ol>
+<li>CoT 真的是在教会模型推理吗？</li>
+<li>Few-shot CoT 和 Zero-shot CoT 的区别是什么？</li>
+<li>为什么复杂问题拆解后更容易解决？</li>
+<li>CoT 最大的局限是什么？</li>
+<li>如果没有 CoT，ReAct 还会出现吗？</li>
+</ol>
+<hr />
+<h3 id="延伸阅读_5">延伸阅读</h3>
+<ul>
+<li>Chain-of-Thought Prompting Elicits Reasoning in Large Language Models（2022）</li>
+<li>Large Language Models are Zero-Shot Reasoners（2022）</li>
+<li>Self-Consistency Improves Chain of Thought Reasoning（2022）</li>
+</ul>
+<hr />
+<h3 id="本章对应论文_5">本章对应论文</h3>
+<ul>
+<li>Chain-of-Thought Prompting Elicits Reasoning in Large Language Models（2022）</li>
+<li>Large Language Models are Zero-Shot Reasoners（2022）</li>
+<li>Self-Consistency Improves Chain of Thought Reasoning（2022）</li>
+</ul>
+<hr />
+<p><a id="第七章-从-cot-到-react"></a></p>
+<h2 id="第七章-从-cot-到-react">第七章 从 CoT 到 ReAct</h2>
+<h3 id="本章导读_6">本章导读</h3>
+<p>如果把第二卷浓缩成一句话，它大概是：</p>
+<blockquote>
+<p>Transformer 让模型学会理解世界，CoT 让模型学会显式思考。</p>
+</blockquote>
+<p>于是一个问题出现了：</p>
+<blockquote>
+<p>如果模型已经会思考，那么 Agent 不就已经诞生了吗？</p>
+</blockquote>
+<p>答案是否定的。</p>
+<p>因为：</p>
+<blockquote>
+<p>会思考，不等于会行动。</p>
+</blockquote>
+<p>一个永远待在脑海中的思想家，和一个真正走进世界解决问题的人，是完全不同的存在。</p>
+<p>这一章，我们完成第二卷最后一个闭环：</p>
+<blockquote>
+<p>为什么 Agent 的本质，不是更聪明，而是学会行动？</p>
+</blockquote>
+<hr />
+<h3 id="71-cot一个优秀的思想家">7.1 CoT：一个优秀的思想家</h3>
+<p>CoT 的工作方式是：</p>
+<div class="highlight"><pre><span></span><code>Question
+↓
+Thought
+↓
+Thought
+↓
+Thought
+↓
+Answer
+</code></pre></div>
+<p>它能：</p>
+<ul>
+<li>分解问题；</li>
+<li>展开推理；</li>
+<li>逐步求解。</li>
+</ul>
+<p>因此，CoT 是一个优秀的思想家。</p>
+<p>但思想家不一定能解决现实问题。</p>
+<hr />
+<h3 id="72-会思考为什么还不够">7.2 会思考为什么还不够？</h3>
+<p>来看一个问题：</p>
+<blockquote>
+<p>今天新加坡的天气怎么样？我应该带伞吗？</p>
+</blockquote>
+<p>如果采用 CoT：</p>
+<div class="highlight"><pre><span></span><code>Thought：
+如果下雨就应该带伞。
+
+Thought：
+新加坡经常下雨。
+
+Answer：
+建议带伞。
+</code></pre></div>
+<p>看起来合理。</p>
+<p>但问题是：</p>
+<blockquote>
+<p>它根本不知道今天的天气。</p>
+</blockquote>
+<p>它只能脑补。</p>
+<p>CoT 的所有知识都来自模型内部，而现实世界是不断变化的。</p>
+<p>所以，光靠思考是不够的。</p>
+<hr />
+<h3 id="73-agent-的真正需求与世界交互">7.3 Agent 的真正需求：与世界交互</h3>
+<p>现实中的任务往往需要：</p>
+<div class="highlight"><pre><span></span><code>查资料
+调用工具
+获取反馈
+根据反馈调整策略
+</code></pre></div>
+<p>例如：</p>
+<blockquote>
+<p>帮我预订明天下午去东京的机票。</p>
+</blockquote>
+<p>这意味着 Agent 必须：</p>
+<div class="highlight"><pre><span></span><code>查看航班
+↓
+比较价格
+↓
+选择方案
+↓
+提交订单
+</code></pre></div>
+<p>而不只是想。</p>
+<p>于是，Agent 面临一个新的问题：</p>
+<blockquote>
+<p>如何把思考与行动结合起来？</p>
+</blockquote>
+<hr />
+<h3 id="74-reactreasoning-acting">7.4 ReAct：Reasoning + Acting</h3>
+<p>ReAct 提出了一个极其自然的框架。</p>
+<p>把：</p>
+<div class="highlight"><pre><span></span><code>Thought
+</code></pre></div>
+<p>扩展为：</p>
+<div class="highlight"><pre><span></span><code>Thought
+↓
+Action
+↓
+Observation
+↓
+Thought
+↓
+Action
+↓
+Observation
+……
+</code></pre></div>
+<p>最终得到答案。</p>
+<p>也就是：</p>
+<blockquote>
+<p>ReAct = Reasoning + Acting</p>
+</blockquote>
+<p>这也是第一卷的核心结论。</p>
+<hr />
+<h3 id="75-react-的工作方式">7.5 ReAct 的工作方式</h3>
+<p>问题：</p>
+<blockquote>
+<p>今天新加坡天气怎么样？要不要带伞？</p>
+</blockquote>
+<p>ReAct：</p>
+<div class="highlight"><pre><span></span><code>Thought：
+我需要获取实时天气。
+
+Action：
+Search["Singapore weather today"]
+
+Observation：
+32°C，雷阵雨。
+
+Thought：
+下雨概率较高。
+
+Answer：
+建议带伞出门。
+</code></pre></div>
+<p>与 CoT 相比，最大的区别在于：</p>
+<blockquote>
+<p>Observation 来自现实世界，而不是模型幻想。</p>
+</blockquote>
+<hr />
+<h3 id="76-observationagent-最容易被忽略的部分">7.6 Observation：Agent 最容易被忽略的部分</h3>
+<p>很多人在学习 ReAct 时，会关注 Thought 和 Action，却忽略 Observation。</p>
+<p>事实上，Observation 才是 Agent 的灵魂。</p>
+<p>因为：</p>
+<blockquote>
+<p>没有反馈，就无法调整行为。</p>
+</blockquote>
+<p>一个人闭着眼走路：</p>
+<div class="highlight"><pre><span></span><code>走
+↓
+继续走
+↓
+继续走
+</code></pre></div>
+<p>迟早撞墙。</p>
+<p>真正的 Agent 会：</p>
+<div class="highlight"><pre><span></span><code>观察
+↓
+行动
+↓
+观察
+↓
+修正
+</code></pre></div>
+<p>形成闭环。</p>
+<p>因此：</p>
+<blockquote>
+<p>Agent 的核心不是行动，而是基于反馈的行动。</p>
+</blockquote>
+<hr />
+<h3 id="77-react-为什么有效">7.7 ReAct 为什么有效？</h3>
+<p>ReAct 有效，是因为 GPT 已经拥有：</p>
+<div class="highlight"><pre><span></span><code>理解 Observation
+生成 Thought
+规划下一步
+</code></pre></div>
+<p>这些能力。</p>
+<p>ReAct 并没有创造新的智力。</p>
+<p>它只是改变了控制流。</p>
+<p>从：</p>
+<div class="highlight"><pre><span></span><code>Question
+↓
+Thought
+↓
+Answer
+</code></pre></div>
+<p>变成：</p>
+<div class="highlight"><pre><span></span><code>Question
+↓
+Thought
+↓
+Action
+↓
+Observation
+↓
+Thought
+↓
+Answer
+</code></pre></div>
+<p>因此，ReAct 成立的前提是：</p>
+<div class="highlight"><pre><span></span><code>Transformer
+↓
+GPT
+↓
+Emergence
+↓
+CoT
+</code></pre></div>
+<p>没有这些能力，ReAct 只是一个空壳。</p>
+<hr />
+<h3 id="78-从-chatbot-到-agent">7.8 从 ChatBot 到 Agent</h3>
+<p>ChatBot：</p>
+<div class="highlight"><pre><span></span><code>Question
+↓
+Answer
+</code></pre></div>
+<p>即使加入 CoT：</p>
+<div class="highlight"><pre><span></span><code>Question
+↓
+Thought
+↓
+Thought
+↓
+Answer
+</code></pre></div>
+<p>本质仍然是对话。</p>
+<p>Agent：</p>
+<div class="highlight"><pre><span></span><code>Question
+↓
+Thought
+↓
+Action
+↓
+Observation
+↓
+Thought
+↓
+Action
+↓
+Answer
+</code></pre></div>
+<p>本质变成执行。</p>
+<p>因此：</p>
+<blockquote>
+<p>Agent 的优势不在于更聪明，而在于它终于拥有了双手。</p>
+</blockquote>
+<hr />
+<h3 id="本章小结_6">本章小结</h3>
+<p>本章完成了整个第二卷最重要的认知闭环：</p>
+<div class="highlight"><pre><span></span><code>Transformer
+↓
+GPT
+↓
+Scaling
+↓
+Emergence
+↓
+CoT
+↓
+ReAct
+↓
+Agent
+</code></pre></div>
+<p>其中：</p>
+<div class="highlight"><pre><span></span><code>CoT：
+让模型学会显式思考。
+
+ReAct：
+让模型学会行动。
+</code></pre></div>
+<p>因此：</p>
+<blockquote>
+<p>Agent 并不是一种新的模型，而是建立在 Transformer 智力基础上的一种控制流革命。</p>
+</blockquote>
+<hr />
+<h3 id="思考题_6">思考题</h3>
+<ol>
+<li>CoT 与 ReAct 的本质区别是什么？</li>
+<li>为什么 Observation 在 Agent 中如此重要？</li>
+<li>如果没有实时反馈，Agent 会退化成什么？</li>
+<li>ChatBot 和 Agent 的边界在哪里？</li>
+<li>如果让你设计下一代 Agent，你会优先增强什么能力？</li>
+</ol>
+<hr />
+<h3 id="延伸阅读_6">延伸阅读</h3>
+<ul>
+<li>ReAct: Synergizing Reasoning and Acting in Language Models（2022）</li>
+<li>Toolformer: Language Models Can Teach Themselves to Use Tools（2023）</li>
+<li>Reflexion: Language Agents with Verbal Reinforcement Learning（2023）</li>
+</ul>
+<hr />
+<h3 id="本章对应论文_6">本章对应论文</h3>
+<ul>
+<li>ReAct（2022）</li>
+<li>Toolformer（2023）</li>
+<li>Reflexion（2023）</li>
+</ul>
+<hr />
+<p><a id="卷末总结"></a></p>
+<h2 id="卷末总结">卷末总结</h2>
+<p>如果把第二卷浓缩成一句话：</p>
+<blockquote>
+<p>Agent 并不是突然出现的。</p>
+</blockquote>
+<p>它经历了一条清晰的演化路径：</p>
+<div class="highlight"><pre><span></span><code>Transformer
+给了它大脑；
+
+GPT
+给了它知识；
+
+Scaling
+让它成长；
+
+Emergence
+让它开窍；
+
+CoT
+教会它思考；
+
+ReAct
+赋予它双手。
+</code></pre></div>
+<p>因此：</p>
+<blockquote>
+<p>Agent 的本质，不是一种新的模型，而是 Transformer 智力基础上的控制流演化。</p>
+</blockquote>
+<hr />
+<p><a id="第二卷核心认知框架"></a></p>
+<h2 id="第二卷核心认知框架">第二卷核心认知框架</h2>
+<div class="highlight"><pre><span></span><code>Agent ≠ 更大的模型
+
+Agent
+=
+Transformer（大脑）
++
+GPT（知识）
++
+CoT（思考）
++
+ReAct（行动）
+</code></pre></div>
+<p>进一步写成完整演化链路：</p>
+<div class="highlight"><pre><span></span><code>RNN
+↓
+Attention
+↓
+Transformer
+↓
+GPT
+↓
+Scaling Law
+↓
+Emergence
+↓
+CoT
+↓
+ReAct
+↓
+Agent
+</code></pre></div>
+<p>翻译成人类语言：</p>
+<div class="highlight"><pre><span></span><code>记忆
+↓
+关系
+↓
+理解
+↓
+知识
+↓
+涌现
+↓
+推理
+↓
+行动
+↓
+Agent
+</code></pre></div>
+<hr />
+<h2 id="衍生阅读">衍生阅读</h2>
+<p>第二卷主要解释 Agent 智力的模型基础。</p>
+<p>建议按下面顺序阅读：</p>
+<div class="highlight"><pre><span></span><code>1. Attention Is All You Need
+   https://arxiv.org/abs/1706.03762
+   Transformer 原论文，理解 Self-Attention 为什么改变序列建模。
+
+2. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding
+   https://arxiv.org/abs/1810.04805
+   理解 Transformer 在语言理解任务中的预训练范式。
+
+3. Language Models are Few-Shot Learners
+   https://arxiv.org/abs/2005.14165
+   GPT-3 论文，理解大模型、上下文学习和 Few-shot 能力。
+
+4. Scaling Laws for Neural Language Models
+   https://arxiv.org/abs/2001.08361
+   理解模型规模、数据、计算量和性能之间的关系。
+
+5. Emergent Abilities of Large Language Models
+   https://arxiv.org/abs/2206.07682
+   理解为什么规模增长后会出现新的能力表现。
+
+6. Chain-of-Thought Prompting Elicits Reasoning in Large Language Models
+   https://arxiv.org/abs/2201.11903
+   理解显式推理如何被 prompt 激活。
+
+7. PaLM: Scaling Language Modeling with Pathways
+   https://arxiv.org/abs/2204.02311
+   理解大模型规模化后的综合能力。
+
+8. ReAct: Synergizing Reasoning and Acting in Language Models
+   https://arxiv.org/abs/2210.03629
+   理解推理能力如何被连接到行动控制流。
+</code></pre></div>
+<p>阅读重点：</p>
+<div class="highlight"><pre><span></span><code>Transformer 解释“大脑结构”。
+GPT / Scaling 解释“能力来源”。
+CoT / ReAct 解释“能力如何被组织成 Agent 行为”。
+</code></pre></div>
+<hr />
+<p><a id="第三卷导读"></a></p>
+<h2 id="第三卷导读">第三卷导读</h2>
+<p>即使学会了行动，Agent 仍存在三个问题：</p>
+<div class="highlight"><pre><span></span><code>不会复盘
+不会探索
+不会修正错误
+</code></pre></div>
+<p>于是，下一次演化开始了。</p>
+<p>第三卷：</p>
+<blockquote>
+<p>《Reflexion 与 Tree of Thoughts：Agent 如何学会反思、探索与自我修正》</p>
+</blockquote>
+<p>我们将看到：</p>
+<blockquote>
+<p>Agent 如何从“会做事”，成长为“会成长”。</p>
+</blockquote>
+<p>如果说 ReAct 让 Agent 拥有了双手，那么 Reflexion 会让 Agent 拥有“错题本”，Tree of Thoughts 会让 Agent 学会在岔路口停下来思考：</p>
+<blockquote>
+<p>也许，还有更好的路。</p>
+</blockquote>
+<p>这也是现代 Agent 真正走向成熟的开始。</p>
+<hr />
+<p><a href="index.html">五卷总纲</a> · <a href="../topics/01-rag-and-tool-augmented-agents.html">配套阅读</a> · <a href="volume-01.html">上一篇</a> · <a href="volume-03.html">下一篇</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="volume-01.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 第一卷 · ReAct 与行动反馈">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                第一卷 · ReAct 与行动反馈
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="volume-03.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 第三卷 · 反思与搜索">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                第三卷 · 反思与搜索
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "navigation.top", "navigation.tabs", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/viewer.js"></script>
+      
+    
+  </body>
+</html>

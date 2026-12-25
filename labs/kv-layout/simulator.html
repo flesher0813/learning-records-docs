@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="vLLM V1 KV Cache 初始化与 Block 分配交互演示">
+  <title>vLLM KV Cache Flow Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">vLLM V1 · Paged KV Cache</p>
+        <h1>KV Cache Flow Lab</h1>
+        <p class="hero-copy">从 Hugging Face 模型配置，到 KVCacheSpec、Group、KVCacheConfig 和运行时 Block 分配。</p>
+      </div>
+      <div class="hero-status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="phaseLabel">Engine startup</span>
+      </div>
+    </header>
+
+    <section class="control-deck" aria-label="动画控制台">
+      <div class="scenario-controls" aria-label="请求参数">
+        <label class="model-field">
+          <span>模型 / KV 架构</span>
+          <select id="modelSelect">
+            <option value="gqa">GQA · Qwen2.5-7B</option>
+            <option value="mla">MLA · DeepSeek-V2-Lite</option>
+            <option value="mamba">Mamba hybrid · Qwen3.5</option>
+            <option value="deepseekV4">DeepSeek V4 Flash</option>
+            <option value="glm52">GLM-5.2 DSA</option>
+          </select>
+        </label>
+        <label class="number-field">
+          <span>Block size</span>
+          <input id="blockSizeInput" type="number" min="16" max="4096" value="16" step="16" inputmode="numeric" aria-describedby="blockSizeHint">
+          <small id="blockSizeHint">16 的倍数</small>
+        </label>
+        <label class="number-field">
+          <span>最大 tokens</span>
+          <input id="maxTokensInput" type="number" min="16" max="4096" value="256" step="16" aria-describedby="maxTokensHint">
+          <small id="maxTokensHint">自动对齐 Block size</small>
+        </label>
+        <label class="range-field">
+          <span>缓存命中率 <strong id="hitRateValue">50</strong>%</span>
+          <input id="hitRateRange" type="range" min="0" max="100" value="50" step="5">
+        </label>
+      </div>
+    </section>
+
+    <div class="step-dock">
+      <div class="playback-controls floating-playback" aria-label="悬浮步骤控制">
+        <span class="floating-step" id="floatingStep">01 / 12</span>
+        <button class="icon-button" id="prevButton" type="button" aria-label="上一步">←</button>
+        <button class="primary-button" id="playButton" type="button">
+          <span id="playIcon">▶</span>
+          <span id="playLabel">自动播放</span>
+        </button>
+        <button class="icon-button" id="nextButton" type="button" aria-label="下一步">→</button>
+        <button class="text-button" id="resetButton" type="button">重置</button>
+      </div>
+
+      <div class="step-rail-scroll" id="stepRailScroll">
+        <nav class="timeline" id="timeline" aria-label="KV Cache 流程步骤"></nav>
+        <div class="step-meaning-rail" id="stepMeaningRail" aria-label="每一步的作用"></div>
+      </div>
+
+      <section class="explanation" id="stepExplanation" aria-live="polite">
+        <div class="explanation-index" id="explanationIndex">01</div>
+        <div>
+          <h2 id="stepTitle">读取模型配置</h2>
+          <p id="stepDescription"></p>
+          <p class="source-path" id="sourcePath"></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel config-panel" id="configPipeline" aria-labelledby="configPipelineTitle">
+      <div class="panel-heading config-heading">
+        <div>
+          <p class="panel-kicker">Configuration transformation</p>
+          <h2 id="configPipelineTitle">模型配置如何变成 vLLM KVCacheConfig</h2>
+        </div>
+        <div class="model-source">
+          <span class="metric-chip" id="modelBadge">GQA</span>
+          <a id="modelSourceLink" href="#" target="_blank" rel="noreferrer">Hugging Face config.json ↗</a>
+        </div>
+      </div>
+
+      <div class="model-intro">
+        <div>
+          <strong id="modelName">Qwen2.5-7B-Instruct</strong>
+          <span id="modelRepo">Qwen/Qwen2.5-7B-Instruct</span>
+        </div>
+        <p id="modelSummary"></p>
+      </div>
+
+      <div class="config-flow">
+        <article class="config-stage" data-config-stage="hf">
+          <div class="config-stage-heading">
+            <span class="stage-number">01</span>
+            <div><strong>HF config.json</strong><small>模型结构输入</small></div>
+          </div>
+          <pre class="config-json"><code id="configJson"></code></pre>
+        </article>
+
+        <div class="flow-arrow" aria-hidden="true">→</div>
+
+        <article class="config-stage" data-config-stage="spec">
+          <div class="config-stage-heading">
+            <span class="stage-number">02</span>
+            <div><strong>KVCacheSpec</strong><small>每个 layer 上报</small></div>
+          </div>
+          <div class="spec-list" id="specList"></div>
+        </article>
+
+        <div class="flow-arrow" aria-hidden="true">→</div>
+
+        <article class="config-stage" data-config-stage="group">
+          <div class="config-stage-heading">
+            <span class="stage-number">03</span>
+            <div><strong>KV cache groups</strong><small>同类 spec 统一管理</small></div>
+          </div>
+          <div class="group-list" id="groupList"></div>
+        </article>
+
+        <div class="flow-arrow" aria-hidden="true">→</div>
+
+        <article class="config-stage" data-config-stage="kvconfig">
+          <div class="config-stage-heading">
+            <span class="stage-number">04</span>
+            <div><strong>KVCacheConfig</strong><small>分配与调度共同输入</small></div>
+          </div>
+          <pre class="kv-config-code"><code id="kvConfigCode"></code></pre>
+        </article>
+      </div>
+
+      <section class="grouping-algorithm" id="groupingAlgorithm" aria-labelledby="groupingAlgorithmTitle">
+        <div class="grouping-algorithm-heading">
+          <div>
+            <span id="groupingAlgorithmTitle">_get_kv_cache_groups_uniform_page_size()</span>
+            <small>把重复的 Hybrid layer pattern 转成等层数 KV cache groups</small>
+          </div>
+          <span class="route-badge" id="groupingRouteBadge">BRANCH</span>
+        </div>
+
+        <div class="grouping-algorithm-flow">
+          <article class="grouping-stage">
+            <span class="grouping-stage-number">1</span>
+            <div><strong>路由与 page 前置条件</strong><div id="groupingRoute"></div></div>
+          </article>
+          <div class="grouping-arrow" aria-hidden="true">→</div>
+          <article class="grouping-stage">
+            <span class="grouping-stage-number">2</span>
+            <div><strong>按 KVCacheSpec 分桶 / 合并</strong><div id="groupingBuckets"></div></div>
+          </article>
+          <div class="grouping-arrow" aria-hidden="true">→</div>
+          <article class="grouping-stage">
+            <span class="grouping-stage-number">3</span>
+            <div><strong>选择相同 group_size</strong><div id="groupingSize"></div></div>
+          </article>
+          <div class="grouping-arrow" aria-hidden="true">→</div>
+          <article class="grouping-stage">
+            <span class="grouping-stage-number">4</span>
+            <div><strong>按 stride 拆组 / padding</strong><div id="groupingSplit"></div></div>
+          </article>
+        </div>
+        <p class="grouping-outcome" id="groupingOutcome"></p>
+      </section>
+
+      <div class="layer-map-wrap">
+        <div class="layer-map-heading">
+          <span>Layer → Group 映射</span>
+          <span id="layerMapHint"></span>
+        </div>
+        <div class="layer-map" id="layerMap" role="img" aria-label="模型层到 KV cache group 的映射"></div>
+        <div class="group-legend" id="groupLegend"></div>
+      </div>
+
+      <div class="tensor-layout-builder" id="tensorLayoutBuilder">
+        <div class="tensor-layout-heading">
+          <div>
+            <span>Group → Tensor Layout Builder</span>
+            <small>按本地 vLLM 代码展示 KVCacheTensor.shared_by，以及一个 physical block 包含哪些 layer page</small>
+          </div>
+          <span class="metric-chip" id="resolvedLayout">LBNHC · layer-outer</span>
+        </div>
+
+        <div class="tensor-layout-flow">
+          <section class="layout-stage" data-layout-stage="pages">
+            <div class="layout-stage-title"><span>1</span>KVCacheGroupSpec</div>
+            <div class="layout-group-pages" id="layoutGroupPages"></div>
+          </section>
+
+          <div class="layout-operator" aria-hidden="true">config planner →</div>
+
+          <section class="layout-stage" data-layout-stage="descriptors">
+            <div class="layout-stage-title"><span>2</span>KVCacheTensor allocation plan</div>
+            <p class="layout-stage-caption">size 决定每次 torch.zeros 的大小；shared_by 表示哪些 cache layer 共用这个 raw tensor。</p>
+            <div class="tensor-descriptors" id="tensorDescriptors"></div>
+          </section>
+
+          <div class="layout-operator" aria-hidden="true">torch.zeros →</div>
+
+          <section class="layout-stage" data-layout-stage="backing">
+            <div class="layout-stage-title"><span>3</span><b id="backingStageTitle">Physical raw tensors</b></div>
+            <p class="layout-stage-caption" id="backingStageCaption"></p>
+            <div class="backing-formula" id="backingFormula"></div>
+            <div class="backing-blocks" id="backingBlocks"></div>
+          </section>
+
+          <div class="layout-operator physical-block-operator" aria-hidden="true">↓ take block b from every raw tensor</div>
+
+          <section class="layout-stage" data-layout-stage="views">
+            <div class="layout-stage-title"><span>4</span>Physical block b contains</div>
+            <p class="layout-stage-caption" id="physicalBlockCaption">横切所有 raw tensor，查看同一个 block ID 对应的 layer pages。</p>
+            <div class="physical-block-contents" id="physicalBlockContents"></div>
+          </section>
+        </div>
+
+        <p class="layout-note" id="layoutNote"></p>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <article class="panel gpu-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Worker · GPU</p>
+            <h2>显存、raw tensors 与 Physical Blocks</h2>
+          </div>
+          <span class="metric-chip" id="memoryMetric">80 GiB baseline</span>
+        </div>
+
+        <div class="gpu-frame">
+          <div class="memory-bar" id="memoryBar" role="img" aria-label="GPU 显存布局"></div>
+          <div class="memory-legend" id="memoryLegend"></div>
+        </div>
+
+        <div class="tensor-field" id="tensorField" aria-label="KV cache tensor 示意">
+          <div class="empty-state">
+            <span class="empty-icon">◇</span>
+            <span>等待 KVCacheConfig</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel trace-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">EngineCore · Scheduler</p>
+            <h2>调用链</h2>
+          </div>
+          <span class="metric-chip" id="stepMetric">01 / 12</span>
+        </div>
+
+        <ol class="call-stack" id="callStack"></ol>
+
+        <div class="formula-box">
+          <span class="formula-label" id="formulaLabel">当前计算</span>
+          <code id="formulaCode"></code>
+        </div>
+      </article>
+
+      <article class="panel request-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Request · block table</p>
+            <h2>Token → Block 映射</h2>
+          </div>
+          <span class="metric-chip" id="requestMetric">尚未进入</span>
+        </div>
+
+        <div class="token-track" id="tokenTrack" aria-label="请求 token 分组"></div>
+        <div class="request-block-table" id="requestBlockTable">
+          <span class="muted">等待请求进入 Scheduler</span>
+        </div>
+      </article>
+
+      <article class="panel manager-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">KVCacheCoordinator · per group</p>
+            <h2>Prefix 命中与 SingleType Manager 分配</h2>
+          </div>
+          <span class="metric-chip" id="managerMetric">尚未进入</span>
+        </div>
+
+        <div class="manager-columns" aria-hidden="true">
+          <span>Group / Manager</span><span>① lookup</span><span>② capacity check</span><span>③ allocate</span>
+        </div>
+        <div class="manager-flow" id="managerFlow">
+          <span class="muted">等待请求进入 Scheduler</span>
+        </div>
+        <p class="manager-summary" id="managerSummary"></p>
+      </article>
+
+      <article class="panel pool-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Scheduler · BlockPool</p>
+            <h2>Block 状态与空闲队列</h2>
+          </div>
+          <span class="metric-chip" id="poolMetric">未初始化</span>
+        </div>
+
+        <div class="block-grid" id="blockGrid" aria-label="Block pool"></div>
+
+        <div class="queue-lane">
+          <div class="queue-header">
+            <span>free_block_queue</span>
+            <span id="queueHint">popleft →</span>
+          </div>
+          <div class="queue-track" id="queueTrack"></div>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <span>教学模型：BlockPool 仅展示 12 个采样 Block；真实数量由显存预算和所有 KV Cache group 的 page size 决定。</span>
+      <a href="index.html">查看设计文档</a>
+    </footer>
+  </main>
+
+  <script src="model-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

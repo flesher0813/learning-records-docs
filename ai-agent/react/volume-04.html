@@ -1,0 +1,10083 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://flesher0813.github.io/learning-records-docs/ai-agent/react/volume-04.html">
+      
+      
+        <link rel="prev" href="volume-03.html">
+      
+      
+        <link rel="next" href="volume-05.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>第四卷 · 规划、多智能体与状态机 - Learning Records</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/handbook.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#第四卷-规划多智能体与状态机" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../index.html" title="Learning Records" class="md-header__button md-logo" aria-label="Learning Records" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning Records
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第四卷 · 规划、多智能体与状态机
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  学习指南
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../vllm/index.html" class="md-tabs__link">
+          
+  
+  
+  vLLM
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sglang/index.html" class="md-tabs__link">
+          
+  
+  
+  SGLang
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ucm/index.html" class="md-tabs__link">
+          
+  
+  
+  UCM
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../index.html" class="md-tabs__link">
+          
+  
+  
+  AI Agent
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ai-infra/index.html" class="md-tabs__link">
+          
+  
+  
+  AI Infra
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../comparison/index.html" class="md-tabs__link">
+          
+  
+  
+  引擎对比
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../labs/index.html" class="md-tabs__link">
+          
+  
+  
+  交互实验室
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../practice/index.html" class="md-tabs__link">
+          
+  
+  
+  工程实践
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Learning Records" class="md-nav__button md-logo" aria-label="Learning Records" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Learning Records
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    vLLM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM · KV Cache 与模型适配
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 原理与布局
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    KV Cache 原理与布局
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/concepts/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 概念与标准化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/concepts/terminology.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 核心术语与地址口径
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/concepts/layout-standardization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM RFC #42082：KV Cache 布局标准化、实现链路及 UCM 影响
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    初始化与分配
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    初始化与分配
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/initialization/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM 初始化 · 从配置到绑定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/initialization/call-chain.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM V1 KV Cache Initialization Walkthrough
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/initialization/step-products.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM KV Cache 初始化：每一步的产物与模型实例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/initialization/model-walkthroughs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qwen3.5 与 GLM-5.3-Flash：KV Cache 初始化逐步产物
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型实例
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    模型实例
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 模型专题
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2" id="__nav_2_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM KV Cache 模型索引
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM KV Cache 模型索引
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM KV Cache 模型索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2_2" id="__nav_2_4_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_4_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM-5.2 KV Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-2/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-2/vllm-cuda-main.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 在 vLLM 中的 KV Cache 结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2_3" id="__nav_2_4_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_4_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM-5.3 KV Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-3/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-3/kv-cache-layout.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3 KV Cache Layout 标准化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2_4" id="__nav_2_4_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash KV Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_4_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM-5.3-Flash KV Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-3-flash/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash KV Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2_4_2" id="__nav_2_4_2_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash：vLLM CUDA
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_4_2_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM-5.3-Flash：vLLM CUDA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-3-flash/vllm-cuda/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash：vLLM CUDA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/glm/glm-5-3-flash/vllm-cuda/image-vs-pr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash 在 vLLM 中的 KV Cache 结构及 UCM 适配分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_3" id="__nav_2_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qwen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Qwen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/qwen/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qwen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/models/qwen/qwen3-5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qwen3.5 KV Cache 索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM-Ascend
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    vLLM-Ascend
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/ascend/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM-Ascend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/ascend/glm-5-2-ascend-0-23-0rc1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 在 vLLM Ascend 0.23.0rc1 中的 KV Cache 结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/ascend/glm-5-2-ascend-main.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 在 vLLM Ascend main 中的 KV Cache 结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 图片与动图索引
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    KV Cache 图片与动图索引
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/images/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 图片与动图索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 动图生成脚本
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    KV Cache 动图生成脚本
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vllm/scripts/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 动图生成脚本
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SGLang
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang 推理流程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scheduler
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scheduler
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/scheduler/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scheduler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/scheduler/scheduler-flow.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    调度主流程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/scheduler/prefill-adder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    预填充准入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/scheduler/scheduler-sequence.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    请求时序
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    KV Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/kv-cache/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang · 启动与缓存对象交接
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/kv-cache/memory-allocation-main.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型容量与显存计算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/kv-cache/runtime.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    运行时分配与前缀复用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    HiCache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/hicache/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/hicache/hf3fs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache HF3FS Storage Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/hicache/page-buffer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache 页缓冲区与地址计算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unified Radix Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Unified Radix Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/unified-radix-cache/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang Unified Radix Cache 集成
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/faq.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UCM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM · 外部缓存接入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM Connector
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    vLLM Connector
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/vllm-connector/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM Connector · 接入契约与验收
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/vllm-connector/compatibility-matrix.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM KV Cache 兼容矩阵
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    HiCache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/hicache/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/hicache/optimization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM HiCache 性能改进记录
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/hicache/pp-support.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM HiCache 与 SGLang Pipeline Parallelism 支持分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Linker
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    External Linker
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Linker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/page-keys.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linker page keys、存储身份与 v2 兼容性设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/tp-blocks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linker v2 单机 TP 下的 Block ID、MLA 与 KV 头共享
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/tp-topology.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP 拓扑下的写入、读取与 Store 准入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/v2-current.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Store Adapter 实现
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/v2-communication.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linker v2 通信开销与故障路径
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/metrics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM 接入 SGLang metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/linker/v2-block-size-alternatives.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM Store v2 的 FA 与 SWA 槽位放大解决方案对比
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/store-v2-upgrade.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM v2 升级设计与未解决问题
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    历史方案
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    历史方案
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/history/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    历史方案
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/history/integration-options-v1.2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    【历史】UCM 接入 SGLang：实现方案细化与架构评估（v1.2）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/history/linker-v1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    【历史】UCM 通过 External Linker 接入 SGLang L1 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ucm/history/linker-v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    【历史】SGLang 通过 External Linker 接入 UCM Store v2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Agent
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI Agent
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Agent 架构学习指南（2026版）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ReAct 精读
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ReAct 精读
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ReAct 精读 · 五卷阅读路线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="volume-01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一卷 · ReAct 与行动反馈
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="volume-02.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二卷 · Transformer 与模型能力
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="volume-03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第三卷 · 反思与搜索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第四卷 · 规划、多智能体与状态机
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="volume-04.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第四卷 · 规划、多智能体与状态机
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#目录" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#卷首语" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卷首语
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#学习路线图" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        学习路线图
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第一章-为什么单体-agent-不够" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第一章 为什么单体 Agent 不够？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第一章 为什么单体 Agent 不够？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-单体-agent-的优势" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 单体 Agent 的优势
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-第一个问题长任务会压垮上下文" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 第一个问题：长任务会压垮上下文
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-第二个问题复杂任务需要显式规划" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 第二个问题：复杂任务需要显式规划
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-第三个问题复杂任务需要角色分工" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 第三个问题：复杂任务需要角色分工
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-第四个问题复杂流程需要状态机" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 第四个问题：复杂流程需要状态机
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-本章小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#延伸阅读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第二章-plan-and-execute把任务拆成计划与执行" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第二章 Plan-and-Execute：把任务拆成计划与执行
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第二章 Plan-and-Execute：把任务拆成计划与执行">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-react-的隐式规划" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 ReAct 的隐式规划
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-plan-and-execute-的基本结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Plan-and-Execute 的基本结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-一个简单例子" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 一个简单例子
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-planner-的真正职责" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Planner 的真正职责
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-executor-的真正职责" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Executor 的真正职责
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-evaluator-为什么重要" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Evaluator 为什么重要
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-plan-and-execute-的局限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 Plan-and-Execute 的局限
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文与范式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文与范式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第三章-generative-agents让-agent-拥有长期生活轨迹" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第三章 Generative Agents：让 Agent 拥有长期生活轨迹
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第三章 Generative Agents：让 Agent 拥有长期生活轨迹">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#31-generative-agents-要解决什么问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Generative Agents 要解决什么问题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-论文中的三层记忆机制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 论文中的三层记忆机制
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-memory-stream记忆不是聊天记录" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Memory Stream：记忆不是聊天记录
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-reflection从事件到认知" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Reflection：从事件到认知
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-planning让行为形成日程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Planning：让行为形成日程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-多-agent-社会的意义" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 多 Agent 社会的意义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-generative-agents-的贡献" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Generative Agents 的贡献
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-generative-agents-的局限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Generative Agents 的局限
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第四章-voyager开放世界中的终身学习-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第四章 Voyager：开放世界中的终身学习 Agent
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第四章 Voyager：开放世界中的终身学习 Agent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#41-voyager-的基本结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Voyager 的基本结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-automatic-curriculum自己给自己布置任务" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Automatic Curriculum：自己给自己布置任务
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-skill-library技能不是记忆而是可调用能力" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Skill Library：技能不是记忆，而是可调用能力
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-iterative-prompting让失败变成调试过程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Iterative Prompting：让失败变成调试过程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-voyager-为什么重要" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Voyager 为什么重要
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-voyager-的局限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Voyager 的局限
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第五章-autogen多-agent-如何通过对话协作" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第五章 AutoGen：多 Agent 如何通过对话协作
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第五章 AutoGen：多 Agent 如何通过对话协作">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#51-多-agent-的基本单位消息" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 多 Agent 的基本单位：消息
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-角色多-agent-的真正价值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 角色：多 Agent 的真正价值
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-对话轮次与终止条件" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 对话轮次与终止条件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-human-in-the-loop人类不是旁观者" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Human-in-the-loop：人类不是旁观者
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-多-agent-协作的常见模式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 多 Agent 协作的常见模式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-autogen-的贡献" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 AutoGen 的贡献
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-autogen-的局限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 AutoGen 的局限
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文与框架" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文与框架
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第六章-langgraph把-agent-变成可控状态机" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第六章 LangGraph：把 Agent 变成可控状态机
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第六章 LangGraph：把 Agent 变成可控状态机">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#61-从链到图" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 从链到图
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-stateagent-系统的共享工作台" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 State：Agent 系统的共享工作台
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-node把职责变成模块" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Node：把职责变成模块
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-edge控制下一步去哪里" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Edge：控制下一步去哪里
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-checkpoint长期运行必须可恢复" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Checkpoint：长期运行必须可恢复
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-human-interrupt把人工介入变成流程节点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 Human Interrupt：把人工介入变成流程节点
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#67-langgraph-的意义" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 LangGraph 的意义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#68-langgraph-的局限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8 LangGraph 的局限
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应框架与思想" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应框架与思想
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第七章-现代-agent-系统架构总览" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第七章 现代 Agent 系统架构总览
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第七章 现代 Agent 系统架构总览">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#71-现代-agent-不再是一个循环" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 现代 Agent 不再是一个循环
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-七个核心模块" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 七个核心模块
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-三类状态" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 三类状态
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-三种协作方式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 三种协作方式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-为什么现代-agent-越来越像操作系统" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5 为什么现代 Agent 越来越像操作系统
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#76-架构选择原则" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6 架构选择原则
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第八章-工程实现如何搭建可控的多-agent-系统" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第八章 工程实现：如何搭建可控的多 Agent 系统
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第八章 工程实现：如何搭建可控的多 Agent 系统">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#81-从任务类型开始而不是从框架开始" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 从任务类型开始，而不是从框架开始
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-最小-plan-and-execute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 最小 Plan-and-Execute
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-最小多-agent-协作" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 最小多 Agent 协作
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-最小状态机" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 最小状态机
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-状态-schema-怎么设计" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 状态 schema 怎么设计
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#86-终止条件怎么设计" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6 终止条件怎么设计
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#87-可观测性与调试" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7 可观测性与调试
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#88-安全边界" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8 安全边界
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#89-实战检查清单" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9 实战检查清单
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#卷末总结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卷末总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第四卷核心认知框架" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第四卷核心认知框架
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#附录a-plan-and-execute-极简实现" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录A Plan-and-Execute 极简实现
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#附录b-多-agent-对话极简实现" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录B 多 Agent 对话极简实现
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#附录c-状态机-agent-极简实现" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录C 状态机 Agent 极简实现
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#附录d-agent-演化图谱" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录D Agent 演化图谱
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#附录e-术语表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录E 术语表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#附录f-推荐阅读路线" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录F 推荐阅读路线
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#衍生阅读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        衍生阅读
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第五卷导读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第五卷导读
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="volume-05.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第五卷 · 评测、安全与部署
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拓展阅读
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    拓展阅读
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拓展阅读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/01-rag-and-tool-augmented-agents.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 1 · RAG 与方案选择
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/02-tool-use-function-calling-and-mcp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 2 · 工具调用与 MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/03-memory-vector-databases-and-context-engineering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 3 · 记忆与上下文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/04-workflows-agents-and-state-machines.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 4 · 工作流与状态机
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/05-community-study-tips.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 5 · 项目学习方法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI Infra
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-infra/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra · 推理系统基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra 配图
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI Infra 配图
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-infra/assets/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra 配图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2_2" id="__nav_6_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    推理面试配图
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    推理面试配图
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-infra/assets/inference-interview/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    推理面试配图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-infra/compute-and-communication.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算与通信原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-infra/inference-interview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    推理面试与算例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-infra/review-checklist.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra · 复习清单
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    引擎对比
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    引擎对比
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comparison/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM V1 与 SGLang SRT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    配图索引
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    配图索引
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comparison/images/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    配图索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comparison/sglang-vllm-call-paths.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang 与 vLLM V1 的请求调用链
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    交互实验室
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    交互实验室
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    交互实验室
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/engine-comparison.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    引擎对比实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/hicache.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache 预取与请求等待
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/linker.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linker v2 · 单机 TP 图解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/kv-cache.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 布局模拟器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_6" id="__nav_8_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模拟器设计
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    模拟器设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/kv-layout/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM KV Cache Flow Lab 设计文档
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工程实践
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    工程实践
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工程实践
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/design.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    技术方案设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/source.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    源码分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/debug.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    问题排查
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/benchmark.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    性能测试
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/feature-template.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    技术特性写作模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/inventory.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    文档盘点
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_9_8" id="__nav_9_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    暂缓整理的 GLM 材料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    暂缓整理的 GLM 材料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/archive/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    暂缓整理的 GLM 材料
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/archive/glm-5-3-flash-a3-image-analysis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM-Ascend GLM-5.3-Flash A3 镜像实现分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#目录" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#卷首语" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卷首语
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#学习路线图" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        学习路线图
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第一章-为什么单体-agent-不够" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第一章 为什么单体 Agent 不够？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第一章 为什么单体 Agent 不够？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-单体-agent-的优势" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 单体 Agent 的优势
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-第一个问题长任务会压垮上下文" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 第一个问题：长任务会压垮上下文
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-第二个问题复杂任务需要显式规划" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 第二个问题：复杂任务需要显式规划
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-第三个问题复杂任务需要角色分工" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 第三个问题：复杂任务需要角色分工
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-第四个问题复杂流程需要状态机" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 第四个问题：复杂流程需要状态机
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-本章小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#延伸阅读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第二章-plan-and-execute把任务拆成计划与执行" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第二章 Plan-and-Execute：把任务拆成计划与执行
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第二章 Plan-and-Execute：把任务拆成计划与执行">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-react-的隐式规划" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 ReAct 的隐式规划
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-plan-and-execute-的基本结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Plan-and-Execute 的基本结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-一个简单例子" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 一个简单例子
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-planner-的真正职责" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Planner 的真正职责
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-executor-的真正职责" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Executor 的真正职责
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-evaluator-为什么重要" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Evaluator 为什么重要
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-plan-and-execute-的局限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 Plan-and-Execute 的局限
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文与范式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文与范式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第三章-generative-agents让-agent-拥有长期生活轨迹" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第三章 Generative Agents：让 Agent 拥有长期生活轨迹
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第三章 Generative Agents：让 Agent 拥有长期生活轨迹">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#31-generative-agents-要解决什么问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Generative Agents 要解决什么问题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-论文中的三层记忆机制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 论文中的三层记忆机制
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-memory-stream记忆不是聊天记录" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Memory Stream：记忆不是聊天记录
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-reflection从事件到认知" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Reflection：从事件到认知
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-planning让行为形成日程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Planning：让行为形成日程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-多-agent-社会的意义" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 多 Agent 社会的意义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-generative-agents-的贡献" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Generative Agents 的贡献
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-generative-agents-的局限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Generative Agents 的局限
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第四章-voyager开放世界中的终身学习-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第四章 Voyager：开放世界中的终身学习 Agent
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第四章 Voyager：开放世界中的终身学习 Agent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#41-voyager-的基本结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Voyager 的基本结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-automatic-curriculum自己给自己布置任务" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Automatic Curriculum：自己给自己布置任务
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-skill-library技能不是记忆而是可调用能力" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Skill Library：技能不是记忆，而是可调用能力
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-iterative-prompting让失败变成调试过程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Iterative Prompting：让失败变成调试过程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-voyager-为什么重要" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Voyager 为什么重要
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-voyager-的局限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Voyager 的局限
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第五章-autogen多-agent-如何通过对话协作" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第五章 AutoGen：多 Agent 如何通过对话协作
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第五章 AutoGen：多 Agent 如何通过对话协作">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#51-多-agent-的基本单位消息" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 多 Agent 的基本单位：消息
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-角色多-agent-的真正价值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 角色：多 Agent 的真正价值
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-对话轮次与终止条件" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 对话轮次与终止条件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-human-in-the-loop人类不是旁观者" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Human-in-the-loop：人类不是旁观者
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-多-agent-协作的常见模式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 多 Agent 协作的常见模式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-autogen-的贡献" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 AutoGen 的贡献
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-autogen-的局限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 AutoGen 的局限
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应论文与框架" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应论文与框架
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第六章-langgraph把-agent-变成可控状态机" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第六章 LangGraph：把 Agent 变成可控状态机
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第六章 LangGraph：把 Agent 变成可控状态机">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#61-从链到图" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 从链到图
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-stateagent-系统的共享工作台" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 State：Agent 系统的共享工作台
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-node把职责变成模块" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Node：把职责变成模块
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-edge控制下一步去哪里" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Edge：控制下一步去哪里
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-checkpoint长期运行必须可恢复" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Checkpoint：长期运行必须可恢复
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-human-interrupt把人工介入变成流程节点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 Human Interrupt：把人工介入变成流程节点
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#67-langgraph-的意义" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 LangGraph 的意义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#68-langgraph-的局限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8 LangGraph 的局限
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章对应框架与思想" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章对应框架与思想
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第七章-现代-agent-系统架构总览" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第七章 现代 Agent 系统架构总览
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第七章 现代 Agent 系统架构总览">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#71-现代-agent-不再是一个循环" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 现代 Agent 不再是一个循环
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-七个核心模块" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 七个核心模块
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-三类状态" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 三类状态
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-三种协作方式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 三种协作方式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-为什么现代-agent-越来越像操作系统" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5 为什么现代 Agent 越来越像操作系统
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#76-架构选择原则" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6 架构选择原则
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第八章-工程实现如何搭建可控的多-agent-系统" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第八章 工程实现：如何搭建可控的多 Agent 系统
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第八章 工程实现：如何搭建可控的多 Agent 系统">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#本章导读_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章导读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#81-从任务类型开始而不是从框架开始" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 从任务类型开始，而不是从框架开始
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-最小-plan-and-execute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 最小 Plan-and-Execute
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-最小多-agent-协作" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 最小多 Agent 协作
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-最小状态机" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 最小状态机
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-状态-schema-怎么设计" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 状态 schema 怎么设计
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#86-终止条件怎么设计" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6 终止条件怎么设计
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#87-可观测性与调试" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7 可观测性与调试
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#88-安全边界" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8 安全边界
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#89-实战检查清单" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9 实战检查清单
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本章小结_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#思考题_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考题
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#卷末总结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卷末总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第四卷核心认知框架" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第四卷核心认知框架
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#附录a-plan-and-execute-极简实现" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录A Plan-and-Execute 极简实现
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#附录b-多-agent-对话极简实现" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录B 多 Agent 对话极简实现
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#附录c-状态机-agent-极简实现" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录C 状态机 Agent 极简实现
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#附录d-agent-演化图谱" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录D Agent 演化图谱
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#附录e-术语表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录E 术语表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#附录f-推荐阅读路线" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录F 推荐阅读路线
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#衍生阅读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        衍生阅读
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第五卷导读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第五卷导读
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="第四卷-规划多智能体与状态机">第四卷 · 规划、多智能体与状态机</h1>
+<p>怎样分配任务、保存状态并控制终止？</p>
+<p><a href="index.html">五卷总纲</a> · <a href="../topics/04-workflows-agents-and-state-machines.html">配套阅读</a> · <a href="volume-03.html">上一篇</a> · <a href="volume-05.html">下一篇</a></p>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#卷首语">卷首语</a></li>
+<li><a href="#学习路线图">学习路线图</a></li>
+<li><a href="#第一章-为什么单体-agent-不够">第一章 为什么单体 Agent 不够？</a></li>
+<li><a href="#第二章-plan-and-execute把任务拆成计划与执行">第二章 Plan-and-Execute：把任务拆成计划与执行</a></li>
+<li><a href="#第三章-generative-agents让-agent-拥有长期生活轨迹">第三章 Generative Agents：让 Agent 拥有长期生活轨迹</a></li>
+<li><a href="#第四章-voyager开放世界中的终身学习-agent">第四章 Voyager：开放世界中的终身学习 Agent</a></li>
+<li><a href="#第五章-autogen多-agent-如何通过对话协作">第五章 AutoGen：多 Agent 如何通过对话协作</a></li>
+<li><a href="#第六章-langgraph把-agent-变成可控状态机">第六章 LangGraph：把 Agent 变成可控状态机</a></li>
+<li><a href="#第七章-现代-agent-系统架构总览">第七章 现代 Agent 系统架构总览</a></li>
+<li><a href="#第八章-工程实现如何搭建可控的多-agent-系统">第八章 工程实现：如何搭建可控的多 Agent 系统</a></li>
+<li><a href="#卷末总结">卷末总结</a></li>
+<li><a href="#第四卷核心认知框架">第四卷核心认知框架</a></li>
+<li><a href="#附录a-plan-and-execute-极简实现">附录A Plan-and-Execute 极简实现</a></li>
+<li><a href="#附录b-多-agent-对话极简实现">附录B 多 Agent 对话极简实现</a></li>
+<li><a href="#附录c-状态机-agent-极简实现">附录C 状态机 Agent 极简实现</a></li>
+<li><a href="#附录d-agent-演化图谱">附录D Agent 演化图谱</a></li>
+<li><a href="#附录e-术语表">附录E 术语表</a></li>
+<li><a href="#附录f-推荐阅读路线">附录F 推荐阅读路线</a></li>
+<li><a href="#第五卷导读">第五卷导读</a></li>
+</ul>
+<p><a id="卷首语"></a></p>
+<h2 id="卷首语">卷首语</h2>
+<p>前三卷讲完后，我们已经拥有了一个越来越完整的 Agent：</p>
+<div class="highlight"><pre><span></span><code>Transformer
+给了它大脑。
+
+CoT
+让它显式思考。
+
+ReAct
+让它进入环境并采取行动。
+
+Reflexion
+让它从失败中复盘。
+
+Tree of Thoughts
+让它在行动前探索多条路线。
+</code></pre></div>
+<p>到这里，一个问题自然出现：</p>
+<blockquote>
+<p>既然 Agent 已经会思考、会行动、会反思、会探索，为什么还不够？</p>
+</blockquote>
+<p>答案是：</p>
+<blockquote>
+<p>因为聪明个体，不等于可靠系统。</p>
+</blockquote>
+<p>一个单体 Agent 可以完成短任务。</p>
+<p>它可以搜索资料、调用工具、写代码、总结结果。</p>
+<p>但当任务变得更长、更开放、更需要长期运行时，单个 Agent 很快会遇到四个问题：</p>
+<div class="highlight"><pre><span></span><code>任务太长，需要规划。
+
+信息太多，需要记忆。
+
+角色太复杂，需要分工。
+
+执行太不稳定，需要状态控制。
+</code></pre></div>
+<p>这就是第四卷的主题。</p>
+<p>我们不再只关心“一个 Agent 如何变聪明”。</p>
+<p>我们开始关心：</p>
+<blockquote>
+<p>如何把 Agent 组织成一个可控、可协作、可恢复、可长期运行的系统？</p>
+</blockquote>
+<p>这一卷会精读和串联五条关键线索：</p>
+<div class="highlight"><pre><span></span><code>Plan-and-Execute
+让 Agent 学会先规划、再执行。
+
+Generative Agents
+让 Agent 拥有记忆、反思和日程。
+
+Voyager
+让 Agent 在开放世界中积累技能。
+
+AutoGen
+让多个 Agent 通过对话协作。
+
+LangGraph
+让 Agent 工作流进入状态机和图结构。
+</code></pre></div>
+<p>如果说前三卷像是在训练一个聪明的人，那么第四卷像是在建设一个组织。</p>
+<p>组织不是把很多聪明人堆在一起。</p>
+<p>组织需要职责边界、沟通协议、状态记录、错误恢复和最终交付。</p>
+<p>现代 Agent 系统也是如此。</p>
+<hr />
+<p><a id="学习路线图"></a></p>
+<h2 id="学习路线图">学习路线图</h2>
+<p>本卷的学习路径如下：</p>
+<div class="highlight"><pre><span></span><code>Single Agent
+↓
+Long Task
+↓
+Plan-and-Execute
+↓
+Memory + Reflection
+↓
+Generative Agents
+↓
+Open-ended Skill Learning
+↓
+Voyager
+↓
+Multi-Agent Conversation
+↓
+AutoGen
+↓
+State Machine
+↓
+LangGraph
+</code></pre></div>
+<p>翻译成人类语言：</p>
+<div class="highlight"><pre><span></span><code>一个人做事
+↓
+任务变长
+↓
+先做计划
+↓
+记住经历并反思
+↓
+形成生活轨迹
+↓
+在开放世界中学习技能
+↓
+多人分工协作
+↓
+用状态机控制流程
+↓
+变成可运行系统
+</code></pre></div>
+<p>这一卷的重点不是“多几个框架名词”。</p>
+<p>真正要理解的是 Agent 的第三次跃迁：</p>
+<blockquote>
+<p>从学习系统，变成组织系统。</p>
+</blockquote>
+<hr />
+<p><a id="第一章-为什么单体-agent-不够"></a></p>
+<h2 id="第一章-为什么单体-agent-不够">第一章 为什么单体 Agent 不够？</h2>
+<h3 id="本章导读">本章导读</h3>
+<p>单体 Agent 是最容易理解的 Agent 形式。</p>
+<p>它通常长这样：</p>
+<div class="highlight"><pre><span></span><code>User Task
+↓
+LLM
+↓
+Tool Use
+↓
+Observation
+↓
+Answer
+</code></pre></div>
+<p>如果任务很短，这种结构已经足够。</p>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code>查一个事实。
+总结一篇文章。
+修一个小 bug。
+生成一段代码。
+</code></pre></div>
+<p>但真实任务经常不是这样。</p>
+<p>真实任务更像：</p>
+<div class="highlight"><pre><span></span><code>调研一个领域。
+比较多个方案。
+分阶段实现产品。
+在失败后回滚。
+让不同角色互相审查。
+运行很多轮直到达到目标。
+</code></pre></div>
+<p>这些任务不再只是“问答问题”，而是“组织过程”。</p>
+<p>本章要回答：</p>
+<blockquote>
+<p>为什么单体 Agent 会在复杂任务中失控？</p>
+</blockquote>
+<hr />
+<h3 id="11-单体-agent-的优势">1.1 单体 Agent 的优势</h3>
+<p>单体 Agent 最大的优势是简单。</p>
+<p>它只有一个核心决策者：</p>
+<div class="highlight"><pre><span></span><code>当前状态是什么？
+下一步做什么？
+做完后观察到了什么？
+是否继续？
+</code></pre></div>
+<p>所以它非常适合短链路任务。</p>
+<p>例如 ReAct 的基本循环：</p>
+<div class="highlight"><pre><span></span><code>Thought
+↓
+Action
+↓
+Observation
+↓
+Thought
+↓
+Action
+↓
+Answer
+</code></pre></div>
+<p>这个循环的力量在于：</p>
+<blockquote>
+<p>它让模型不再一次性猜答案，而是可以边做边看。</p>
+</blockquote>
+<p>如果工具反馈清晰，任务边界明确，单体 Agent 的表现会很好。</p>
+<p>但问题也从这里开始。</p>
+<p>因为它把太多事情都压在同一个上下文里：</p>
+<div class="highlight"><pre><span></span><code>理解任务
+制定计划
+选择工具
+执行动作
+读取反馈
+修正错误
+判断完成
+生成答案
+</code></pre></div>
+<p>这就像让一个人同时担任：</p>
+<div class="highlight"><pre><span></span><code>产品经理
+工程师
+测试
+项目经理
+审稿人
+交付负责人
+</code></pre></div>
+<p>短任务可以。</p>
+<p>长任务就会混乱。</p>
+<hr />
+<h3 id="12-第一个问题长任务会压垮上下文">1.2 第一个问题：长任务会压垮上下文</h3>
+<p>单体 Agent 的上下文窗口是有限的。</p>
+<p>即使模型上下文越来越长，也不等于它能稳定管理所有信息。</p>
+<p>长任务中会不断出现：</p>
+<div class="highlight"><pre><span></span><code>历史决策
+中间文件
+工具结果
+失败尝试
+用户偏好
+约束条件
+待办事项
+</code></pre></div>
+<p>如果这些信息都塞进同一个 prompt，系统会出现三类问题：</p>
+<div class="highlight"><pre><span></span><code>遗忘：
+早期约束被后期内容淹没。
+
+混淆：
+草稿、失败方案和最终方案混在一起。
+
+漂移：
+Agent 越做越偏离原始目标。
+</code></pre></div>
+<p>所以复杂任务需要的不只是“大上下文”。</p>
+<p>它更需要：</p>
+<blockquote>
+<p>把上下文变成可管理的状态。</p>
+</blockquote>
+<hr />
+<h3 id="13-第二个问题复杂任务需要显式规划">1.3 第二个问题：复杂任务需要显式规划</h3>
+<p>ReAct 是边想边做。</p>
+<p>但很多任务不能只靠边想边做。</p>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code>开发一个完整应用。
+写一篇系统性综述。
+设计一次实验。
+迁移一个大型代码库。
+调研并比较十个产品。
+</code></pre></div>
+<p>这些任务需要先回答：</p>
+<div class="highlight"><pre><span></span><code>目标是什么？
+阶段有哪些？
+每个阶段产物是什么？
+哪些步骤可以并行？
+哪些步骤必须先做？
+失败后如何回退？
+</code></pre></div>
+<p>如果没有计划，Agent 容易陷入“局部勤奋”：</p>
+<blockquote>
+<p>每一步看起来都在努力，但整体并没有朝正确方向推进。</p>
+</blockquote>
+<p>这就是 Plan-and-Execute 出现的原因。</p>
+<p>它把一个混在一起的循环拆开：</p>
+<div class="highlight"><pre><span></span><code>Planner
+负责拆解任务。
+
+Executor
+负责执行子任务。
+
+Evaluator
+负责检查结果。
+</code></pre></div>
+<hr />
+<h3 id="14-第三个问题复杂任务需要角色分工">1.4 第三个问题：复杂任务需要角色分工</h3>
+<p>很多任务天然有多种视角。</p>
+<p>例如写代码时，至少有三种角色：</p>
+<div class="highlight"><pre><span></span><code>Implementer：
+负责实现。
+
+Reviewer：
+负责找问题。
+
+Tester：
+负责验证。
+</code></pre></div>
+<p>如果都由一个 Agent 扮演，就会出现一个经典问题：</p>
+<blockquote>
+<p>自己写的东西，自己不一定能看出问题。</p>
+</blockquote>
+<p>多 Agent 系统的价值不在于“人多热闹”。</p>
+<p>它的价值在于：</p>
+<blockquote>
+<p>把不同认知职责拆开，让它们互相制衡。</p>
+</blockquote>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code>Researcher
+负责查资料。
+
+Planner
+负责制定方案。
+
+Engineer
+负责实现。
+
+Critic
+负责审查风险。
+
+Coordinator
+负责决定下一步。
+</code></pre></div>
+<p>多 Agent 不是简单地多开几个模型。</p>
+<p>真正重要的是：</p>
+<div class="highlight"><pre><span></span><code>角色边界
+消息格式
+轮次控制
+终止条件
+冲突解决
+状态共享
+</code></pre></div>
+<hr />
+<h3 id="15-第四个问题复杂流程需要状态机">1.5 第四个问题：复杂流程需要状态机</h3>
+<p>Agent 最大的不稳定来源之一是：</p>
+<blockquote>
+<p>下一步总是由模型临时决定。</p>
+</blockquote>
+<p>这很灵活，但也很危险。</p>
+<p>在复杂流程中，我们往往希望某些步骤必须按顺序发生：</p>
+<div class="highlight"><pre><span></span><code>先收集需求。
+再制定计划。
+再执行。
+再测试。
+再总结。
+</code></pre></div>
+<p>如果失败：</p>
+<div class="highlight"><pre><span></span><code>回到修复。
+重新测试。
+必要时重新计划。
+</code></pre></div>
+<p>这已经不是普通 prompt 能稳定描述的东西。</p>
+<p>它更像一个状态机：</p>
+<div class="highlight"><pre><span></span><code>Draft
+↓
+Review
+↓
+Revise
+↓
+Test
+↓
+Done
+</code></pre></div>
+<p>状态机的关键价值是：</p>
+<blockquote>
+<p>把 Agent 的自由度限制在可控轨道里。</p>
+</blockquote>
+<p>LangGraph 这类框架的意义就在这里。</p>
+<p>它不是让 Agent 更会说话，而是让 Agent 更可控。</p>
+<hr />
+<h3 id="16-本章小结">1.6 本章小结</h3>
+<p>单体 Agent 的问题不是“不聪明”。</p>
+<p>问题是：</p>
+<blockquote>
+<p>复杂任务不是靠一个聪明瞬间完成的，而是靠一个稳定过程完成的。</p>
+</blockquote>
+<p>因此现代 Agent 系统开始从单体结构走向四种能力：</p>
+<div class="highlight"><pre><span></span><code>Planning：
+把任务拆成阶段。
+
+Memory：
+把历史变成可检索状态。
+
+Collaboration：
+把不同职责拆成角色。
+
+State Machine：
+把流程变成可控图结构。
+</code></pre></div>
+<p>这四种能力构成第四卷的主线。</p>
+<hr />
+<h3 id="思考题">思考题</h3>
+<ol>
+<li>单体 Agent 最适合什么类型的任务？</li>
+<li>为什么长上下文不等于稳定记忆？</li>
+<li>多 Agent 的价值是否一定来自数量？</li>
+<li>状态机为什么能提高 Agent 的可靠性？</li>
+<li>如果让你设计一个写代码 Agent，你会拆成哪些角色？</li>
+</ol>
+<hr />
+<h3 id="延伸阅读">延伸阅读</h3>
+<ul>
+<li>ReAct: Synergizing Reasoning and Acting in Language Models</li>
+<li>Tree of Thoughts: Deliberate Problem Solving with Large Language Models</li>
+<li>Plan-and-Solve Prompting</li>
+<li>ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models</li>
+</ul>
+<hr />
+<p><a id="第二章-plan-and-execute把任务拆成计划与执行"></a></p>
+<h2 id="第二章-plan-and-execute把任务拆成计划与执行">第二章 Plan-and-Execute：把任务拆成计划与执行</h2>
+<h3 id="本章导读_1">本章导读</h3>
+<p>Plan-and-Execute 是从单体 Agent 走向系统化 Agent 的第一步。</p>
+<p>它的核心思想非常朴素：</p>
+<blockquote>
+<p>不要一边跑一边随手决定所有事情。先规划，再执行。</p>
+</blockquote>
+<p>传统 ReAct 更像：</p>
+<div class="highlight"><pre><span></span><code>想一步
+做一步
+看一步
+再想一步
+</code></pre></div>
+<p>Plan-and-Execute 更像：</p>
+<div class="highlight"><pre><span></span><code>先拆任务
+再逐步执行
+执行中必要时调整计划
+</code></pre></div>
+<p>本章要理解：</p>
+<blockquote>
+<p>规划器和执行器为什么应该分开？</p>
+</blockquote>
+<hr />
+<h3 id="21-react-的隐式规划">2.1 ReAct 的隐式规划</h3>
+<p>ReAct 并不是完全没有规划。</p>
+<p>它在 Thought 中也会规划。</p>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code>Thought:
+I need to find the author's birth year, then compare it with the publication date.
+</code></pre></div>
+<p>这是一种短期规划。</p>
+<p>但它有两个限制：</p>
+<div class="highlight"><pre><span></span><code>计划通常只覆盖下一两步。
+计划没有独立保存。
+计划不会被系统性检查。
+</code></pre></div>
+<p>所以 ReAct 适合局部探索，却不擅长全局任务管理。</p>
+<p>它像一个边走边看地图的人。</p>
+<p>Plan-and-Execute 则要求先画出路线图。</p>
+<hr />
+<h3 id="22-plan-and-execute-的基本结构">2.2 Plan-and-Execute 的基本结构</h3>
+<p>最小结构如下：</p>
+<div class="highlight"><pre><span></span><code>User Task
+↓
+Planner
+↓
+Task List
+↓
+Executor
+↓
+Intermediate Results
+↓
+Evaluator
+↓
+Final Answer
+</code></pre></div>
+<p>三个核心模块分别是：</p>
+<div class="highlight"><pre><span></span><code>Planner：
+把大任务拆成可执行子任务。
+
+Executor：
+按计划执行每个子任务。
+
+Evaluator：
+检查结果是否满足目标。
+</code></pre></div>
+<p>这看似简单，但带来了一个关键变化：</p>
+<blockquote>
+<p>计划变成了显式对象。</p>
+</blockquote>
+<p>计划一旦显式化，就可以被：</p>
+<div class="highlight"><pre><span></span><code>审查
+修改
+排序
+分配
+缓存
+复用
+回滚
+</code></pre></div>
+<p>这就是从 prompt 技巧走向工程系统的起点。</p>
+<hr />
+<h3 id="23-一个简单例子">2.3 一个简单例子</h3>
+<p>假设任务是：</p>
+<div class="highlight"><pre><span></span><code>帮我调研三个 Agent 框架，并给出适合企业知识库问答系统的推荐。
+</code></pre></div>
+<p>单体 ReAct 可能这样做：</p>
+<div class="highlight"><pre><span></span><code>搜索框架 A
+总结框架 A
+搜索框架 B
+总结框架 B
+搜索框架 C
+总结框架 C
+直接推荐
+</code></pre></div>
+<p>Plan-and-Execute 会先生成计划：</p>
+<div class="highlight"><pre><span></span><code>1. 明确企业知识库问答系统的关键需求。
+2. 选择三个候选 Agent 框架。
+3. 按统一维度收集信息。
+4. 比较部署复杂度、可观测性、状态管理和工具生态。
+5. 给出推荐和适用边界。
+</code></pre></div>
+<p>这个计划的价值在于：</p>
+<blockquote>
+<p>它先定义比较维度，再开始收集信息。</p>
+</blockquote>
+<p>没有这个步骤，Agent 很容易变成资料搬运。</p>
+<p>有了计划，它才更像在做研究。</p>
+<hr />
+<h3 id="24-planner-的真正职责">2.4 Planner 的真正职责</h3>
+<p>Planner 不是把任务切得越碎越好。</p>
+<p>好的 Planner 要解决四个问题：</p>
+<div class="highlight"><pre><span></span><code>目标分解：
+把最终目标拆成中间目标。
+
+依赖关系：
+判断哪些任务必须先做。
+
+完成标准：
+定义每一步怎样才算完成。
+
+风险识别：
+提前指出可能失败的地方。
+</code></pre></div>
+<p>一个差的计划是：</p>
+<div class="highlight"><pre><span></span><code>1. 做调研。
+2. 写报告。
+3. 总结。
+</code></pre></div>
+<p>一个更好的计划是：</p>
+<div class="highlight"><pre><span></span><code>1. 抽取决策标准：成本、可靠性、集成难度、可维护性。
+2. 为每个候选框架收集同一组指标。
+3. 构造对比表。
+4. 根据目标场景给出排序。
+5. 标注推荐不成立的边界条件。
+</code></pre></div>
+<p>计划的质量，决定了执行的上限。</p>
+<hr />
+<h3 id="25-executor-的真正职责">2.5 Executor 的真正职责</h3>
+<p>Executor 不应该重新发明计划。</p>
+<p>它的职责是：</p>
+<div class="highlight"><pre><span></span><code>接收一个明确子任务。
+选择合适工具。
+完成局部交付。
+返回结构化结果。
+</code></pre></div>
+<p>这意味着 Executor 的输出最好不是散文，而是结构化的：</p>
+<div class="highlight"><pre><span></span><code>{
+  "task": "收集框架 A 的状态管理能力",
+  "result": "...",
+  "evidence": ["..."],
+  "uncertainty": "...",
+  "next_risk": "..."
+}
+</code></pre></div>
+<p>结构化结果可以被后续模块继续处理。</p>
+<p>这就是工程化 Agent 与普通聊天的区别：</p>
+<blockquote>
+<p>聊天可以只要自然语言，系统需要可传递状态。</p>
+</blockquote>
+<hr />
+<h3 id="26-evaluator-为什么重要">2.6 Evaluator 为什么重要</h3>
+<p>Plan-and-Execute 如果没有 Evaluator，很容易变成：</p>
+<div class="highlight"><pre><span></span><code>计划写得很好
+执行做得很多
+结果没人检查
+</code></pre></div>
+<p>Evaluator 的任务是判断：</p>
+<div class="highlight"><pre><span></span><code>子任务是否完成？
+证据是否足够？
+输出是否符合格式？
+是否需要重新执行？
+是否需要重新规划？
+</code></pre></div>
+<p>它相当于系统中的质量门。</p>
+<p>没有质量门，多 Agent 系统会越来越吵。</p>
+<p>有质量门，系统才会逐步收敛。</p>
+<hr />
+<h3 id="27-plan-and-execute-的局限">2.7 Plan-and-Execute 的局限</h3>
+<p>Plan-and-Execute 并不是万能的。</p>
+<p>它有三个常见问题：</p>
+<div class="highlight"><pre><span></span><code>计划僵化：
+早期计划错误，后续执行全都跟着偏。
+
+拆分过度：
+任务被拆得太碎，协调成本超过收益。
+
+评价困难：
+很多开放任务没有清晰成功标准。
+</code></pre></div>
+<p>因此成熟系统通常会加入 Replanning：</p>
+<div class="highlight"><pre><span></span><code>Plan
+↓
+Execute
+↓
+Evaluate
+↓
+Replan if needed
+</code></pre></div>
+<p>这时系统已经不再是线性流程，而开始接近状态机。</p>
+<hr />
+<h3 id="本章小结">本章小结</h3>
+<p>Plan-and-Execute 的核心贡献是：</p>
+<blockquote>
+<p>把“下一步做什么”从模型的即时想法，变成可检查、可修改、可执行的计划对象。</p>
+</blockquote>
+<p>它让 Agent 从局部行动走向全局组织。</p>
+<p>但它也提出了新问题：</p>
+<div class="highlight"><pre><span></span><code>计划如何根据长期经验改变？
+Agent 如何记住过去发生过什么？
+复杂环境中如何形成持续行为？
+</code></pre></div>
+<p>这会把我们带到 Generative Agents。</p>
+<hr />
+<h3 id="思考题_1">思考题</h3>
+<ol>
+<li>Plan-and-Execute 与 ReAct 的本质区别是什么？</li>
+<li>Planner 输出应该是自然语言还是结构化数据？</li>
+<li>什么情况下不应该使用 Plan-and-Execute？</li>
+<li>Evaluator 应该由模型担任，还是由程序规则担任？</li>
+<li>重新规划的触发条件应该如何设计？</li>
+</ol>
+<hr />
+<h3 id="本章对应论文与范式">本章对应论文与范式</h3>
+<ul>
+<li>Plan-and-Solve Prompting</li>
+<li>ReWOO</li>
+<li>ReAct</li>
+<li>Plan-and-Execute Agent 架构范式</li>
+</ul>
+<hr />
+<p><a id="第三章-generative-agents让-agent-拥有长期生活轨迹"></a></p>
+<h2 id="第三章-generative-agents让-agent-拥有长期生活轨迹">第三章 Generative Agents：让 Agent 拥有长期生活轨迹</h2>
+<h3 id="本章导读_2">本章导读</h3>
+<p>Generative Agents 是 Agent 发展史中非常重要的一步。</p>
+<p>它关注的问题不是：</p>
+<div class="highlight"><pre><span></span><code>Agent 如何完成一个工具调用任务？
+</code></pre></div>
+<p>而是：</p>
+<div class="highlight"><pre><span></span><code>Agent 如何在一个模拟社会中长期生活、记忆、反思和互动？
+</code></pre></div>
+<p>这篇工作的经典场景是一个小镇模拟。</p>
+<p>多个 Agent 拥有各自的身份、记忆、计划和社交关系。</p>
+<p>它们会：</p>
+<div class="highlight"><pre><span></span><code>起床
+吃饭
+工作
+聊天
+传播信息
+形成日程
+参与活动
+</code></pre></div>
+<p>这听起来像游戏，但它对现代 Agent 架构非常关键。</p>
+<p>因为它系统性回答了一个问题：</p>
+<blockquote>
+<p>如果 Agent 要长期运行，它的记忆和行为应该如何组织？</p>
+</blockquote>
+<hr />
+<h3 id="31-generative-agents-要解决什么问题">3.1 Generative Agents 要解决什么问题</h3>
+<p>早期 Agent 多数是任务型的：</p>
+<div class="highlight"><pre><span></span><code>给一个任务
+执行若干步
+返回一个答案
+结束
+</code></pre></div>
+<p>Generative Agents 关注的是长期行为：</p>
+<div class="highlight"><pre><span></span><code>Agent 有过去。
+Agent 有身份。
+Agent 有社交关系。
+Agent 有日程。
+Agent 会根据记忆做决定。
+</code></pre></div>
+<p>这意味着 Agent 不再只是一个函数：</p>
+<div class="highlight"><pre><span></span><code>answer = agent(task)
+</code></pre></div>
+<p>它更像一个持续存在的角色：</p>
+<div class="highlight"><pre><span></span><code>next_action = agent(identity, memory, environment, time)
+</code></pre></div>
+<p>这个变化非常重要。</p>
+<p>因为长期运行的 Agent 必须面对：</p>
+<div class="highlight"><pre><span></span><code>记忆太多如何检索？
+事件如何影响未来行为？
+反思如何形成高层认知？
+多个 Agent 如何互相影响？
+</code></pre></div>
+<hr />
+<h3 id="32-论文中的三层记忆机制">3.2 论文中的三层记忆机制</h3>
+<p>Generative Agents 的核心不是“让 LLM 扮演角色”。</p>
+<p>它真正重要的是记忆架构。</p>
+<p>论文中有三个关键过程：</p>
+<div class="highlight"><pre><span></span><code>Memory Stream：
+保存 Agent 经历过的事件。
+
+Reflection：
+从具体事件中总结高层认知。
+
+Planning：
+根据身份、记忆和当前时间生成计划。
+</code></pre></div>
+<p>这三者组合起来，形成一个长期行为循环：</p>
+<div class="highlight"><pre><span></span><code>Observe
+↓
+Store Memory
+↓
+Retrieve Relevant Memories
+↓
+Reflect
+↓
+Plan
+↓
+Act
+</code></pre></div>
+<p>这比 ReAct 多了一个关键维度：</p>
+<blockquote>
+<p>Agent 的当前行为受到过去经历影响。</p>
+</blockquote>
+<hr />
+<h3 id="33-memory-stream记忆不是聊天记录">3.3 Memory Stream：记忆不是聊天记录</h3>
+<p>Memory Stream 可以理解为 Agent 的生活日志。</p>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code>Sam talked with Maria about the upcoming party.
+Sam saw John working late at the cafe.
+Sam remembered that Maria likes music.
+</code></pre></div>
+<p>但重点不在于保存。</p>
+<p>重点在于检索。</p>
+<p>当 Agent 要决定下一步行为时，它不可能把所有记忆都塞进 prompt。</p>
+<p>所以系统需要根据三个因素选择相关记忆：</p>
+<div class="highlight"><pre><span></span><code>Recency：
+最近发生的事更可能重要。
+
+Importance：
+重要事件比琐碎事件更值得保留。
+
+Relevance：
+与当前情境相关的记忆更应该被取出。
+</code></pre></div>
+<p>这给现代 Agent 一个重要启发：</p>
+<blockquote>
+<p>长期记忆不是越多越好，而是要在正确时间取出正确记忆。</p>
+</blockquote>
+<hr />
+<h3 id="34-reflection从事件到认知">3.4 Reflection：从事件到认知</h3>
+<p>如果 Agent 只保存事件，它会变成流水账机器。</p>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code>我见过 A。
+我和 B 聊过天。
+我去过 C。
+</code></pre></div>
+<p>这些记忆很细，但不一定能指导未来行为。</p>
+<p>Reflection 的作用是把多个具体事件总结成更高层结论：</p>
+<div class="highlight"><pre><span></span><code>Maria is interested in organizing community events.
+
+John may be under work pressure recently.
+
+The party is becoming important to several residents.
+</code></pre></div>
+<p>这就是第三卷 Reflexion 在长期系统中的应用：</p>
+<blockquote>
+<p>反思不只是失败后的检讨，也可以是对生活经验的抽象。</p>
+</blockquote>
+<p>具体事件提供事实。</p>
+<p>反思生成认知。</p>
+<p>认知影响未来计划。</p>
+<hr />
+<h3 id="35-planning让行为形成日程">3.5 Planning：让行为形成日程</h3>
+<p>Generative Agents 中的 Planning 很像人类日程安排。</p>
+<p>Agent 不只是随机响应环境，而是会生成一天的计划：</p>
+<div class="highlight"><pre><span></span><code>7:00 wake up
+8:00 eat breakfast
+9:00 go to work
+12:00 have lunch
+18:00 attend party
+</code></pre></div>
+<p>然后再把粗计划拆成更细的动作。</p>
+<p>这解决了长期行为中的一个关键问题：</p>
+<blockquote>
+<p>如果没有计划，长期 Agent 会像无头苍蝇一样只对眼前刺激反应。</p>
+</blockquote>
+<p>计划让 Agent 的行为具有连续性。</p>
+<p>记忆让 Agent 的行为具有历史感。</p>
+<p>反思让 Agent 的行为具有个性和成长。</p>
+<hr />
+<h3 id="36-多-agent-社会的意义">3.6 多 Agent 社会的意义</h3>
+<p>Generative Agents 最有趣的地方在于：</p>
+<blockquote>
+<p>多个 Agent 之间的局部互动，会产生宏观社会现象。</p>
+</blockquote>
+<p>例如一个 Agent 邀请别人参加派对。</p>
+<p>另一个 Agent 记住这件事，又告诉第三个人。</p>
+<p>最终，很多 Agent 都出现在派对上。</p>
+<p>这不是由中心控制器硬编码的。</p>
+<p>它来自：</p>
+<div class="highlight"><pre><span></span><code>局部记忆
+局部对话
+局部计划
+环境传播
+</code></pre></div>
+<p>这给多 Agent 系统一个重要启发：</p>
+<blockquote>
+<p>协作不一定全部来自中央计划，也可以来自共享环境和消息传播。</p>
+</blockquote>
+<hr />
+<h3 id="37-generative-agents-的贡献">3.7 Generative Agents 的贡献</h3>
+<p>这篇工作的核心贡献可以概括为三点：</p>
+<div class="highlight"><pre><span></span><code>第一：
+提出了长期 Agent 的记忆组织方式。
+
+第二：
+展示了反思如何把事件转化为高层认知。
+
+第三：
+证明多个带记忆和计划的 Agent 可以产生可信的群体行为。
+</code></pre></div>
+<p>它让 Agent 从任务执行器变成了持续存在的行为主体。</p>
+<p>这对后来的 Agent 架构影响很大：</p>
+<div class="highlight"><pre><span></span><code>Memory retrieval
+Persona
+Reflection
+Planning
+Multi-agent simulation
+</code></pre></div>
+<p>这些概念后来不断出现在各种 Agent 框架中。</p>
+<hr />
+<h3 id="38-generative-agents-的局限">3.8 Generative Agents 的局限</h3>
+<p>Generative Agents 也有明显局限。</p>
+<p>第一，成本高。</p>
+<p>每个 Agent 都需要记忆检索、反思和计划。</p>
+<p>Agent 数量一多，调用成本会迅速上升。</p>
+<p>第二，真实性有限。</p>
+<p>模拟行为看起来合理，不等于真正理解社会。</p>
+<p>第三，评价困难。</p>
+<p>什么叫“可信行为”很难用单一指标衡量。</p>
+<p>第四，工程复杂。</p>
+<p>长期记忆、环境状态、Agent 间交互都需要稳定管理。</p>
+<p>因此它更像一个方向性工作：</p>
+<blockquote>
+<p>它告诉我们长期 Agent 需要哪些结构，但不意味着这个结构已经足够用于所有生产系统。</p>
+</blockquote>
+<hr />
+<h3 id="本章小结_1">本章小结</h3>
+<p>Generative Agents 的核心不是小镇故事。</p>
+<p>它真正重要的是：</p>
+<blockquote>
+<p>Agent 想要长期运行，就必须拥有记忆、反思和计划。</p>
+</blockquote>
+<p>它把 Agent 从一次性任务执行，推进到长期行为建模。</p>
+<p>下一章的 Voyager 会把这个问题带到更开放的环境：</p>
+<blockquote>
+<p>如果 Agent 不只是生活，而是要在开放世界中不断学习新技能，该怎么办？</p>
+</blockquote>
+<hr />
+<h3 id="思考题_2">思考题</h3>
+<ol>
+<li>Memory Stream 与普通聊天记录有什么区别？</li>
+<li>为什么长期 Agent 需要 Reflection？</li>
+<li>Generative Agents 中的 Planning 和 Plan-and-Execute 有什么不同？</li>
+<li>多 Agent 社会现象是如何从局部互动中产生的？</li>
+<li>生产系统中应该如何控制长期记忆成本？</li>
+</ol>
+<hr />
+<h3 id="本章对应论文">本章对应论文</h3>
+<ul>
+<li>Generative Agents: Interactive Simulacra of Human Behavior</li>
+</ul>
+<hr />
+<p><a id="第四章-voyager开放世界中的终身学习-agent"></a></p>
+<h2 id="第四章-voyager开放世界中的终身学习-agent">第四章 Voyager：开放世界中的终身学习 Agent</h2>
+<h3 id="本章导读_3">本章导读</h3>
+<p>Voyager 是理解“终身学习 Agent”的关键工作。</p>
+<p>它的环境是 Minecraft。</p>
+<p>这个选择非常有代表性。</p>
+<p>因为 Minecraft 不是一个封闭问答任务。</p>
+<p>它是一个开放世界：</p>
+<div class="highlight"><pre><span></span><code>目标不唯一。
+路线不唯一。
+工具很多。
+资源很多。
+失败方式很多。
+可学习技能也很多。
+</code></pre></div>
+<p>Voyager 关注的问题是：</p>
+<blockquote>
+<p>Agent 如何在开放环境中不断发现目标、学习技能，并把技能保存下来？</p>
+</blockquote>
+<p>这和前面的 ReAct、Reflexion、ToT 都有关。</p>
+<p>但 Voyager 进一步把它们组合成一个持续学习系统。</p>
+<hr />
+<h3 id="41-voyager-的基本结构">4.1 Voyager 的基本结构</h3>
+<p>Voyager 可以简化为三个核心模块：</p>
+<div class="highlight"><pre><span></span><code>Automatic Curriculum：
+自动生成下一个适合探索的目标。
+
+Skill Library：
+保存已经学会的可复用技能。
+
+Iterative Prompting Mechanism：
+根据环境反馈不断改进代码和行为。
+</code></pre></div>
+<p>这三个模块对应人类学习中的三件事：</p>
+<div class="highlight"><pre><span></span><code>我接下来该学什么？
+我已经会什么？
+我做错了该怎么改？
+</code></pre></div>
+<p>它们组合起来，形成一个开放式学习循环：</p>
+<div class="highlight"><pre><span></span><code>Choose Goal
+↓
+Retrieve Skills
+↓
+Generate Program
+↓
+Execute in Environment
+↓
+Observe Feedback
+↓
+Debug and Improve
+↓
+Store New Skill
+↓
+Choose Next Goal
+</code></pre></div>
+<hr />
+<h3 id="42-automatic-curriculum自己给自己布置任务">4.2 Automatic Curriculum：自己给自己布置任务</h3>
+<p>传统 Agent 通常由用户给任务。</p>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code>帮我查资料。
+帮我写代码。
+帮我完成这个目标。
+</code></pre></div>
+<p>Voyager 面对的是开放世界。</p>
+<p>没有人一直告诉它下一步应该做什么。</p>
+<p>所以它需要 Automatic Curriculum：</p>
+<blockquote>
+<p>根据当前能力和环境状态，自动选择下一个有价值、可实现的目标。</p>
+</blockquote>
+<p>这很像学习路径规划。</p>
+<p>一个好目标应该满足：</p>
+<div class="highlight"><pre><span></span><code>不过于简单：
+否则学不到新东西。
+
+不过于困难：
+否则无法完成。
+
+与已有技能相关：
+否则无法复用经验。
+
+能带来新能力：
+否则没有长期收益。
+</code></pre></div>
+<p>这让 Agent 从“执行用户任务”走向“主动扩展能力”。</p>
+<hr />
+<h3 id="43-skill-library技能不是记忆而是可调用能力">4.3 Skill Library：技能不是记忆，而是可调用能力</h3>
+<p>Generative Agents 强调记忆。</p>
+<p>Voyager 强调技能。</p>
+<p>二者很像，但有本质区别：</p>
+<div class="highlight"><pre><span></span><code>Memory：
+我经历过什么。
+
+Skill：
+我现在能做什么。
+</code></pre></div>
+<p>在 Voyager 中，技能通常以代码形式保存。</p>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code>mineWood()
+craftPickaxe()
+exploreCave()
+collectIron()
+</code></pre></div>
+<p>这意味着技能库不是简单文本日志。</p>
+<p>它更像一个工具箱。</p>
+<p>当 Agent 遇到新目标时，可以先检索已有技能：</p>
+<div class="highlight"><pre><span></span><code>目标：制作铁镐
+需要：
+- 采集木头
+- 制作木板
+- 制作工作台
+- 制作木镐
+- 挖石头
+- 制作石镐
+- 挖铁矿
+</code></pre></div>
+<p>这就是长期学习的关键：</p>
+<blockquote>
+<p>新任务不应该每次从零开始。</p>
+</blockquote>
+<hr />
+<h3 id="44-iterative-prompting让失败变成调试过程">4.4 Iterative Prompting：让失败变成调试过程</h3>
+<p>开放世界中，第一次生成的行动经常失败。</p>
+<p>失败原因可能是：</p>
+<div class="highlight"><pre><span></span><code>代码写错。
+工具调用失败。
+环境状态不满足。
+缺少前置资源。
+目标太难。
+</code></pre></div>
+<p>Voyager 的处理方式不是简单放弃，而是迭代修正：</p>
+<div class="highlight"><pre><span></span><code>Generate code
+↓
+Execute
+↓
+Read error / environment feedback
+↓
+Revise code
+↓
+Execute again
+</code></pre></div>
+<p>这和 ReAct 的区别在于：</p>
+<blockquote>
+<p>ReAct 主要在当前任务内行动，Voyager 会把成功经验固化成技能。</p>
+</blockquote>
+<p>这也和 Reflexion 有关：</p>
+<blockquote>
+<p>Reflexion 记录教训，Voyager 保存可复用程序。</p>
+</blockquote>
+<hr />
+<h3 id="45-voyager-为什么重要">4.5 Voyager 为什么重要</h3>
+<p>Voyager 的意义不只是“LLM 会玩 Minecraft”。</p>
+<p>它真正重要的是展示了一个完整的终身学习闭环：</p>
+<div class="highlight"><pre><span></span><code>目标生成
+↓
+技能检索
+↓
+代码生成
+↓
+环境执行
+↓
+错误反馈
+↓
+技能沉淀
+</code></pre></div>
+<p>这个闭环对现实 Agent 很有启发。</p>
+<p>例如一个代码 Agent 也可以这样工作：</p>
+<div class="highlight"><pre><span></span><code>发现项目中缺少测试能力。
+生成测试工具函数。
+运行测试。
+根据失败修改。
+把稳定工具沉淀到脚本库。
+以后遇到类似任务直接复用。
+</code></pre></div>
+<p>因此 Voyager 代表的是一种方向：</p>
+<blockquote>
+<p>Agent 不只是解决任务，还能积累解决任务的能力。</p>
+</blockquote>
+<hr />
+<h3 id="46-voyager-的局限">4.6 Voyager 的局限</h3>
+<p>Voyager 也有边界。</p>
+<p>第一，它强依赖可执行环境反馈。</p>
+<p>如果环境不能清晰告诉 Agent 成败，学习会困难很多。</p>
+<p>第二，技能库需要管理。</p>
+<p>技能越来越多后，会出现：</p>
+<div class="highlight"><pre><span></span><code>重复技能
+过时技能
+错误技能
+命名混乱
+检索困难
+</code></pre></div>
+<p>第三，开放探索有成本。</p>
+<p>Agent 主动探索并不总是对业务有价值。</p>
+<p>第四，现实世界比 Minecraft 更脏。</p>
+<p>企业系统中的权限、数据安全、状态一致性都比游戏环境复杂。</p>
+<p>所以 Voyager 的工程启发很强，但不能直接照搬。</p>
+<hr />
+<h3 id="本章小结_2">本章小结</h3>
+<p>Voyager 的核心贡献是：</p>
+<blockquote>
+<p>把 Agent 从“完成任务”推进到“积累技能”。</p>
+</blockquote>
+<p>它告诉我们，一个终身学习 Agent 至少需要：</p>
+<div class="highlight"><pre><span></span><code>自己选择学习目标。
+复用已有技能。
+在环境中试错。
+把成功经验保存成可调用能力。
+</code></pre></div>
+<p>接下来，我们进入另一个方向：</p>
+<blockquote>
+<p>如果任务太复杂，一个 Agent 不够，多个 Agent 应该如何协作？</p>
+</blockquote>
+<p>这就是 AutoGen。</p>
+<hr />
+<h3 id="思考题_3">思考题</h3>
+<ol>
+<li>Skill Library 与 Memory 的区别是什么？</li>
+<li>Automatic Curriculum 为什么对开放世界 Agent 重要？</li>
+<li>Voyager 的技能为什么适合用代码保存？</li>
+<li>企业 Agent 是否应该主动探索？边界在哪里？</li>
+<li>技能库越来越大时，应该如何治理？</li>
+</ol>
+<hr />
+<h3 id="本章对应论文_1">本章对应论文</h3>
+<ul>
+<li>Voyager: An Open-Ended Embodied Agent with Large Language Models</li>
+</ul>
+<hr />
+<p><a id="第五章-autogen多-agent-如何通过对话协作"></a></p>
+<h2 id="第五章-autogen多-agent-如何通过对话协作">第五章 AutoGen：多 Agent 如何通过对话协作</h2>
+<h3 id="本章导读_4">本章导读</h3>
+<p>AutoGen 代表的是另一条重要路线：</p>
+<blockquote>
+<p>用多个可对话 Agent 组成协作系统。</p>
+</blockquote>
+<p>它的基本想法很直观。</p>
+<p>复杂任务往往不是一个角色完成的。</p>
+<p>人类团队会这样工作：</p>
+<div class="highlight"><pre><span></span><code>一个人提出方案。
+一个人查资料。
+一个人写代码。
+一个人审查。
+一个人决定是否结束。
+</code></pre></div>
+<p>AutoGen 把这种协作方式搬到 Agent 系统里。</p>
+<p>多个 Agent 通过消息互相交流，并可以调用工具、执行代码、请求人类反馈。</p>
+<p>本章要理解：</p>
+<blockquote>
+<p>多 Agent 对话为什么不只是“让几个模型互相聊天”？</p>
+</blockquote>
+<hr />
+<h3 id="51-多-agent-的基本单位消息">5.1 多 Agent 的基本单位：消息</h3>
+<p>在单体 Agent 中，核心单位是：</p>
+<div class="highlight"><pre><span></span><code>Thought
+Action
+Observation
+</code></pre></div>
+<p>在多 Agent 系统中，核心单位变成：</p>
+<div class="highlight"><pre><span></span><code>Message
+</code></pre></div>
+<p>每个 Agent 接收消息，生成消息，再把消息传给另一个 Agent。</p>
+<p>最小结构是：</p>
+<div class="highlight"><pre><span></span><code>Agent A
+↓ message
+Agent B
+↓ message
+Agent C
+</code></pre></div>
+<p>消息可以包含：</p>
+<div class="highlight"><pre><span></span><code>任务描述
+中间结果
+工具输出
+代码片段
+审查意见
+终止信号
+</code></pre></div>
+<p>这意味着多 Agent 系统首先是一个通信系统。</p>
+<p>如果消息设计混乱，Agent 数量越多，系统越不稳定。</p>
+<hr />
+<h3 id="52-角色多-agent-的真正价值">5.2 角色：多 Agent 的真正价值</h3>
+<p>很多人第一次看到多 Agent，会误以为重点是“数量”。</p>
+<p>但真正重要的是角色。</p>
+<p>一个简单的代码协作系统可以这样设计：</p>
+<div class="highlight"><pre><span></span><code>UserProxy：
+代表用户提出需求，并决定是否继续。
+
+Engineer：
+负责实现代码。
+
+Reviewer：
+负责检查设计和风险。
+
+Executor：
+负责运行代码或测试。
+</code></pre></div>
+<p>每个角色都有不同目标。</p>
+<p>这会形成一种互补：</p>
+<div class="highlight"><pre><span></span><code>Engineer 倾向于完成。
+Reviewer 倾向于挑错。
+Executor 只相信运行结果。
+UserProxy 关注用户目标。
+</code></pre></div>
+<p>这比单个 Agent 自问自答更稳定。</p>
+<p>因为系统中出现了认知分工。</p>
+<hr />
+<h3 id="53-对话轮次与终止条件">5.3 对话轮次与终止条件</h3>
+<p>多 Agent 系统必须回答一个问题：</p>
+<blockquote>
+<p>对话什么时候结束？</p>
+</blockquote>
+<p>如果没有终止条件，Agent 可能无限讨论。</p>
+<p>常见终止方式包括：</p>
+<div class="highlight"><pre><span></span><code>最大轮次：
+超过轮数强制结束。
+
+关键词：
+出现 TERMINATE 之类信号时结束。
+
+任务完成：
+Evaluator 判断目标已经达成。
+
+人类确认：
+交给用户决定是否继续。
+</code></pre></div>
+<p>终止条件不是小细节。</p>
+<p>它决定系统是否可控。</p>
+<p>一个成熟的多 Agent 系统必须同时设计：</p>
+<div class="highlight"><pre><span></span><code>谁可以发言？
+谁决定下一位发言者？
+谁可以调用工具？
+谁可以结束任务？
+谁负责保存最终结果？
+</code></pre></div>
+<hr />
+<h3 id="54-human-in-the-loop人类不是旁观者">5.4 Human-in-the-loop：人类不是旁观者</h3>
+<p>AutoGen 这类系统通常支持 Human-in-the-loop。</p>
+<p>也就是人类可以在关键节点介入。</p>
+<p>这不是因为 Agent 不够先进。</p>
+<p>恰恰相反：</p>
+<blockquote>
+<p>越是强大的 Agent，越需要在高风险节点保留人类控制权。</p>
+</blockquote>
+<p>典型介入点包括：</p>
+<div class="highlight"><pre><span></span><code>批准执行危险操作。
+确认需求理解。
+选择多个方案之一。
+审查最终输出。
+提供外部知识。
+</code></pre></div>
+<p>在生产环境里，人类介入不是失败。</p>
+<p>它是一种安全设计。</p>
+<hr />
+<h3 id="55-多-agent-协作的常见模式">5.5 多 Agent 协作的常见模式</h3>
+<p>常见模式有四类。</p>
+<p>第一类：顺序流水线。</p>
+<div class="highlight"><pre><span></span><code>Researcher
+↓
+Writer
+↓
+Reviewer
+↓
+Editor
+</code></pre></div>
+<p>适合固定流程。</p>
+<p>第二类：辩论模式。</p>
+<div class="highlight"><pre><span></span><code>Proposer
+↔
+Critic
+↓
+Judge
+</code></pre></div>
+<p>适合方案比较和风险审查。</p>
+<p>第三类：群聊模式。</p>
+<div class="highlight"><pre><span></span><code>Coordinator
+↔ Researcher
+↔ Engineer
+↔ Tester
+</code></pre></div>
+<p>适合开放式协作。</p>
+<p>第四类：主管-工人模式。</p>
+<div class="highlight"><pre><span></span><code>Manager
+↓
+Worker A
+Worker B
+Worker C
+↓
+Manager
+</code></pre></div>
+<p>适合任务拆分和并行执行。</p>
+<hr />
+<h3 id="56-autogen-的贡献">5.6 AutoGen 的贡献</h3>
+<p>AutoGen 的关键贡献不是发明“多个 Agent”这个想法。</p>
+<p>它重要的是把多 Agent 协作抽象成可编程对话：</p>
+<div class="highlight"><pre><span></span><code>Agent 角色
+消息传递
+工具调用
+人类介入
+对话管理
+终止控制
+</code></pre></div>
+<p>它让开发者开始把 Agent 看成一个网络，而不是一个孤立模型。</p>
+<p>这为后来的图式工作流和状态机 Agent 铺平了道路。</p>
+<hr />
+<h3 id="57-autogen-的局限">5.7 AutoGen 的局限</h3>
+<p>多 Agent 对话也有问题。</p>
+<p>第一，成本容易膨胀。</p>
+<p>每多一个 Agent，就可能多一轮或多轮模型调用。</p>
+<p>第二，讨论不等于进展。</p>
+<p>多个 Agent 可能互相重复、互相附和，产生“看起来很忙”的假象。</p>
+<p>第三，状态容易散落在消息里。</p>
+<p>如果没有统一状态管理，对话越长越难追踪。</p>
+<p>第四，调试困难。</p>
+<p>单体 Agent 已经不好调试，多 Agent 更需要日志、追踪和可视化。</p>
+<p>所以多 Agent 系统必须配合：</p>
+<div class="highlight"><pre><span></span><code>角色约束
+结构化消息
+状态存储
+终止条件
+评价机制
+</code></pre></div>
+<p>否则它只会把单体 Agent 的混乱放大。</p>
+<hr />
+<h3 id="本章小结_3">本章小结</h3>
+<p>AutoGen 让我们看到：</p>
+<blockquote>
+<p>多 Agent 的本质是可编程协作，而不是多个模型闲聊。</p>
+</blockquote>
+<p>它把 Agent 系统从个体智能推进到团队智能。</p>
+<p>但团队越复杂，越需要流程控制。</p>
+<p>这会自然引出 LangGraph：</p>
+<blockquote>
+<p>用图和状态机来管理 Agent 工作流。</p>
+</blockquote>
+<hr />
+<h3 id="思考题_4">思考题</h3>
+<ol>
+<li>多 Agent 系统中，消息格式为什么重要？</li>
+<li>角色分工和多模型数量有什么区别？</li>
+<li>什么情况下多 Agent 反而不如单 Agent？</li>
+<li>Human-in-the-loop 应该放在哪些节点？</li>
+<li>如何判断多 Agent 对话真的产生了进展？</li>
+</ol>
+<hr />
+<h3 id="本章对应论文与框架">本章对应论文与框架</h3>
+<ul>
+<li>AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation</li>
+</ul>
+<hr />
+<p><a id="第六章-langgraph把-agent-变成可控状态机"></a></p>
+<h2 id="第六章-langgraph把-agent-变成可控状态机">第六章 LangGraph：把 Agent 变成可控状态机</h2>
+<h3 id="本章导读_5">本章导读</h3>
+<p>LangGraph 代表 Agent 工程化中的一个重要转向：</p>
+<blockquote>
+<p>从自由对话，转向图结构和状态机。</p>
+</blockquote>
+<p>在早期 Agent 中，我们经常把流程写进 prompt：</p>
+<div class="highlight"><pre><span></span><code>你应该先分析，再执行，再检查，最后回答。
+</code></pre></div>
+<p>但 prompt 不是流程引擎。</p>
+<p>模型可能遵守，也可能偏离。</p>
+<p>LangGraph 这类框架的思路是：</p>
+<blockquote>
+<p>不要只用自然语言描述流程，而是把流程显式建成图。</p>
+</blockquote>
+<p>图中有节点、边和状态。</p>
+<p>每个节点负责一类工作。</p>
+<p>边决定下一步去哪里。</p>
+<p>状态保存系统当前进展。</p>
+<hr />
+<h3 id="61-从链到图">6.1 从链到图</h3>
+<p>最简单的 Agent 工作流是链：</p>
+<div class="highlight"><pre><span></span><code>Input
+↓
+Step A
+↓
+Step B
+↓
+Step C
+↓
+Output
+</code></pre></div>
+<p>链适合固定流程。</p>
+<p>但 Agent 任务经常需要分支：</p>
+<div class="highlight"><pre><span></span><code>如果测试通过，进入总结。
+如果测试失败，回到修复。
+如果需求不清楚，询问用户。
+如果风险太高，停止执行。
+</code></pre></div>
+<p>这时链就不够了。</p>
+<p>我们需要图：</p>
+<div class="highlight"><pre><span></span><code>Plan
+↓
+Execute
+↓
+Test
+├── pass → Summarize
+└── fail → Fix → Test
+</code></pre></div>
+<p>图的价值是：</p>
+<blockquote>
+<p>它允许 Agent 流程既有灵活性，又有边界。</p>
+</blockquote>
+<hr />
+<h3 id="62-stateagent-系统的共享工作台">6.2 State：Agent 系统的共享工作台</h3>
+<p>LangGraph 的核心之一是 State。</p>
+<p>State 可以理解为整个工作流共享的工作台。</p>
+<p>它可能包含：</p>
+<div class="highlight"><pre><span></span><code>用户目标
+当前计划
+已完成步骤
+中间结果
+错误信息
+消息历史
+待办事项
+最终答案
+</code></pre></div>
+<p>每个节点读取 State，并写回一部分 State。</p>
+<p>这和普通聊天有本质区别。</p>
+<p>普通聊天中，历史记录是一串消息。</p>
+<p>状态机 Agent 中，历史被整理成结构化状态。</p>
+<div class="highlight"><pre><span></span><code>Chat History：
+发生过什么。
+
+State：
+现在系统处于什么位置，下一步需要什么。
+</code></pre></div>
+<p>这就是可靠性的来源。</p>
+<hr />
+<h3 id="63-node把职责变成模块">6.3 Node：把职责变成模块</h3>
+<p>Node 是图中的工作单元。</p>
+<p>一个节点可以是：</p>
+<div class="highlight"><pre><span></span><code>LLM 调用
+工具调用
+代码执行
+人工确认
+规则判断
+检索模块
+评价模块
+</code></pre></div>
+<p>例如一个代码 Agent 可以有：</p>
+<div class="highlight"><pre><span></span><code>plan_node
+implement_node
+test_node
+review_node
+fix_node
+summarize_node
+</code></pre></div>
+<p>每个节点只做一件事。</p>
+<p>这带来两个好处：</p>
+<div class="highlight"><pre><span></span><code>可测试：
+可以单独检查某个节点的输入输出。
+
+可替换：
+某个节点可以从 LLM 换成规则、工具或人工。
+</code></pre></div>
+<p>这也是工程化的核心：</p>
+<blockquote>
+<p>不要让一个 prompt 承担所有职责。</p>
+</blockquote>
+<hr />
+<h3 id="64-edge控制下一步去哪里">6.4 Edge：控制下一步去哪里</h3>
+<p>Edge 决定节点之间如何跳转。</p>
+<p>最简单的是固定边：</p>
+<div class="highlight"><pre><span></span><code>Plan → Execute → Summarize
+</code></pre></div>
+<p>更重要的是条件边：</p>
+<div class="highlight"><pre><span></span><code>if test_passed:
+    go to summarize
+else:
+    go to fix
+</code></pre></div>
+<p>条件边是状态机 Agent 的关键。</p>
+<p>它把“下一步怎么办”从纯模型自由发挥，变成了可检查逻辑。</p>
+<p>当然，条件也可以由模型判断。</p>
+<p>但最好输出结构化结果：</p>
+<div class="highlight"><pre><span></span><code>{
+  "next": "fix",
+  "reason": "unit tests failed",
+  "failed_tests": ["test_parser"]
+}
+</code></pre></div>
+<p>这样系统可以稳定路由。</p>
+<hr />
+<h3 id="65-checkpoint长期运行必须可恢复">6.5 Checkpoint：长期运行必须可恢复</h3>
+<p>复杂 Agent 任务可能运行很久。</p>
+<p>运行过程中可能出现：</p>
+<div class="highlight"><pre><span></span><code>网络失败
+工具失败
+模型输出异常
+用户中断
+进程重启
+权限等待
+</code></pre></div>
+<p>如果没有 checkpoint，系统一旦中断就可能丢失全部上下文。</p>
+<p>Checkpoint 的作用是保存状态。</p>
+<p>它让系统可以：</p>
+<div class="highlight"><pre><span></span><code>暂停
+恢复
+回放
+审计
+调试
+</code></pre></div>
+<p>这对生产 Agent 非常重要。</p>
+<p>因为真实系统不能只追求“这次跑通”。</p>
+<p>它必须能解释：</p>
+<blockquote>
+<p>上一次为什么停在这里？下一次应该从哪里继续？</p>
+</blockquote>
+<hr />
+<h3 id="66-human-interrupt把人工介入变成流程节点">6.6 Human Interrupt：把人工介入变成流程节点</h3>
+<p>在状态机中，人类介入不应该是临时插话。</p>
+<p>它应该是一个明确节点。</p>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code>Plan
+↓
+Human Approval
+↓
+Execute
+</code></pre></div>
+<p>或者：</p>
+<div class="highlight"><pre><span></span><code>Risk Detected
+↓
+Ask Human
+↓
+Continue / Abort
+</code></pre></div>
+<p>这样做有三个好处：</p>
+<div class="highlight"><pre><span></span><code>可控：
+系统知道什么时候必须等人。
+
+可审计：
+人工批准会成为状态的一部分。
+
+可恢复：
+中断后可以继续从同一节点运行。
+</code></pre></div>
+<p>这也是生产级 Agent 与 demo Agent 的重要差别。</p>
+<hr />
+<h3 id="67-langgraph-的意义">6.7 LangGraph 的意义</h3>
+<p>LangGraph 的意义可以概括为一句话：</p>
+<blockquote>
+<p>它把 Agent 从 prompt 驱动，推进到状态驱动。</p>
+</blockquote>
+<p>这不是说 prompt 不重要。</p>
+<p>而是说：</p>
+<div class="highlight"><pre><span></span><code>Prompt 负责单个节点的智能。
+Graph 负责整个系统的控制。
+State 负责跨步骤的信息传递。
+Checkpoint 负责长期运行和恢复。
+</code></pre></div>
+<p>这四者组合起来，Agent 才更接近一个可靠软件系统。</p>
+<hr />
+<h3 id="68-langgraph-的局限">6.8 LangGraph 的局限</h3>
+<p>状态机也不是万能的。</p>
+<p>第一，设计成本更高。</p>
+<p>开发者必须明确节点、状态和路由。</p>
+<p>第二，过度设计会降低灵活性。</p>
+<p>如果任务很简单，用图反而笨重。</p>
+<p>第三，状态 schema 很难一次设计完美。</p>
+<p>真实任务会不断暴露新的状态字段。</p>
+<p>第四，图不能自动保证智能。</p>
+<p>节点内部如果 prompt、工具或模型能力不足，图结构也救不了。</p>
+<p>因此图结构的正确用法是：</p>
+<blockquote>
+<p>用工程约束管理流程，用模型智能处理局部不确定性。</p>
+</blockquote>
+<hr />
+<h3 id="本章小结_4">本章小结</h3>
+<p>LangGraph 代表现代 Agent 工程中的一个核心趋势：</p>
+<blockquote>
+<p>Agent 不再只是会调用工具的聊天模型，而是由状态、节点、边和检查点组成的工作流系统。</p>
+</blockquote>
+<p>它回答了第四卷的一个关键问题：</p>
+<blockquote>
+<p>如何让 Agent 既灵活，又可控？</p>
+</blockquote>
+<p>答案是：</p>
+<div class="highlight"><pre><span></span><code>把智能放进节点。
+把流程放进图。
+把历史放进状态。
+把恢复放进 checkpoint。
+</code></pre></div>
+<hr />
+<h3 id="思考题_5">思考题</h3>
+<ol>
+<li>链式工作流和图式工作流有什么区别？</li>
+<li>State 与 Chat History 的区别是什么？</li>
+<li>哪些流程适合用条件边控制？</li>
+<li>为什么 checkpoint 对长期 Agent 很重要？</li>
+<li>人类介入应该如何设计成流程节点？</li>
+</ol>
+<hr />
+<h3 id="本章对应框架与思想">本章对应框架与思想</h3>
+<ul>
+<li>LangGraph</li>
+<li>State Machine</li>
+<li>Graph-based Workflow</li>
+<li>Human-in-the-loop Agent</li>
+</ul>
+<hr />
+<p><a id="第七章-现代-agent-系统架构总览"></a></p>
+<h2 id="第七章-现代-agent-系统架构总览">第七章 现代 Agent 系统架构总览</h2>
+<h3 id="本章导读_6">本章导读</h3>
+<p>到这里，我们已经看到了五类关键结构：</p>
+<div class="highlight"><pre><span></span><code>Plan-and-Execute：
+任务规划。
+
+Generative Agents：
+长期记忆。
+
+Voyager：
+技能积累。
+
+AutoGen：
+多 Agent 协作。
+
+LangGraph：
+状态机控制。
+</code></pre></div>
+<p>本章把它们合成一张完整的现代 Agent 架构图。</p>
+<hr />
+<h3 id="71-现代-agent-不再是一个循环">7.1 现代 Agent 不再是一个循环</h3>
+<p>早期 Agent 可以写成：</p>
+<div class="highlight"><pre><span></span><code>while not done:
+    think()
+    act()
+    observe()
+</code></pre></div>
+<p>现代 Agent 更像：</p>
+<div class="highlight"><pre><span></span><code>while not done:
+    update_state()
+    route_to_next_node()
+    call_role_or_tool()
+    evaluate_result()
+    checkpoint()
+</code></pre></div>
+<p>也就是说，核心问题发生了变化。</p>
+<p>早期问题是：</p>
+<blockquote>
+<p>下一步调用什么工具？</p>
+</blockquote>
+<p>现代问题是：</p>
+<blockquote>
+<p>当前系统处于什么状态？应该由哪个模块接管？结果如何被验证和保存？</p>
+</blockquote>
+<hr />
+<h3 id="72-七个核心模块">7.2 七个核心模块</h3>
+<p>一个较完整的 Agent 系统通常包含七个模块：</p>
+<div class="highlight"><pre><span></span><code>Orchestrator：
+负责整体流程和路由。
+
+Planner：
+负责拆解任务和更新计划。
+
+Executor：
+负责调用工具或执行具体动作。
+
+Memory：
+负责保存和检索长期信息。
+
+Evaluator：
+负责检查结果质量。
+
+Reflector：
+负责从失败或经验中总结教训。
+
+Interface：
+负责人类输入、权限确认和结果展示。
+</code></pre></div>
+<p>这些模块不一定都由 LLM 实现。</p>
+<p>有些可以是规则。</p>
+<p>有些可以是数据库。</p>
+<p>有些可以是普通函数。</p>
+<p>成熟 Agent 系统的关键不是“每个地方都用模型”。</p>
+<p>而是：</p>
+<blockquote>
+<p>在不确定性高的地方用模型，在确定性高的地方用程序。</p>
+</blockquote>
+<hr />
+<h3 id="73-三类状态">7.3 三类状态</h3>
+<p>Agent 系统中的状态可以分成三类。</p>
+<p>第一类：任务状态。</p>
+<div class="highlight"><pre><span></span><code>用户目标
+当前计划
+完成进度
+待办事项
+交付物
+</code></pre></div>
+<p>第二类：环境状态。</p>
+<div class="highlight"><pre><span></span><code>文件系统状态
+工具执行结果
+外部 API 返回
+权限状态
+错误日志
+</code></pre></div>
+<p>第三类：认知状态。</p>
+<div class="highlight"><pre><span></span><code>当前假设
+已知事实
+不确定点
+反思记录
+策略偏好
+</code></pre></div>
+<p>如果这三类状态混在聊天记录里，系统会越来越难维护。</p>
+<p>如果它们被结构化保存，Agent 才能长期运行。</p>
+<hr />
+<h3 id="74-三种协作方式">7.4 三种协作方式</h3>
+<p>现代 Agent 系统中，协作有三种常见方式。</p>
+<p>第一种：模块协作。</p>
+<div class="highlight"><pre><span></span><code>Planner → Executor → Evaluator
+</code></pre></div>
+<p>这里的协作更像软件模块。</p>
+<p>第二种：角色协作。</p>
+<div class="highlight"><pre><span></span><code>Researcher ↔ Engineer ↔ Reviewer
+</code></pre></div>
+<p>这里的协作更像人类团队。</p>
+<p>第三种：图协作。</p>
+<div class="highlight"><pre><span></span><code>Node A
+├── Node B
+└── Node C
+    ↓
+Node D
+</code></pre></div>
+<p>这里的协作由状态机控制。</p>
+<p>实际系统通常会混合使用三者。</p>
+<hr />
+<h3 id="75-为什么现代-agent-越来越像操作系统">7.5 为什么现代 Agent 越来越像操作系统</h3>
+<p>现代 Agent 系统越来越像一个小型操作系统。</p>
+<p>因为它需要管理：</p>
+<div class="highlight"><pre><span></span><code>任务调度
+工具调用
+权限控制
+状态保存
+错误恢复
+角色通信
+资源消耗
+人类介入
+</code></pre></div>
+<p>LLM 像 CPU 吗？</p>
+<p>不完全像。</p>
+<p>更准确地说，LLM 是一个强大的不确定性处理器。</p>
+<p>但要让它完成复杂任务，还需要周围的系统能力：</p>
+<div class="highlight"><pre><span></span><code>Memory 像文件系统。
+Tools 像外设。
+Planner 像调度器。
+Evaluator 像测试系统。
+Graph 像控制流。
+Checkpoint 像快照。
+</code></pre></div>
+<p>所以第四卷的核心认知是：</p>
+<blockquote>
+<p>Agent 的能力，越来越来自模型智能与系统工程的结合。</p>
+</blockquote>
+<hr />
+<h3 id="76-架构选择原则">7.6 架构选择原则</h3>
+<p>不是所有任务都需要复杂 Agent 架构。</p>
+<p>可以按任务复杂度选择：</p>
+<div class="highlight"><pre><span></span><code>简单问答：
+直接 LLM。
+
+需要工具：
+ReAct。
+
+需要全局拆解：
+Plan-and-Execute。
+
+需要失败复盘：
+Reflexion。
+
+需要多路线探索：
+Tree of Thoughts。
+
+需要角色分工：
+Multi-Agent。
+
+需要长期运行：
+State Machine + Checkpoint。
+
+需要能力积累：
+Memory + Skill Library。
+</code></pre></div>
+<p>架构不是越复杂越好。</p>
+<p>好的架构应该刚好覆盖任务风险。</p>
+<hr />
+<h3 id="本章小结_5">本章小结</h3>
+<p>现代 Agent 架构的核心变化是：</p>
+<blockquote>
+<p>从单个模型循环，变成由计划、状态、记忆、评价、角色和图共同组成的系统。</p>
+</blockquote>
+<p>这一变化意味着 Agent 开发者不再只是 prompt engineer。</p>
+<p>更像是：</p>
+<div class="highlight"><pre><span></span><code>系统架构师
+流程设计者
+工具集成者
+状态管理者
+安全边界设计者
+</code></pre></div>
+<hr />
+<h3 id="思考题_6">思考题</h3>
+<ol>
+<li>为什么现代 Agent 不能只靠一个 while 循环？</li>
+<li>哪些模块必须用 LLM，哪些不必？</li>
+<li>任务状态、环境状态、认知状态应该如何分开？</li>
+<li>什么情况下应该用多 Agent，而不是单 Agent 加工具？</li>
+<li>如何判断一个 Agent 架构是否过度设计？</li>
+</ol>
+<hr />
+<p><a id="第八章-工程实现如何搭建可控的多-agent-系统"></a></p>
+<h2 id="第八章-工程实现如何搭建可控的多-agent-系统">第八章 工程实现：如何搭建可控的多 Agent 系统</h2>
+<h3 id="本章导读_7">本章导读</h3>
+<p>前面几章讲的是思想。</p>
+<p>本章转向工程实现。</p>
+<p>目标不是写一个完整框架，而是给出最小可用设计：</p>
+<div class="highlight"><pre><span></span><code>如何拆角色？
+如何定义消息？
+如何保存状态？
+如何设计图？
+如何设置终止条件？
+如何避免系统失控？
+</code></pre></div>
+<hr />
+<h3 id="81-从任务类型开始而不是从框架开始">8.1 从任务类型开始，而不是从框架开始</h3>
+<p>设计 Agent 系统时，不应该第一步就问：</p>
+<div class="highlight"><pre><span></span><code>用 AutoGen 还是 LangGraph？
+</code></pre></div>
+<p>更好的问题是：</p>
+<div class="highlight"><pre><span></span><code>任务是否需要规划？
+任务是否需要工具？
+任务是否需要长期记忆？
+任务是否需要多人审查？
+任务是否需要可恢复执行？
+任务失败的成本有多高？
+</code></pre></div>
+<p>框架是答案的一部分。</p>
+<p>但任务结构才决定架构。</p>
+<hr />
+<h3 id="82-最小-plan-and-execute">8.2 最小 Plan-and-Execute</h3>
+<p>最小实现只需要三个函数：</p>
+<div class="highlight"><pre><span></span><code>plan(task) -&gt; steps
+execute(step, state) -&gt; result
+evaluate(task, state) -&gt; decision
+</code></pre></div>
+<p>控制流如下：</p>
+<div class="highlight"><pre><span></span><code>task
+↓
+plan
+↓
+for each step:
+    execute
+    evaluate
+↓
+final answer
+</code></pre></div>
+<p>关键是每一步都写入 state：</p>
+<div class="highlight"><pre><span></span><code>state = {
+  "task": "...",
+  "plan": [...],
+  "completed": [...],
+  "artifacts": {...},
+  "errors": [...],
+}
+</code></pre></div>
+<p>不要只依赖聊天历史。</p>
+<p>聊天历史适合模型阅读。</p>
+<p>State 适合系统管理。</p>
+<hr />
+<h3 id="83-最小多-agent-协作">8.3 最小多 Agent 协作</h3>
+<p>一个最小多 Agent 系统可以从三个角色开始：</p>
+<div class="highlight"><pre><span></span><code>Planner：
+拆任务。
+
+Worker：
+执行任务。
+
+Reviewer：
+检查结果。
+</code></pre></div>
+<p>消息格式可以这样设计：</p>
+<div class="highlight"><pre><span></span><code>{
+  "sender": "Planner",
+  "receiver": "Worker",
+  "type": "task",
+  "content": "...",
+  "requires_response": true
+}
+</code></pre></div>
+<p>Reviewer 的输出最好是结构化的：</p>
+<div class="highlight"><pre><span></span><code>{
+  "status": "pass" | "revise",
+  "issues": [...],
+  "required_changes": [...]
+}
+</code></pre></div>
+<p>这样系统可以根据结果路由：</p>
+<div class="highlight"><pre><span></span><code>if status == "pass":
+    finish
+else:
+    send back to Worker
+</code></pre></div>
+<hr />
+<h3 id="84-最小状态机">8.4 最小状态机</h3>
+<p>一个写作 Agent 的状态机可以这样设计：</p>
+<div class="highlight"><pre><span></span><code>Plan
+↓
+Draft
+↓
+Review
+├── pass → Finalize
+└── revise → Draft
+</code></pre></div>
+<p>一个代码 Agent 的状态机可以这样设计：</p>
+<div class="highlight"><pre><span></span><code>Plan
+↓
+Implement
+↓
+Test
+├── pass → Review
+└── fail → Fix
+         ↓
+        Test
+Review
+├── pass → Summarize
+└── fail → Fix
+</code></pre></div>
+<p>状态机的关键不是图画得复杂。</p>
+<p>关键是每条边都有明确条件。</p>
+<hr />
+<h3 id="85-状态-schema-怎么设计">8.5 状态 schema 怎么设计</h3>
+<p>状态 schema 应该少而清晰。</p>
+<p>一个通用 schema 可以从这些字段开始：</p>
+<div class="highlight"><pre><span></span><code>goal：
+用户目标。
+
+plan：
+当前计划。
+
+messages：
+关键消息。
+
+artifacts：
+产物路径、代码、报告、表格。
+
+observations：
+工具反馈。
+
+decisions：
+重要决策记录。
+
+errors：
+错误与失败原因。
+
+next：
+下一个节点。
+</code></pre></div>
+<p>不要把所有原始信息都放进主状态。</p>
+<p>大文本可以放外部存储，state 只保留引用和摘要。</p>
+<hr />
+<h3 id="86-终止条件怎么设计">8.6 终止条件怎么设计</h3>
+<p>终止条件至少应包含三类。</p>
+<p>第一，成功终止：</p>
+<div class="highlight"><pre><span></span><code>目标完成。
+测试通过。
+Reviewer 通过。
+用户确认。
+</code></pre></div>
+<p>第二，失败终止：</p>
+<div class="highlight"><pre><span></span><code>连续失败超过限制。
+缺少必要权限。
+外部资源不可用。
+发现高风险操作。
+</code></pre></div>
+<p>第三，预算终止：</p>
+<div class="highlight"><pre><span></span><code>超过最大轮次。
+超过时间限制。
+超过调用成本。
+超过工具执行次数。
+</code></pre></div>
+<p>没有终止条件的 Agent，不是自治，而是失控。</p>
+<hr />
+<h3 id="87-可观测性与调试">8.7 可观测性与调试</h3>
+<p>Agent 系统必须记录日志。</p>
+<p>至少记录：</p>
+<div class="highlight"><pre><span></span><code>每次节点执行的输入。
+每次节点执行的输出。
+路由为什么选择下一节点。
+工具调用参数。
+工具返回结果。
+模型结构化输出。
+人工介入记录。
+</code></pre></div>
+<p>调试 Agent 时，最怕看到一句：</p>
+<div class="highlight"><pre><span></span><code>模型决定这么做。
+</code></pre></div>
+<p>更好的记录是：</p>
+<div class="highlight"><pre><span></span><code>当前状态是什么？
+候选动作有哪些？
+为什么选择这个动作？
+执行结果是什么？
+下一步由谁负责？
+</code></pre></div>
+<p>可观测性是生产 Agent 的生命线。</p>
+<hr />
+<h3 id="88-安全边界">8.8 安全边界</h3>
+<p>Agent 能调用工具，就必须设计边界。</p>
+<p>常见边界包括：</p>
+<div class="highlight"><pre><span></span><code>只读与写入权限分离。
+危险操作需要人工批准。
+外部 API 设置速率限制。
+敏感数据不得进入不必要上下文。
+工具参数必须校验。
+执行环境需要隔离。
+</code></pre></div>
+<p>安全不是最后加一层提示词。</p>
+<p>安全应该进入架构。</p>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code>Risk Check Node
+↓
+Human Approval Node
+↓
+Tool Execution Node
+</code></pre></div>
+<p>这样风险控制才是流程的一部分。</p>
+<hr />
+<h3 id="89-实战检查清单">8.9 实战检查清单</h3>
+<p>设计一个多 Agent 或状态机 Agent 前，可以检查：</p>
+<div class="highlight"><pre><span></span><code>任务目标是否清晰？
+是否真的需要多 Agent？
+每个角色的职责是否互斥？
+消息格式是否结构化？
+状态 schema 是否稳定？
+是否有终止条件？
+是否有失败重试上限？
+是否有人工介入点？
+是否有 checkpoint？
+是否能回放日志？
+是否能评估最终质量？
+</code></pre></div>
+<p>如果这些问题回答不了，先不要急着堆框架。</p>
+<p>先把流程设计清楚。</p>
+<hr />
+<h3 id="本章小结_6">本章小结</h3>
+<p>工程化 Agent 的关键不是让模型更自由。</p>
+<p>恰恰相反：</p>
+<blockquote>
+<p>好的 Agent 系统，是在合适的地方释放模型智能，在关键节点施加工程约束。</p>
+</blockquote>
+<p>多 Agent、计划、记忆、状态机，本质上都在做同一件事：</p>
+<blockquote>
+<p>把不可控的生成过程，放进可控的系统结构中。</p>
+</blockquote>
+<hr />
+<h3 id="思考题_7">思考题</h3>
+<ol>
+<li>为什么设计 Agent 应该从任务结构开始？</li>
+<li>多 Agent 的最小可用角色是什么？</li>
+<li>状态 schema 太大或太小分别有什么问题？</li>
+<li>终止条件为什么比 prompt 指令更可靠？</li>
+<li>Agent 系统中的安全边界应该放在哪一层？</li>
+</ol>
+<hr />
+<p><a id="卷末总结"></a></p>
+<h2 id="卷末总结">卷末总结</h2>
+<p>第四卷讨论的是 Agent 的第三次跃迁：</p>
+<div class="highlight"><pre><span></span><code>第一卷：
+Agent 学会行动。
+
+第二卷：
+Agent 的智力来源于 Transformer、GPT、CoT 与 ReAct。
+
+第三卷：
+Agent 学会反思、探索和自我修正。
+
+第四卷：
+Agent 从聪明个体，变成可组织、可协作、可长期运行的系统。
+</code></pre></div>
+<p>这一卷的核心线索是：</p>
+<div class="highlight"><pre><span></span><code>Plan-and-Execute
+解决长任务规划。
+
+Generative Agents
+解决长期记忆与行为连续性。
+
+Voyager
+解决开放世界中的技能积累。
+
+AutoGen
+解决多 Agent 角色协作。
+
+LangGraph
+解决状态机控制与可恢复执行。
+</code></pre></div>
+<p>如果把第四卷浓缩成一句话：</p>
+<blockquote>
+<p>现代 Agent 的核心，不只是让模型会做事，而是让模型在系统中可靠地做事。</p>
+</blockquote>
+<hr />
+<p><a id="第四卷核心认知框架"></a></p>
+<h2 id="第四卷核心认知框架">第四卷核心认知框架</h2>
+<div class="highlight"><pre><span></span><code>Agent System
+=
+LLM Intelligence
++
+Planning
++
+Memory
++
+Skill Library
++
+Multi-Agent Collaboration
++
+State Machine
++
+Evaluation
++
+Human Control
+</code></pre></div>
+<p>进一步写成控制流：</p>
+<div class="highlight"><pre><span></span><code>Goal
+↓
+Plan
+↓
+Route
+↓
+Act / Collaborate
+↓
+Observe
+↓
+Evaluate
+↓
+Reflect / Replan
+↓
+Checkpoint
+↓
+Continue or Finish
+</code></pre></div>
+<p>翻译成人类语言：</p>
+<div class="highlight"><pre><span></span><code>明确目标
+↓
+制定计划
+↓
+决定谁来做
+↓
+执行或协作
+↓
+观察结果
+↓
+检查质量
+↓
+复盘或调整计划
+↓
+保存进度
+↓
+继续或结束
+</code></pre></div>
+<p>这就是 Agent 从“聪明个体”走向“可靠系统”的过程。</p>
+<hr />
+<p><a id="附录a-plan-and-execute-极简实现"></a></p>
+<h2 id="附录a-plan-and-execute-极简实现">附录A Plan-and-Execute 极简实现</h2>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">PlanAndExecuteAgent</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">planner</span><span class="p">,</span> <span class="n">executor</span><span class="p">,</span> <span class="n">evaluator</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">planner</span> <span class="o">=</span> <span class="n">planner</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">executor</span> <span class="o">=</span> <span class="n">executor</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">evaluator</span> <span class="o">=</span> <span class="n">evaluator</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">):</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"task"</span><span class="p">:</span> <span class="n">task</span><span class="p">,</span>
+            <span class="s2">"plan"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">planner</span><span class="p">(</span><span class="n">task</span><span class="p">),</span>
+            <span class="s2">"completed"</span><span class="p">:</span> <span class="p">[],</span>
+            <span class="s2">"errors"</span><span class="p">:</span> <span class="p">[],</span>
+        <span class="p">}</span>
+
+        <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">state</span><span class="p">[</span><span class="s2">"plan"</span><span class="p">]:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">executor</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span>
+            <span class="n">state</span><span class="p">[</span><span class="s2">"completed"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"step"</span><span class="p">:</span> <span class="n">step</span><span class="p">,</span> <span class="s2">"result"</span><span class="p">:</span> <span class="n">result</span><span class="p">})</span>
+
+            <span class="n">decision</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">evaluator</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">decision</span> <span class="o">==</span> <span class="s2">"replan"</span><span class="p">:</span>
+                <span class="n">state</span><span class="p">[</span><span class="s2">"plan"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">planner</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">decision</span> <span class="o">==</span> <span class="s2">"stop"</span><span class="p">:</span>
+                <span class="k">break</span>
+
+        <span class="k">return</span> <span class="n">state</span>
+</code></pre></div>
+<hr />
+<p><a id="附录b-多-agent-对话极简实现"></a></p>
+<h2 id="附录b-多-agent-对话极简实现">附录B 多 Agent 对话极简实现</h2>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Agent</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">policy</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">policy</span> <span class="o">=</span> <span class="n">policy</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">respond</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">run_conversation</span><span class="p">(</span><span class="n">agents</span><span class="p">,</span> <span class="n">first_message</span><span class="p">,</span> <span class="n">max_rounds</span><span class="o">=</span><span class="mi">8</span><span class="p">):</span>
+    <span class="n">state</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"messages"</span><span class="p">:</span> <span class="p">[</span><span class="n">first_message</span><span class="p">]}</span>
+    <span class="n">current_message</span> <span class="o">=</span> <span class="n">first_message</span>
+
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_rounds</span><span class="p">):</span>
+        <span class="n">receiver</span> <span class="o">=</span> <span class="n">current_message</span><span class="p">[</span><span class="s2">"receiver"</span><span class="p">]</span>
+        <span class="n">agent</span> <span class="o">=</span> <span class="n">agents</span><span class="p">[</span><span class="n">receiver</span><span class="p">]</span>
+        <span class="n">next_message</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">respond</span><span class="p">(</span><span class="n">current_message</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"messages"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">next_message</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">next_message</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"final"</span><span class="p">:</span>
+            <span class="k">break</span>
+
+        <span class="n">current_message</span> <span class="o">=</span> <span class="n">next_message</span>
+
+    <span class="k">return</span> <span class="n">state</span>
+</code></pre></div>
+<hr />
+<p><a id="附录c-状态机-agent-极简实现"></a></p>
+<h2 id="附录c-状态机-agent-极简实现">附录C 状态机 Agent 极简实现</h2>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">StateMachineAgent</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">router</span><span class="p">,</span> <span class="n">start</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span> <span class="o">=</span> <span class="n">nodes</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">router</span> <span class="o">=</span> <span class="n">router</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">start</span> <span class="o">=</span> <span class="n">start</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">initial_state</span><span class="p">):</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="n">initial_state</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">start</span>
+
+        <span class="k">while</span> <span class="n">current</span> <span class="o">!=</span> <span class="s2">"done"</span><span class="p">:</span>
+            <span class="n">node</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">current</span><span class="p">]</span>
+            <span class="n">state</span> <span class="o">=</span> <span class="n">node</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">router</span><span class="p">(</span><span class="n">current</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span>
+            <span class="n">state</span><span class="p">[</span><span class="s2">"checkpoint"</span><span class="p">]</span> <span class="o">=</span> <span class="n">current</span>
+
+        <span class="k">return</span> <span class="n">state</span>
+</code></pre></div>
+<hr />
+<p><a id="附录d-agent-演化图谱"></a></p>
+<h2 id="附录d-agent-演化图谱">附录D Agent 演化图谱</h2>
+<div class="highlight"><pre><span></span><code>LLM
+↓
+CoT
+↓
+ReAct
+↓
+Toolformer
+↓
+Reflexion
+↓
+Tree of Thoughts
+↓
+Graph of Thoughts
+↓
+Plan-and-Execute
+↓
+Generative Agents
+↓
+Voyager
+↓
+AutoGen
+↓
+LangGraph
+↓
+Deep Research
+↓
+Computer Use Agent
+</code></pre></div>
+<hr />
+<p><a id="附录e-术语表"></a></p>
+<h2 id="附录e-术语表">附录E 术语表</h2>
+<div class="highlight"><pre><span></span><code>Planner：
+负责把复杂目标拆解成可执行步骤的模块。
+
+Executor：
+负责执行具体步骤、调用工具或生成产物的模块。
+
+Evaluator：
+负责判断结果是否满足要求的模块。
+
+Replanning：
+当执行结果不符合预期时，重新调整计划的过程。
+
+Memory Stream：
+保存 Agent 长期经历的事件序列。
+
+Reflection：
+从具体经历中抽象出高层经验或认知。
+
+Skill Library：
+保存可复用能力的技能库，通常比普通记忆更接近工具。
+
+Multi-Agent：
+由多个具有不同角色或职责的 Agent 组成的系统。
+
+Message：
+多 Agent 系统中传递任务、结果、反馈和控制信号的基本单位。
+
+State：
+Agent 工作流当前进展的结构化表示。
+
+Node：
+图式工作流中的一个执行单元。
+
+Edge：
+图式工作流中决定状态如何跳转的连接关系。
+
+Checkpoint：
+保存当前状态，使系统可以暂停、恢复或回放的机制。
+
+Human-in-the-loop：
+在关键节点引入人类确认、选择或审查的机制。
+</code></pre></div>
+<hr />
+<p><a id="附录f-推荐阅读路线"></a></p>
+<h2 id="附录f-推荐阅读路线">附录F 推荐阅读路线</h2>
+<p>第一阶段：规划与任务拆解</p>
+<div class="highlight"><pre><span></span><code>Plan-and-Solve Prompting
+ReWOO
+Plan-and-Execute
+</code></pre></div>
+<p>第二阶段：长期记忆与行为模拟</p>
+<div class="highlight"><pre><span></span><code>Generative Agents
+Memory-augmented Agents
+Personalized Agents
+</code></pre></div>
+<p>第三阶段：开放世界与技能积累</p>
+<div class="highlight"><pre><span></span><code>Voyager
+Embodied Agents
+Skill Library
+</code></pre></div>
+<p>第四阶段：多 Agent 协作</p>
+<div class="highlight"><pre><span></span><code>AutoGen
+CAMEL
+ChatDev
+MetaGPT
+</code></pre></div>
+<p>第五阶段：状态机与生产系统</p>
+<div class="highlight"><pre><span></span><code>LangGraph
+Workflow Agents
+Human-in-the-loop Agents
+Agent Observability
+</code></pre></div>
+<hr />
+<h2 id="衍生阅读">衍生阅读</h2>
+<p>第四卷主要围绕规划、长期记忆、开放世界学习、多 Agent 协作和状态机展开。</p>
+<p>建议按下面顺序阅读：</p>
+<div class="highlight"><pre><span></span><code>1. Plan-and-Solve Prompting
+   https://arxiv.org/abs/2305.04091
+   理解为什么先规划再求解能改善复杂推理任务。
+
+2. ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models
+   https://arxiv.org/abs/2305.18323
+   理解把推理规划和工具观察解耦的思路。
+
+3. Generative Agents: Interactive Simulacra of Human Behavior
+   https://arxiv.org/abs/2304.03442
+   理解长期记忆、反思和日程如何形成可信行为。
+
+4. Voyager: An Open-Ended Embodied Agent with Large Language Models
+   https://arxiv.org/abs/2305.16291
+   理解开放世界中的自动课程、技能库和迭代学习。
+
+5. AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation
+   https://arxiv.org/abs/2308.08155
+   理解多 Agent 对话、角色分工和工具协作。
+
+6. CAMEL: Communicative Agents for Mind Exploration of Large Scale Language Model Society
+   https://arxiv.org/abs/2303.17760
+   理解角色扮演式多 Agent 协作。
+
+7. MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework
+   https://arxiv.org/abs/2308.00352
+   理解软件公司式多 Agent 分工。
+
+8. LangGraph Documentation
+   https://langchain-ai.github.io/langgraph/
+   理解状态机、图工作流、checkpoint 和 human-in-the-loop。
+</code></pre></div>
+<p>阅读重点：</p>
+<div class="highlight"><pre><span></span><code>Plan-and-Execute 解决长任务拆解。
+Generative Agents / Voyager 解决长期运行和能力积累。
+AutoGen / CAMEL / MetaGPT 解决角色协作。
+LangGraph 解决流程可控和可恢复。
+</code></pre></div>
+<hr />
+<p><a id="第五卷导读"></a></p>
+<h2 id="第五卷导读">第五卷导读</h2>
+<p>第四卷讲完后，我们已经看到：</p>
+<div class="highlight"><pre><span></span><code>Plan-and-Execute 让 Agent 会规划。
+Generative Agents 让 Agent 有长期记忆。
+Voyager 让 Agent 积累技能。
+AutoGen 让 Agent 学会协作。
+LangGraph 让 Agent 进入状态机。
+</code></pre></div>
+<p>但现代 Agent 还有一个更现实的问题：</p>
+<blockquote>
+<p>当 Agent 真的进入生产环境，它如何被评估、监控、保护和持续优化？</p>
+</blockquote>
+<p>第五卷将进入 Agent 的评测与生产化：</p>
+<blockquote>
+<p>《从 Agent 架构到生产系统：评测、安全、可观测性与真实部署》</p>
+</blockquote>
+<p>我们会继续讨论：</p>
+<div class="highlight"><pre><span></span><code>AgentBench
+ToolBench
+SWE-bench
+WebArena
+安全边界
+Prompt Injection
+权限控制
+可观测性
+成本管理
+生产部署
+</code></pre></div>
+<p>如果说第四卷讨论的是 Agent 如何成为一个系统，那么第五卷要讨论的是：</p>
+<blockquote>
+<p>这个系统如何在真实世界中稳定、可评估、可治理地运行。</p>
+</blockquote>
+<hr />
+<p><a href="index.html">五卷总纲</a> · <a href="../topics/04-workflows-agents-and-state-machines.html">配套阅读</a> · <a href="volume-03.html">上一篇</a> · <a href="volume-05.html">下一篇</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="volume-03.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 第三卷 · 反思与搜索">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                第三卷 · 反思与搜索
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="volume-05.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 第五卷 · 评测、安全与部署">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                第五卷 · 评测、安全与部署
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "navigation.top", "navigation.tabs", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/viewer.js"></script>
+      
+    
+  </body>
+</html>

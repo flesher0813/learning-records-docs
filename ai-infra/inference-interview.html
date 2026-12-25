@@ -1,0 +1,7536 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://flesher0813.github.io/learning-records-docs/ai-infra/inference-interview.html">
+      
+      
+        <link rel="prev" href="compute-and-communication.html">
+      
+      
+        <link rel="next" href="review-checklist.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>推理面试与算例 - Learning Records</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/handbook.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ai-infra-推理侧面试基础常见考点与计算题" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../index.html" title="Learning Records" class="md-header__button md-logo" aria-label="Learning Records" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning Records
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              推理面试与算例
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  学习指南
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../vllm/index.html" class="md-tabs__link">
+          
+  
+  
+  vLLM
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../sglang/index.html" class="md-tabs__link">
+          
+  
+  
+  SGLang
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../ucm/index.html" class="md-tabs__link">
+          
+  
+  
+  UCM
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../ai-agent/index.html" class="md-tabs__link">
+          
+  
+  
+  AI Agent
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="index.html" class="md-tabs__link">
+          
+  
+  
+  AI Infra
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../comparison/index.html" class="md-tabs__link">
+          
+  
+  
+  引擎对比
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../labs/index.html" class="md-tabs__link">
+          
+  
+  
+  交互实验室
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../practice/index.html" class="md-tabs__link">
+          
+  
+  
+  工程实践
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Learning Records" class="md-nav__button md-logo" aria-label="Learning Records" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Learning Records
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    vLLM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM · KV Cache 与模型适配
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 原理与布局
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    KV Cache 原理与布局
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/concepts/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 概念与标准化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/concepts/terminology.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 核心术语与地址口径
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/concepts/layout-standardization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM RFC #42082：KV Cache 布局标准化、实现链路及 UCM 影响
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    初始化与分配
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    初始化与分配
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/initialization/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM 初始化 · 从配置到绑定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/initialization/call-chain.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM V1 KV Cache Initialization Walkthrough
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/initialization/step-products.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM KV Cache 初始化：每一步的产物与模型实例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/initialization/model-walkthroughs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qwen3.5 与 GLM-5.3-Flash：KV Cache 初始化逐步产物
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型实例
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    模型实例
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/models/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 模型专题
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2" id="__nav_2_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM KV Cache 模型索引
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM KV Cache 模型索引
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/models/glm/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM KV Cache 模型索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2_2" id="__nav_2_4_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_4_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM-5.2 KV Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/models/glm/glm-5-2/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/models/glm/glm-5-2/vllm-cuda-main.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 在 vLLM 中的 KV Cache 结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2_3" id="__nav_2_4_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_4_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM-5.3 KV Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/models/glm/glm-5-3/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/models/glm/glm-5-3/kv-cache-layout.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3 KV Cache Layout 标准化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2_4" id="__nav_2_4_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash KV Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_4_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM-5.3-Flash KV Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/models/glm/glm-5-3-flash/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash KV Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2_4_2" id="__nav_2_4_2_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash：vLLM CUDA
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_4_2_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GLM-5.3-Flash：vLLM CUDA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/models/glm/glm-5-3-flash/vllm-cuda/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash：vLLM CUDA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/models/glm/glm-5-3-flash/vllm-cuda/image-vs-pr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.3-Flash 在 vLLM 中的 KV Cache 结构及 UCM 适配分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_3" id="__nav_2_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qwen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Qwen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/models/qwen/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qwen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/models/qwen/qwen3-5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qwen3.5 KV Cache 索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM-Ascend
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    vLLM-Ascend
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/ascend/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM-Ascend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/ascend/glm-5-2-ascend-0-23-0rc1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 在 vLLM Ascend 0.23.0rc1 中的 KV Cache 结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/ascend/glm-5-2-ascend-main.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GLM-5.2 在 vLLM Ascend main 中的 KV Cache 结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 图片与动图索引
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    KV Cache 图片与动图索引
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/images/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 图片与动图索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 动图生成脚本
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    KV Cache 动图生成脚本
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm/scripts/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 动图生成脚本
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SGLang
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sglang/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang 推理流程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scheduler
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scheduler
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sglang/scheduler/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scheduler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sglang/scheduler/scheduler-flow.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    调度主流程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sglang/scheduler/prefill-adder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    预填充准入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sglang/scheduler/scheduler-sequence.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    请求时序
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    KV Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sglang/kv-cache/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang · 启动与缓存对象交接
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sglang/kv-cache/memory-allocation-main.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型容量与显存计算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sglang/kv-cache/runtime.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    运行时分配与前缀复用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    HiCache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sglang/hicache/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sglang/hicache/hf3fs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache HF3FS Storage Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sglang/hicache/page-buffer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache 页缓冲区与地址计算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unified Radix Cache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Unified Radix Cache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sglang/unified-radix-cache/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang Unified Radix Cache 集成
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sglang/faq.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UCM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM · 外部缓存接入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM Connector
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    vLLM Connector
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/vllm-connector/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM Connector · 接入契约与验收
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/vllm-connector/compatibility-matrix.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM KV Cache 兼容矩阵
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    HiCache
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/hicache/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/hicache/optimization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM HiCache 性能改进记录
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/hicache/pp-support.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM HiCache 与 SGLang Pipeline Parallelism 支持分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Linker
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    External Linker
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/linker/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Linker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/linker/page-keys.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linker page keys、存储身份与 v2 兼容性设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/linker/tp-blocks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linker v2 单机 TP 下的 Block ID、MLA 与 KV 头共享
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/linker/tp-topology.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP 拓扑下的写入、读取与 Store 准入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/linker/v2-current.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Store Adapter 实现
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/linker/v2-communication.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linker v2 通信开销与故障路径
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/linker/metrics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM 接入 SGLang metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/linker/v2-block-size-alternatives.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM Store v2 的 FA 与 SWA 槽位放大解决方案对比
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/store-v2-upgrade.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCM v2 升级设计与未解决问题
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    历史方案
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    历史方案
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/history/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    历史方案
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/history/integration-options-v1.2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    【历史】UCM 接入 SGLang：实现方案细化与架构评估（v1.2）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/history/linker-v1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    【历史】UCM 通过 External Linker 接入 SGLang L1 KV Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/history/linker-v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    【历史】SGLang 通过 External Linker 接入 UCM Store v2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Agent
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI Agent
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-agent/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Agent 架构学习指南（2026版）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ReAct 精读
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ReAct 精读
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-agent/react/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ReAct 精读 · 五卷阅读路线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-agent/react/volume-01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一卷 · ReAct 与行动反馈
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-agent/react/volume-02.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二卷 · Transformer 与模型能力
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-agent/react/volume-03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第三卷 · 反思与搜索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-agent/react/volume-04.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第四卷 · 规划、多智能体与状态机
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-agent/react/volume-05.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第五卷 · 评测、安全与部署
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拓展阅读
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    拓展阅读
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-agent/topics/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拓展阅读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-agent/topics/01-rag-and-tool-augmented-agents.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 1 · RAG 与方案选择
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-agent/topics/02-tool-use-function-calling-and-mcp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 2 · 工具调用与 MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-agent/topics/03-memory-vector-databases-and-context-engineering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 3 · 记忆与上下文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-agent/topics/04-workflows-agents-and-state-machines.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 4 · 工作流与状态机
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-agent/topics/05-community-study-tips.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题 5 · 项目学习方法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI Infra
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra · 推理系统基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra 配图
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI Infra 配图
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="assets/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra 配图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2_2" id="__nav_6_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    推理面试配图
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    推理面试配图
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="assets/inference-interview/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    推理面试配图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="compute-and-communication.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算与通信原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    推理面试与算例
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="inference-interview.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    推理面试与算例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-先建立全景优化到底发生在哪一层" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. 先建立全景：优化到底发生在哪一层？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-推理过程与性能指标" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 推理过程与性能指标
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 推理过程与性能指标">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q01prefill-和-decode-有什么区别为什么优化方式不同" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q01：Prefill 和 Decode 有什么区别？为什么优化方式不同？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q02ttfttpotitl吞吐和-goodput-怎么区分" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q02：TTFT、TPOT、ITL、吞吐和 Goodput 怎么区分？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-continuous-batching-与-chunked-prefill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Continuous Batching 与 Chunked Prefill
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Continuous Batching 与 Chunked Prefill">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q03continuous-batching-解决什么问题怎么实现" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q03：Continuous batching 解决什么问题，怎么实现？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q04staticdynamiccontinuous-batching-是一回事吗" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q04：Static、Dynamic、Continuous batching 是一回事吗？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q05chunked-prefill-解决什么问题怎么实现" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q05：Chunked prefill 解决什么问题，怎么实现？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q06chunk-越小越好吗跟-continuous-batching-什么关系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q06：Chunk 越小越好吗？跟 Continuous batching 什么关系？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-kv-cache公式架构节省和实际分配" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. KV Cache：公式、架构节省和实际分配
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. KV Cache：公式、架构节省和实际分配">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q07kv-cache-保存什么为什么通常不缓存历史-q" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q07：KV Cache 保存什么？为什么通常不缓存历史 Q？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q08普通-transformer-的-kv-cache-怎么算" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q08：普通 Transformer 的 KV Cache 怎么算？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q09mhagqamqamla-分别怎么省-kv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q09：MHA、GQA、MQA、MLA 分别怎么省 KV？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q10真实模型到底用多少-kv为什么不能只说7b8b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q10：真实模型到底用多少 KV？为什么不能只说“7B/8B”？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q11swamambahybridtptensor-views-怎么影响估算" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q11：SWA、Mamba/hybrid、TP、tensor views 怎么影响估算？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q12为什么公式算得下部署却-oom最大并发怎么算" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q12：为什么公式算得下，部署却 OOM？最大并发怎么算？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-pagedattentionflashattention-与-prefix-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. PagedAttention、FlashAttention 与 Prefix Cache
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. PagedAttention、FlashAttention 与 Prefix Cache">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q13pagedattention-解决什么block-table-如何工作" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q13：PagedAttention 解决什么？block table 如何工作？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q14flashattention-和-pagedattention-有什么区别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q14：FlashAttention 和 PagedAttention 有什么区别？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q15prefix-cache-怎么实现为什么相同文本片段还不够" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q15：Prefix cache 怎么实现？为什么相同文本片段还不够？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q16缓存如何回收命中后是否连-decode-都免了" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q16：缓存如何回收？命中后是否连 Decode 都免了？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q17sglang-radixattention-和-vllm-block-hash-有什么区别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q17：SGLang RadixAttention 和 vLLM block hash 有什么区别？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-vllm-调度与框架比较" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. vLLM 调度与框架比较
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. vLLM 调度与框架比较">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q18vllm-v1-调度器如何统一-prefilldecode-和投机请求" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q18：vLLM V1 调度器如何统一 Prefill、Decode 和投机请求？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q19一次调度的调用链关键参数和抢占行为是什么" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q19：一次调度的调用链、关键参数和抢占行为是什么？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q20vllm-和-sglang-怎么比较哪个更快" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q20：vLLM 和 SGLang 怎么比较？哪个更快？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-mtp-与投机解码" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. MTP 与投机解码
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. MTP 与投机解码">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q21speculative-decoding-是什么解决哪个瓶颈" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q21：Speculative decoding 是什么，解决哪个瓶颈？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q22mtp-是什么与投机解码到底有什么区别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q22：MTP 是什么？与投机解码到底有什么区别？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q23随机采样时怎么验证为什么不是比较-argmax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q23：随机采样时怎么验证？为什么不是比较 argmax？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q24投机解码加速比怎么算为什么打开反而变慢" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q24：投机解码加速比怎么算？为什么打开反而变慢？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-量化对象方法收益与误区" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 量化：对象、方法、收益与误区
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. 量化：对象、方法、收益与误区">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q25量化怎么做scalezero-point-是什么" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q25：量化怎么做？Scale、Zero point 是什么？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q26w4a16w8a8fp8-kv-分别量化什么" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q26：W4A16、W8A8、FP8 KV 分别量化什么？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q27gptqawqsmoothquant-有什么区别ptq-和-qat-呢" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q27：GPTQ、AWQ、SmoothQuant 有什么区别？PTQ 和 QAT 呢？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q28per-tensorper-channelper-group动态量化怎么选" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q28：Per-tensor、Per-channel、Per-group、动态量化怎么选？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q29int4-是否省-4-倍显存快-4-倍量化后怎么验收" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q29：INT4 是否省 4 倍显存、快 4 倍？量化后怎么验收？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-计算量激活与通信必须能手算" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 计算量、激活与通信：必须能手算
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. 计算量、激活与通信：必须能手算">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q30attention-与-ffn-的-flops-怎么算" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q30：Attention 与 FFN 的 FLOPs 怎么算？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q31激活显存和-kv-显存有什么区别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q31：激活显存和 KV 显存有什么区别？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q32怎么判断计算受限访存受限通信受限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q32：怎么判断计算受限、访存受限、通信受限？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q33通信原子分别做什么tpppdpep-用哪些" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q33：通信原子分别做什么？TP/PP/DP/EP 用哪些？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q34allreduceppep-的通信量怎么手算" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q34：AllReduce、PP、EP 的通信量怎么手算？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-系统设计pdhicachecuda-与正确性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 系统设计：PD、HiCache、CUDA 与正确性
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. 系统设计：PD、HiCache、CUDA 与正确性">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q35prefilldecode-分离解决什么为什么不是免费提速" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q35：Prefill/Decode 分离解决什么？为什么不是免费提速？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q36hicache-外部-kv-缓存和-gpu-prefix-cache-有什么区别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q36：HiCache / 外部 KV 缓存和 GPU prefix cache 有什么区别？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q37做-ucm-connector-hicache-适配面试会追问哪些正确性问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q37：做 UCM / connector / HiCache 适配，面试会追问哪些正确性问题？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q38cuda-graph算子融合torchcompile-优化什么" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q38：CUDA Graph、算子融合、torch.compile 优化什么？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q39ttft-高itl-高吞吐差oom分别怎么排查" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q39：TTFT 高、ITL 高、吞吐差、OOM，分别怎么排查？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q40怎样把一个优化项目讲成合格的面试答案" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q40：怎样把一个优化项目讲成合格的面试答案？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-六道手算自测题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. 六道手算自测题
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-中文资料入口与核验依据" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. 中文资料入口与核验依据
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. 中文资料入口与核验依据">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#中文阅读入口" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        中文阅读入口
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#一手资料按问题回查" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一手资料，按问题回查
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-最后十条面试中尽量不要说错" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. 最后十条：面试中尽量不要说错
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="review-checklist.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Infra · 复习清单
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    引擎对比
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    引擎对比
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comparison/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM V1 与 SGLang SRT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    配图索引
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    配图索引
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comparison/images/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    配图索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comparison/sglang-vllm-call-paths.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang 与 vLLM V1 的请求调用链
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    交互实验室
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    交互实验室
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    交互实验室
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/engine-comparison.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    引擎对比实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/hicache.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache 预取与请求等待
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/linker.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linker v2 · 单机 TP 图解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/kv-cache.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 布局模拟器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_6" id="__nav_8_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模拟器设计
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    模拟器设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/kv-layout/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM KV Cache Flow Lab 设计文档
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工程实践
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    工程实践
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工程实践
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice/design.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    技术方案设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice/source.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    源码分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice/debug.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    问题排查
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice/benchmark.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    性能测试
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice/feature-template.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    技术特性写作模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice/inventory.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    文档盘点
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_9_8" id="__nav_9_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    暂缓整理的 GLM 材料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    暂缓整理的 GLM 材料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice/archive/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    暂缓整理的 GLM 材料
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice/archive/glm-5-3-flash-a3-image-analysis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM-Ascend GLM-5.3-Flash A3 镜像实现分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-先建立全景优化到底发生在哪一层" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. 先建立全景：优化到底发生在哪一层？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-推理过程与性能指标" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 推理过程与性能指标
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 推理过程与性能指标">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q01prefill-和-decode-有什么区别为什么优化方式不同" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q01：Prefill 和 Decode 有什么区别？为什么优化方式不同？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q02ttfttpotitl吞吐和-goodput-怎么区分" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q02：TTFT、TPOT、ITL、吞吐和 Goodput 怎么区分？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-continuous-batching-与-chunked-prefill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Continuous Batching 与 Chunked Prefill
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Continuous Batching 与 Chunked Prefill">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q03continuous-batching-解决什么问题怎么实现" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q03：Continuous batching 解决什么问题，怎么实现？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q04staticdynamiccontinuous-batching-是一回事吗" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q04：Static、Dynamic、Continuous batching 是一回事吗？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q05chunked-prefill-解决什么问题怎么实现" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q05：Chunked prefill 解决什么问题，怎么实现？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q06chunk-越小越好吗跟-continuous-batching-什么关系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q06：Chunk 越小越好吗？跟 Continuous batching 什么关系？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-kv-cache公式架构节省和实际分配" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. KV Cache：公式、架构节省和实际分配
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. KV Cache：公式、架构节省和实际分配">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q07kv-cache-保存什么为什么通常不缓存历史-q" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q07：KV Cache 保存什么？为什么通常不缓存历史 Q？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q08普通-transformer-的-kv-cache-怎么算" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q08：普通 Transformer 的 KV Cache 怎么算？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q09mhagqamqamla-分别怎么省-kv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q09：MHA、GQA、MQA、MLA 分别怎么省 KV？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q10真实模型到底用多少-kv为什么不能只说7b8b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q10：真实模型到底用多少 KV？为什么不能只说“7B/8B”？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q11swamambahybridtptensor-views-怎么影响估算" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q11：SWA、Mamba/hybrid、TP、tensor views 怎么影响估算？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q12为什么公式算得下部署却-oom最大并发怎么算" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q12：为什么公式算得下，部署却 OOM？最大并发怎么算？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-pagedattentionflashattention-与-prefix-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. PagedAttention、FlashAttention 与 Prefix Cache
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. PagedAttention、FlashAttention 与 Prefix Cache">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q13pagedattention-解决什么block-table-如何工作" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q13：PagedAttention 解决什么？block table 如何工作？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q14flashattention-和-pagedattention-有什么区别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q14：FlashAttention 和 PagedAttention 有什么区别？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q15prefix-cache-怎么实现为什么相同文本片段还不够" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q15：Prefix cache 怎么实现？为什么相同文本片段还不够？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q16缓存如何回收命中后是否连-decode-都免了" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q16：缓存如何回收？命中后是否连 Decode 都免了？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q17sglang-radixattention-和-vllm-block-hash-有什么区别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q17：SGLang RadixAttention 和 vLLM block hash 有什么区别？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-vllm-调度与框架比较" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. vLLM 调度与框架比较
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. vLLM 调度与框架比较">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q18vllm-v1-调度器如何统一-prefilldecode-和投机请求" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q18：vLLM V1 调度器如何统一 Prefill、Decode 和投机请求？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q19一次调度的调用链关键参数和抢占行为是什么" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q19：一次调度的调用链、关键参数和抢占行为是什么？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q20vllm-和-sglang-怎么比较哪个更快" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q20：vLLM 和 SGLang 怎么比较？哪个更快？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-mtp-与投机解码" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. MTP 与投机解码
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. MTP 与投机解码">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q21speculative-decoding-是什么解决哪个瓶颈" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q21：Speculative decoding 是什么，解决哪个瓶颈？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q22mtp-是什么与投机解码到底有什么区别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q22：MTP 是什么？与投机解码到底有什么区别？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q23随机采样时怎么验证为什么不是比较-argmax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q23：随机采样时怎么验证？为什么不是比较 argmax？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q24投机解码加速比怎么算为什么打开反而变慢" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q24：投机解码加速比怎么算？为什么打开反而变慢？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-量化对象方法收益与误区" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 量化：对象、方法、收益与误区
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. 量化：对象、方法、收益与误区">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q25量化怎么做scalezero-point-是什么" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q25：量化怎么做？Scale、Zero point 是什么？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q26w4a16w8a8fp8-kv-分别量化什么" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q26：W4A16、W8A8、FP8 KV 分别量化什么？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q27gptqawqsmoothquant-有什么区别ptq-和-qat-呢" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q27：GPTQ、AWQ、SmoothQuant 有什么区别？PTQ 和 QAT 呢？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q28per-tensorper-channelper-group动态量化怎么选" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q28：Per-tensor、Per-channel、Per-group、动态量化怎么选？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q29int4-是否省-4-倍显存快-4-倍量化后怎么验收" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q29：INT4 是否省 4 倍显存、快 4 倍？量化后怎么验收？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-计算量激活与通信必须能手算" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 计算量、激活与通信：必须能手算
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. 计算量、激活与通信：必须能手算">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q30attention-与-ffn-的-flops-怎么算" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q30：Attention 与 FFN 的 FLOPs 怎么算？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q31激活显存和-kv-显存有什么区别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q31：激活显存和 KV 显存有什么区别？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q32怎么判断计算受限访存受限通信受限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q32：怎么判断计算受限、访存受限、通信受限？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q33通信原子分别做什么tpppdpep-用哪些" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q33：通信原子分别做什么？TP/PP/DP/EP 用哪些？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q34allreduceppep-的通信量怎么手算" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q34：AllReduce、PP、EP 的通信量怎么手算？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-系统设计pdhicachecuda-与正确性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 系统设计：PD、HiCache、CUDA 与正确性
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. 系统设计：PD、HiCache、CUDA 与正确性">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q35prefilldecode-分离解决什么为什么不是免费提速" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q35：Prefill/Decode 分离解决什么？为什么不是免费提速？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q36hicache-外部-kv-缓存和-gpu-prefix-cache-有什么区别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q36：HiCache / 外部 KV 缓存和 GPU prefix cache 有什么区别？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q37做-ucm-connector-hicache-适配面试会追问哪些正确性问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q37：做 UCM / connector / HiCache 适配，面试会追问哪些正确性问题？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q38cuda-graph算子融合torchcompile-优化什么" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q38：CUDA Graph、算子融合、torch.compile 优化什么？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q39ttft-高itl-高吞吐差oom分别怎么排查" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q39：TTFT 高、ITL 高、吞吐差、OOM，分别怎么排查？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q40怎样把一个优化项目讲成合格的面试答案" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q40：怎样把一个优化项目讲成合格的面试答案？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-六道手算自测题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. 六道手算自测题
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-中文资料入口与核验依据" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. 中文资料入口与核验依据
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. 中文资料入口与核验依据">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#中文阅读入口" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        中文阅读入口
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#一手资料按问题回查" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一手资料，按问题回查
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-最后十条面试中尽量不要说错" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. 最后十条：面试中尽量不要说错
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="ai-infra-推理侧面试基础常见考点与计算题">AI Infra 推理侧：面试基础、常见考点与计算题</h1>
+<p>整理日期：2026-09-10。面向大模型推理引擎、推理性能优化、KV Cache / 存储与分布式推理岗位。</p>
+<p>资料方法：先检索知乎及中文技术资料组织问题，再用原论文、项目官方文档和本地源码核验机制。本文是知识点归纳，<strong>不是对企业面试题出现频率的统计</strong>。公式算例均为明确假设下的推导，不是实测性能。</p>
+<p>版本边界：vLLM 调度细节对照本地远端快照 <code>94848eda600a07c28675f5753a11b2c212c146ed</code>；SGLang 源码入口对照 <code>12771786f23190b1845db33366eba09cb5eacf41</code>。这不是声明两个 SHA 是此刻最新主分支；在线文档也可能与这些快照不同。本文未更新或修改推理引擎仓库。</p>
+<p><a href="index.html">AI Infra 导读</a> · <a href="compute-and-communication.html">计算与通信原理</a> · <a href="review-checklist.html">复习清单</a></p>
+<p><a id="map"></a></p>
+<h2 id="0-先建立全景优化到底发生在哪一层">0. 先建立全景：优化到底发生在哪一层？</h2>
+<pre class="mermaid"><code>flowchart TD
+    A[请求到达：tokenize / 排队 / 路由] --&gt; B[查前缀缓存：哪些输入已经算过]
+    B --&gt; C[调度器：本轮选哪些请求与多少 token]
+    C --&gt; D[KV 管理器：命中 / 分配 / 回收 block]
+    D --&gt; E[模型执行：Attention + FFN / MoE]
+    E --&gt; F[采样或投机验证]
+    F --&gt; G{请求结束？}
+    G --&gt;|否| C
+    G --&gt;|是| H[返回 / 释放引用 / 保留可复用缓存]
+    E -.-&gt; I[底层优化：量化 / CUDA Graph / kernel / 多卡通信]</code></pre>
+<p>面试回答可以统一使用：<strong>瓶颈是什么 → 用什么机制 → 怎么算收益 → 有什么代价 → 如何验证。</strong></p>
+<table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>必须能解释的问题</th>
+<th>必须能手算的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一轮基础</td>
+<td>Prefill/Decode、continuous batching、chunked prefill、KV Cache</td>
+<td>TTFT/TPOT、KV 字节数、显存可容纳并发</td>
+</tr>
+<tr>
+<td>引擎核心</td>
+<td>PagedAttention、prefix cache、vLLM 调度、SGLang RadixAttention</td>
+<td>block 分配、共享前缀节省量、调度 token budget</td>
+</tr>
+<tr>
+<td>性能进阶</td>
+<td>MTP/投机解码、量化、FlashAttention、TP/PP/EP</td>
+<td>投机收益、压缩比、Attention/FFN FLOPs、通信量</td>
+</tr>
+<tr>
+<td>项目深挖</td>
+<td>PD 分离、HiCache/connector、抢占与恢复、压测定位</td>
+<td>KV 搬运时间、重算与加载比较、SLO 内有效吞吐</td>
+</tr>
+</tbody>
+</table>
+<p><a id="metrics"></a></p>
+<h2 id="1-推理过程与性能指标">1. 推理过程与性能指标</h2>
+<h3 id="q01prefill-和-decode-有什么区别为什么优化方式不同">Q01：Prefill 和 Decode 有什么区别？为什么优化方式不同？</h3>
+<p><strong>短答：</strong> Prefill 处理已知 prompt，生成各层 KV，并通常得到第一个输出 token；Decode 利用历史 KV，以自回归方式继续生成。普通解码每个活跃请求每轮计算一个新位置，投机解码则可能一轮提交多个 token。</p>
+<p>Prefill 的多个输入位置已知，线性层可以做较大的矩阵乘；Decode 小 batch 时每轮 token 少，读取权重和历史 KV 的开销更显眼。因此常说“Prefill 偏计算受限、Decode 偏带宽受限”，但这只是典型工况：batch、上下文长度、MoE、通信和硬件都会改变瓶颈。</p>
+<p>追问：为什么 prompt 能并行而生成不能直接并行？输入 token 已知，因果 mask 能控制可见性；未知的下一个 token 依赖本轮输出，不能在没有预测与验证的情况下直接跳过依赖。</p>
+<p>中文入门：<a href="https://developer.nvidia.com/zh-cn/blog/mastering-llm-techniques-inference-optimization/">NVIDIA 推理优化中文文章</a>。注意该旧文的部分公式排版、MHA 假设和对 DP 的讨论不适合直接照搬到现代在线推理，本文以显式定义重新推导。</p>
+<h3 id="q02ttfttpotitl吞吐和-goodput-怎么区分">Q02：TTFT、TPOT、ITL、吞吐和 Goodput 怎么区分？</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义与边界</th>
+<th>对应体验 / 用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TTFT</td>
+<td>从选定起点，如客户端发出请求，到收到首 token</td>
+<td>等多久开始回答；包括排队、预处理、Prefill、传输等</td>
+</tr>
+<tr>
+<td>ITL</td>
+<td>两个相邻输出 token 到达的时间差</td>
+<td>输出是否卡顿；看分布，不能只看平均值</td>
+</tr>
+<tr>
+<td>TPOT</td>
+<td>常用定义为 <code>(末 token 时间 − 首 token 时间)/(输出 token 数 − 1)</code></td>
+<td>首 token 之后的平均每 token 延迟；输出不足 2 个时无此值</td>
+</tr>
+<tr>
+<td>Output throughput</td>
+<td>测试期间输出 token 总数 / 测试时长</td>
+<td>服务总体产出；不是某个请求的生成速度</td>
+</tr>
+<tr>
+<td>Goodput</td>
+<td>满足指定 TTFT/ITL 等 SLO 的有效请求或 token / 秒</td>
+<td>在体验达标条件下的服务能力，必须注明统计单位</td>
+</tr>
+</tbody>
+</table>
+<p>例：从请求发出到首 token 0.5 秒，共输出 101 个 token，首 token 到末 token 用时 2 秒，则 TTFT=0.5 秒，TPOT=20 毫秒，端到端约 2.5 秒。投机解码/流式合并可能使多个 token 一起到达，需同时观察服务端时间和客户端分块行为。</p>
+<p><strong>常见误区：</strong> 把 input+output tokens/s 与 output-only tokens/s 比较；只报告 P50；把平均单请求 token/s 当成服务吞吐；在无限排队下宣布吞吐提升。吞吐和延迟必须在同一负载与 SLO 下讨论。<a href="https://arxiv.org/abs/2403.02310">Sarathi-Serve</a></p>
+<p><a id="batch"></a></p>
+<h2 id="2-continuous-batching-与-chunked-prefill">2. Continuous Batching 与 Chunked Prefill</h2>
+<h3 id="q03continuous-batching-解决什么问题怎么实现">Q03：Continuous batching 解决什么问题，怎么实现？</h3>
+<p><strong>短答：</strong> 它把调度粒度从“整批请求全部生成结束”缩小到“一次模型迭代”。每轮移除已完成请求，在 token 与 KV 容量允许时加入新请求，减少短请求结束后留下的空位，提高 GPU 利用率并缩短等待。</p>
+<p>典型实现：维护 waiting/running 状态；每轮生成调度结果；将不同请求本轮要处理的 token 打包，附带位置、序列长度、KV block table 等元数据；执行后更新状态并释放完成请求的引用。逻辑请求独立，并不要求所有历史序列补齐到相同长度。</p>
+<div class="highlight"><pre><span></span><code>示意：只画 Decode；C 的 Prefill 准入成本省略。列表示迭代，不代表等长耗时。
+
+                        第1轮  第2轮  第3轮  第4轮  第5轮
+静态批的槽位 1：           A      A    空闲   空闲   空闲
+静态批的槽位 2：           B      B      B      B      B
+新请求 C：                等待   等待   等待   等待   等待
+
+连续批的槽位 1：           A      A      C      C      C
+连续批的槽位 2：           B      B      B      B      B
+                                    ↑ A 完成后，C 可在后续迭代接入
+</code></pre></div>
+<p>这不是“GPU 运行一个 kernel 时，CPU 可以随时往它里面塞请求”；通常是在迭代/调度边界改变批次。起源机制可看 <a href="https://www.usenix.org/conference/osdi22/presentation/yu">Orca 的 iteration-level scheduling</a>。</p>
+<h3 id="q04staticdynamiccontinuous-batching-是一回事吗">Q04：Static、Dynamic、Continuous batching 是一回事吗？</h3>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>典型组批边界</th>
+<th>核心问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Static batching</td>
+<td>预先固定的一批</td>
+<td>长短输出不同，无法及时补充新请求</td>
+</tr>
+<tr>
+<td>Dynamic batching</td>
+<td>用短暂等待窗口，把到达的请求组成一批</td>
+<td>改善到达不齐的问题，但不自动意味着能在生成中途替换成员</td>
+</tr>
+<tr>
+<td>Continuous / in-flight batching</td>
+<td>每个生成迭代重新决定成员</td>
+<td>回收完成位置、准入新请求，适配可变输出长度</td>
+</tr>
+</tbody>
+</table>
+<p>不同产品可能混用术语，面试时直接确认：“这里的 dynamic 是请求级凑批，还是 iteration-level 调度？”连续批处理也会受到 KV 容量、最大活跃请求数、长 prompt 和公平性约束。</p>
+<h3 id="q05chunked-prefill-解决什么问题怎么实现">Q05：Chunked prefill 解决什么问题，怎么实现？</h3>
+<p><strong>短答：</strong> 把一个长 prompt 的 Prefill 分成多轮 token chunk，限制它在单轮占用的工作量，并与已有 Decode 交错或混合执行，缓解长 Prefill 对正在输出的请求造成的长时间停顿。</p>
+<p>假设每轮输入 token 预算为 8，A、B 各需 1 个 Decode token，C 的 prompt 有 18 个 token，暂无缓存命中：</p>
+<p><img alt="分块 Prefill 与已有 Decode 的混合批次" src="assets/inference-interview/chunked-prefill.png" /></p>
+<table>
+<thead>
+<tr>
+<th>轮次</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+<th>C 本轮 Prefill</th>
+<th style="text-align: right;">C 已完成 Prefill</th>
+<th style="text-align: right;">总 token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>第 1–6 个</td>
+<td style="text-align: right;">6/18</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>第 7–12 个</td>
+<td style="text-align: right;">12/18</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>第 13–18 个</td>
+<td style="text-align: right;">18/18</td>
+<td style="text-align: right;">8</td>
+</tr>
+</tbody>
+</table>
+<p>每个 chunk 的 KV 留到下一轮；第二块需要关注第一块的 KV，以及本块内符合因果关系的 token。<strong>不是把长文本切成互不相关的多个请求，也不是只在各块内部做 attention。</strong></p>
+<pre class="mermaid"><code>flowchart LR
+    P[18 token Prompt] --&gt; C1[轮1：处理1至6]
+    C1 --&gt; K1[保留前6个 KV]
+    K1 --&gt; C2[轮2：处理7至12]
+    C2 --&gt; K2[保留前12个 KV]
+    K2 --&gt; C3[轮3：处理13至18]
+    C3 --&gt; O[Prefill 完成：首 token]</code></pre>
+<p>图中省略 A/B 的 Decode；上表表明它们每轮都能推进。此例是调度机制示意，不是时间收益实测。<a href="https://arxiv.org/abs/2308.16369">SARATHI</a>、<a href="https://docs.vllm.ai/en/stable/configuration/optimization/">vLLM 优化指南</a></p>
+<h3 id="q06chunk-越小越好吗跟-continuous-batching-什么关系">Q06：Chunk 越小越好吗？跟 Continuous batching 什么关系？</h3>
+<p>不是。更小的 chunk 往往改善 Decode 的 ITL，但可能增加 Prefill 的调度/启动次数、历史 KV 访问和首 token 等待；更大的 chunk 有利于较大 GEMM 的效率，却可能拉长单轮耗时。调参目标应是满足 SLO 的吞吐，不是固定追求最大或最小 chunk。</p>
+<p>要记住三个边界：</p>
+<ul>
+<li>Continuous batching 决定“本轮哪些请求参加”；chunked prefill 决定“长 prompt 本轮推进多少位置”。二者互补。</li>
+<li><code>max_num_batched_tokens</code> 是 token 数预算，不是毫秒预算。相同数量 token，在不同上下文长度、模型和 attention 类型下成本不同。</li>
+<li>Chunking 不减少 full attention 总体的二次项，也不天然保证 Decode 零干扰。实际 kernel、排队与资源争用仍然存在。</li>
+</ul>
+<p><a id="kv"></a></p>
+<h2 id="3-kv-cache公式架构节省和实际分配">3. KV Cache：公式、架构节省和实际分配</h2>
+<h3 id="q07kv-cache-保存什么为什么通常不缓存历史-q">Q07：KV Cache 保存什么？为什么通常不缓存历史 Q？</h3>
+<p>对每一层，新位置算出 <code>q_t、k_t、v_t</code>；<code>q_t</code> 与允许访问的历史 K 做相似度计算，再加权历史 V。后续位置仍要用过去的 K/V，因此把它们保留。历史 Q 通常不再参与后续自回归位置的 attention，所以无需作为同类增长缓存保留。</p>
+<p>KV 是依赖模型权重、位置与 token 上下文的数值中间状态，不是原文本，也不是 Agent 的语义记忆。Agent memory 可以存摘要/事件/检索结果；这些内容重新放进 prompt 后，才可能对应新的或可复用的 KV。</p>
+<h3 id="q08普通-transformer-的-kv-cache-怎么算">Q08：普通 Transformer 的 KV Cache 怎么算？</h3>
+<p>先定义：<code>B</code>=同时缓存的请求数，<code>S</code>=每个请求已缓存位置数，<code>L</code>=Attention 层数，<code>Hkv</code>=KV 头数，<code>d</code>=每个 KV 头维度，<code>b</code>=每元素字节数。</p>
+<p>K/V 维度与 dtype 相同、每层 full attention、请求等长、无共享时：</p>
+<div class="highlight"><pre><span></span><code>KV 字节数 = B × S × L × 2 × Hkv × d × b
+每请求每 token KV = 2 × L × Hkv × d × b
+</code></pre></div>
+<p>关键是 <code>Hkv</code>，不是 Query 头数 <code>Hq</code>。只有 MHA 等特定条件下才可用 <code>Hq × d</code> 或 hidden_size 代替；有些模型显式 head_dim 也不等于 hidden_size / Hq。</p>
+<p>不同层形状、K/V 维度、精度或可见历史不同，应改为：</p>
+<div class="highlight"><pre><span></span><code>KV = Σ请求i Σ层l [Sl,i × (Hk,l × dk,l × bk,l + Hv,l × dv,l × bv,l)]
+</code></pre></div>
+<p>MLA 潜变量、Mamba state、索引/压缩辅助状态需按真实布局另算，不能强塞进普通 KV 头公式。</p>
+<p><strong>算例：</strong> B=8，S=8192，L=32，Hkv=8，d=128，BF16=2 字节：单 token 128 KiB，单请求 1 GiB，8 个请求共 8 GiB。这里 <code>KiB=1024 B</code>、<code>GiB=1024³ B</code>。这是缓存有效负载，不包含权重、workspace 和分配冗余。</p>
+<h3 id="q09mhagqamqamla-分别怎么省-kv">Q09：MHA、GQA、MQA、MLA 分别怎么省 KV？</h3>
+<table>
+<thead>
+<tr>
+<th>架构</th>
+<th>保存方式</th>
+<th>等条件下的 KV 负载</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MHA</td>
+<td>每个 Query 头对应独立 KV 头</td>
+<td><code>2 L S Hq d b</code></td>
+</tr>
+<tr>
+<td>GQA</td>
+<td>一组 Query 头共享一组 KV</td>
+<td><code>2 L S Hkv d b</code>，相对 MHA 为 <code>Hkv/Hq</code></td>
+</tr>
+<tr>
+<td>MQA</td>
+<td>所有 Query 头共享一组 KV</td>
+<td><code>2 L S d b</code>，相对 MHA 为 <code>1/Hq</code></td>
+</tr>
+<tr>
+<td>MLA</td>
+<td>缓存压缩 KV latent，加解耦的位置相关 key</td>
+<td>典型 DeepSeek MLA 为 <code>L S (rKV + dRoPE) b</code>，前提是后端实际采用压缩缓存</td>
+</tr>
+</tbody>
+</table>
+<p>以下统一使用 <strong>L=32、Hq=32、d=128、单请求 S=32768</strong>；除注明外 BF16。只是隔离架构变量的教学算例，不意味着模型精度、计算量或质量等价。</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th style="text-align: right;">每 token</th>
+<th style="text-align: right;">32K 上下文</th>
+<th style="text-align: right;">相对本表 MHA 节省</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MHA，Hkv=32</td>
+<td style="text-align: right;">512 KiB</td>
+<td style="text-align: right;">16 GiB</td>
+<td style="text-align: right;">0%</td>
+</tr>
+<tr>
+<td>GQA，Hkv=8</td>
+<td style="text-align: right;">128 KiB</td>
+<td style="text-align: right;">4 GiB</td>
+<td style="text-align: right;">75%</td>
+</tr>
+<tr>
+<td>MQA，Hkv=1</td>
+<td style="text-align: right;">16 KiB</td>
+<td style="text-align: right;">0.5 GiB</td>
+<td style="text-align: right;">96.875%</td>
+</tr>
+<tr>
+<td>MLA，rKV=512、dRoPE=64</td>
+<td style="text-align: right;">36 KiB</td>
+<td style="text-align: right;">1.125 GiB</td>
+<td style="text-align: right;">92.96875%</td>
+</tr>
+<tr>
+<td>GQA，Hkv=8，KV 使用 FP8</td>
+<td style="text-align: right;">64 KiB</td>
+<td style="text-align: right;">2 GiB</td>
+<td style="text-align: right;">87.5%；相对同 GQA BF16 节省 50%</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="统一参数下的 KV 有效负载对比" src="assets/inference-interview/kv-memory-comparison.png" /></p>
+<p><strong>MLA 易错点：</strong> <code>(rKV+dRoPE)</code> 已经是在统计“压缩后的共享 KV 信息 + 位置 key”，不能再无条件乘一个 K/V 的 2。若 dtype 不同，则两项分别乘字节数。具体机制见 <a href="https://arxiv.org/html/2412.19437v2">DeepSeek-V3 报告 §2.1.1</a>。</p>
+<h3 id="q10真实模型到底用多少-kv为什么不能只说7b8b">Q10：真实模型到底用多少 KV？为什么不能只说“7B/8B”？</h3>
+<p>以下根据官方配置自行计算：单请求，BF16 KV，完整模型所有主干层，8K=8192、32K=32768；不计 TP 复制、MTP、scale、padding、索引与临时 buffer。<strong>不是单 GPU 实测显存。</strong></p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>关键配置</th>
+<th style="text-align: right;">每 token KV</th>
+<th style="text-align: right;">8K KV</th>
+<th style="text-align: right;">32K KV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen2.5-7B-Instruct</td>
+<td>L=28，Hkv=4，d=128</td>
+<td style="text-align: right;">56 KiB</td>
+<td style="text-align: right;">0.4375 GiB</td>
+<td style="text-align: right;">1.75 GiB</td>
+</tr>
+<tr>
+<td>Qwen3-8B</td>
+<td>L=36，Hkv=8，d=128</td>
+<td style="text-align: right;">144 KiB</td>
+<td style="text-align: right;">1.125 GiB</td>
+<td style="text-align: right;">4.5 GiB</td>
+</tr>
+<tr>
+<td>DeepSeek-V3，压缩 MLA 缓存</td>
+<td>L=61，rKV=512，dRoPE=64</td>
+<td style="text-align: right;">68.625 KiB</td>
+<td style="text-align: right;">0.5361 GiB</td>
+<td style="text-align: right;">2.1445 GiB</td>
+</tr>
+</tbody>
+</table>
+<p>配置证据：<a href="https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/main/config.json">Qwen2.5-7B</a>、<a href="https://huggingface.co/Qwen/Qwen3-8B/blob/main/config.json">Qwen3-8B</a>、<a href="https://huggingface.co/deepseek-ai/DeepSeek-V3/raw/main/config.json">DeepSeek-V3</a>。链接中的 main 可能更新，计算应重新读取实际部署 revision。</p>
+<p>参数量不是 KV 大小的直接自变量：层数、KV 头、head_dim、缓存表示、精度才是。表中模型架构不同，不能把绝对 KV 差直接称为某技术的压缩率。DeepSeek 权重为 FP8，也不等于 KV 自动为 FP8。</p>
+<p>对于 DeepSeek-V4、GLM 的具体变体或其他 hybrid 模型，不能沿用 V3 的百分比；应先核对实际 layer types、窗口/压缩比例、索引状态、缓存 dtype 和引擎的 <code>KVCacheSpec</code>，再逐组统计。本文不为未逐项核验的型号编造比例。</p>
+<h3 id="q11swamambahybridtptensor-views-怎么影响估算">Q11：SWA、Mamba/hybrid、TP、tensor views 怎么影响估算？</h3>
+<ul>
+<li><strong>Sliding-window attention：</strong> 理想稳态只保留窗口内 KV，单层长度项用 <code>min(S,W)</code>。若上表 GQA 的全部 32 层都只需 W=4096，在 S=32768 时理想负载为 0.5 GiB，较 full attention 的 4 GiB 少 87.5%。混合 full/SWA、sink token、页对齐与后端保留策略要另外计算；这是改变 attention 结构，不是免费压缩任意模型。</li>
+<li><strong>Mamba / recurrent state：</strong> 单条在线递推的状态大小由 state/conv 的真实形状决定，不随已读 token 数线性增长；但引擎为了 prefix reuse、回滚、投机验证可能保存多个 checkpoint。不能把实际池容量也说成永远 O(1)。</li>
+<li><strong>Hybrid：</strong> 若仅 8/32 层为上述 full GQA，增长的 full KV 项是 1 GiB，再加其余层状态/窗口缓存，不是总量必然精确少 75%。</li>
+<li><strong>TP：</strong> 只有 KV 头/latent 确实均匀切片、没有复制时，才能直接除以 TP。KV 头少于 TP 时可能复制；MLA latent 在某些后端也可能复制。按每 rank 的真实 shape 判断。</li>
+<li><strong>Tensor views：</strong> 多个 Python Tensor 对象可以引用同一 allocation 的不同区域；不能把每个 view 的底层整块 storage 都重复相加。不同 view 也不一定代表层间共享同一份语义 KV，可能只是共享大 buffer 的不同切片。统计物理内存应识别 allocation 和字节区间的重叠。</li>
+</ul>
+<p>本节是容量建模原则；落到具体 hybrid 模型需结合实现，不从层数相近或 group 数量直接推断物理节省。</p>
+<h3 id="q12为什么公式算得下部署却-oom最大并发怎么算">Q12：为什么公式算得下，部署却 OOM？最大并发怎么算？</h3>
+<div class="highlight"><pre><span></span><code>总显存 ≈ 权重 + KV 池 + 激活峰值 + 算子 workspace
+       + CUDA Graph / 编译缓冲 + 通信缓冲 + runtime / 对齐 / 预留
+
+无共享、等长时的 KV 容量并发上界 ≈ floor(可用 KV 字节 / 单请求 KV 字节)
+</code></pre></div>
+<p>例如 KV 可用 24 GiB，每请求目标长度下 1 GiB，容量上界约 24；但 SLO、每轮计算预算、输出继续增长、页尾碎片、投机 lookahead、抢占和权重加载峰值会使实际可服务并发更低。</p>
+<p>引擎通常预分配 KV 池，<code>nvidia-smi</code> 显存不随活跃 token 线性变化。应分别观察“池已保留字节”“当前占用 block”“可回收缓存 block”和“真正空闲 block”。不要把公式有效负载误当成进程总显存。</p>
+<p><a id="paging"></a></p>
+<h2 id="4-pagedattentionflashattention-与-prefix-cache">4. PagedAttention、FlashAttention 与 Prefix Cache</h2>
+<h3 id="q13pagedattention-解决什么block-table-如何工作">Q13：PagedAttention 解决什么？block table 如何工作？</h3>
+<p><strong>短答：</strong> 将每条序列的逻辑 KV 切成固定 token 数的 block，用映射表指向可不连续的物理块，按需分配和回收，从而减少连续分配造成的外部碎片与提前预留浪费，并支持块级共享。</p>
+<pre class="mermaid"><code>flowchart LR
+    A0[请求A：逻辑块0] --&gt; P7[物理块7：公共前缀]
+    A1[请求A：逻辑块1] --&gt; P2[物理块2]
+    A2[请求A：逻辑块2] --&gt; P9[物理块9：尾块]
+    B0[请求B：逻辑块0] --&gt; P7
+    B1[请求B：逻辑块1] --&gt; P4[物理块4]</code></pre>
+<p>图中 A/B 共用物理块 7，其他映射互不连续。block table 让 attention kernel 找到逻辑位置对应的物理缓存。共享只读前缀可复用；对真正共享且需要写入的区域，应使用私有写槽或 copy-on-write 等正确性机制。</p>
+<p>追问：分页不等于没有碎片。block size 为 P 时，独占序列占用 <code>ceil(S/P)×P</code> 个槽位，末块最多浪费 P−1 个。P 太小会增大元数据和管理开销；太大则尾部浪费与缓存复用粒度变粗。<a href="https://arxiv.org/abs/2309.06180">PagedAttention 论文</a></p>
+<h3 id="q14flashattention-和-pagedattention-有什么区别">Q14：FlashAttention 和 PagedAttention 有什么区别？</h3>
+<table>
+<thead>
+<tr>
+<th>机制</th>
+<th>主要优化对象</th>
+<th>不应声称的收益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FlashAttention</td>
+<td>Attention 的 IO：分块、在线 softmax，避免完整 N×N 分数矩阵写入 HBM</td>
+<td>不是把 full attention 的算术复杂度变成线性；也不是取消历史 KV</td>
+</tr>
+<tr>
+<td>PagedAttention</td>
+<td>KV 的分配、寻址和共享：逻辑块到物理块</td>
+<td>不是所有算子都自动加速；不保证零碎片</td>
+</tr>
+</tbody>
+</table>
+<p>它们是不同维度，可以在兼容后端中结合使用。一个更像“怎么高效算 attention”，另一个更像“如何管理与找到 KV”。<a href="https://arxiv.org/abs/2205.14135">FlashAttention</a>、<a href="https://arxiv.org/abs/2309.06180">PagedAttention</a></p>
+<h3 id="q15prefix-cache-怎么实现为什么相同文本片段还不够">Q15：Prefix cache 怎么实现？为什么相同文本片段还不够？</h3>
+<p><strong>短答：</strong> 对已计算的 prompt 前缀建立索引。新请求找到最长可复用前缀后，引用对应 KV，只计算剩余部分，主要节省重复 Prefill。</p>
+<p>普通自回归 vLLM block-hash 路径的概念 key：</p>
+<div class="highlight"><pre><span></span><code>block_hash = hash(parent_hash, 本块 token IDs, extra keys)
+</code></pre></div>
+<p><code>parent_hash</code> 表示此前完整上下文；extra keys 用来区分 LoRA、多模态输入、隔离 salt 等。跨进程/外部缓存还必须约定模型版本、位置编码、dtype、layout 等兼容身份，不应假定这些都自动包含在同一个本地哈希字段里。</p>
+<pre class="mermaid"><code>flowchart TD
+    R[共同 system prompt] --&gt; D1[文档 A]
+    R --&gt; D2[文档 B]
+    D1 --&gt; Q1[问题 1：独有后缀]
+    D1 --&gt; Q2[问题 2：独有后缀]
+    D2 --&gt; Q3[问题 3：独有后缀]</code></pre>
+<p>问题 1/2 可复用 system+文档 A；问题 3 只能复用 system。相同词句如果前面的 token 或位置不同，KV 通常不同；语义相似也不是精确 prefix hit。</p>
+<p>普通 full-block 缓存只复用完整块：P=16，公共前缀 45 token，通常命中 32 token，剩余 13 个前缀 token 和新后缀仍需计算。hybrid/checkpoint 等路径有额外规则，不把此结论推广到所有缓存类型。<a href="https://docs.vllm.ai/en/stable/design/prefix_caching/">vLLM prefix caching 设计</a></p>
+<h3 id="q16缓存如何回收命中后是否连-decode-都免了">Q16：缓存如何回收？命中后是否连 Decode 都免了？</h3>
+<p>典型流程是“查命中 → 增加引用并锁定 → 分配后缀 block → 执行 → 释放请求引用”。引用数归零后，block 可留在缓存中等后续复用；真正要给别的内容腾空间时才淘汰其索引。vLLM 的池/空闲队列与 SGLang 的树节点/锁计数，是不同管理实现。</p>
+<p>Prefix hit 不等于答案缓存：后续输出仍需解码，历史 KV 仍需被 attention 读取；为得到首 token 所需 logits，全部 prompt KV 命中时也可能需要重算末位置。收益应按省下的 Prefill 工作衡量，而不是宣称端到端总耗时按命中率同比下降。</p>
+<p><strong>共享算例：</strong> 10 条请求，各 8192 token，其中 4096 token 是可共享前缀。忽略页尾和其他状态，物理唯一 token 数从 <code>10×8192=81920</code> 降到 <code>4096+10×4096=45056</code>，KV 有效负载少 45%，不是少 50%。这里 50% 是每条请求的前缀占比。</p>
+<h3 id="q17sglang-radixattention-和-vllm-block-hash-有什么区别">Q17：SGLang RadixAttention 和 vLLM block hash 有什么区别？</h3>
+<p>vLLM 的典型 APC 路径用父哈希串联完整 token block，定位可共享物理缓存；SGLang 的 RadixAttention 使用压缩前缀树组织 token 前缀及对应缓存，分叉时可拆分节点，结合引用/锁和淘汰策略复用前缀。</p>
+<p><strong>不要说“vLLM 有分页，所以没有前缀缓存”或“SGLang 有树，所以不用块/页内存池”。</strong> 索引结构、物理分配和 attention kernel 是三层不同的问题。SGLang 的模型特定缓存和 HiCache 也不止最初版 radix 实现。<a href="https://www.lmsys.org/blog/2024-01-17-sglang/">SGLang 官方 RadixAttention 介绍</a></p>
+<p><a id="engines"></a></p>
+<h2 id="5-vllm-调度与框架比较">5. vLLM 调度与框架比较</h2>
+<h3 id="q18vllm-v1-调度器如何统一-prefilldecode-和投机请求">Q18：vLLM V1 调度器如何统一 Prefill、Decode 和投机请求？</h3>
+<p><strong>短答：</strong> 以请求“还有多少 token 位置没有完成计算”为统一状态，受每轮 token、活跃请求数、KV 容量等预算约束，先处理可调度的 running 请求，再尝试 waiting 请求；输出本轮要执行的请求、token 数和缓存映射。</p>
+<p>本地快照 <code>Scheduler.schedule()</code> 的核心思路是：<code>num_computed_tokens</code> 追赶 <code>num_tokens_with_spec</code>。后者包括 prompt、已生成输出以及候选 token；实际代码还处理异步 placeholder、lookahead、输入预算和模型特有限制。</p>
+<div class="highlight"><pre><span></span><code>以下是解释性伪代码，不是当前版本代码的逐行复制：
+
+budget = 本轮可安排 token 数
+for request in 可运行请求:
+    need = 待计算位置数(request)
+    take = 受 chunk / 剩余预算 / 上下文上限等限制的 need
+    如果 KV 无法分配：按策略抢占、延后或停止准入
+    否则记录本轮工作，扣除预算
+
+while 预算和活跃容量允许:
+    request = waiting 中可准入的请求
+    检查本地前缀命中、外部 KV 和其他等待条件
+    为未命中部分分配 token 与缓存块，加入本轮
+
+执行 -&gt; 回收结果 -&gt; 校正计数/拒绝的候选 -&gt; 结束或继续
+</code></pre></div>
+<p>官网调优指南将通常效果描述为 Decode 优先并利用剩余预算做 Prefill；源码层面却不是“两条绝对隔离的队列 + 永远所有 Decode 排在所有 Prefill 前”。running 中也可能有未完成的 Prefill chunk。回答时应区分简化策略与实际状态机。</p>
+<p>源码证据：<a href="https://github.com/vllm-project/vllm/blob/94848eda600a07c28675f5753a11b2c212c146ed/vllm/v1/core/sched/scheduler.py">固定 SHA 的 scheduler.py</a>，重点读 <code>schedule()</code>、<code>_update_after_schedule()</code>、<code>update_from_output()</code>。</p>
+<h3 id="q19一次调度的调用链关键参数和抢占行为是什么">Q19：一次调度的调用链、关键参数和抢占行为是什么？</h3>
+<pre class="mermaid"><code>flowchart TD
+    A[EngineCore.step 等执行入口] --&gt; B[Scheduler.schedule]
+    B --&gt; C[KVCacheManager：get_computed_blocks / allocate_slots]
+    C --&gt; D[SchedulerOutput：请求 / token 数 / block IDs]
+    D --&gt; E[Executor / Worker / ModelRunner]
+    E --&gt; F[模型计算 + 采样或验证]
+    F --&gt; G[Scheduler.update_from_output]
+    G --&gt; H[完成 / 继续 / 释放或延迟回收]
+    H --&gt; B</code></pre>
+<p>这是概念调用链；异步调度可重叠不同轮次，执行和结果处理不一定是单线程严格串行。</p>
+<table>
+<thead>
+<tr>
+<th>参数或状态</th>
+<th>控制什么</th>
+<th>不代表什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max_num_batched_tokens</code></td>
+<td>本轮 token 处理预算的重要上限</td>
+<td>不是总历史 KV token 数，也不是请求数</td>
+</tr>
+<tr>
+<td><code>max_num_seqs</code></td>
+<td>可同时调度的序列数上限</td>
+<td>不是一定能达到的并发</td>
+</tr>
+<tr>
+<td><code>max_model_len</code></td>
+<td>单序列允许的总长度边界</td>
+<td>不等于给每个请求立即分配同等长度 KV</td>
+</tr>
+<tr>
+<td>KV block 可用量</td>
+<td>是否能承接增长/新请求</td>
+<td>不能只看设备剩余显存判断</td>
+</tr>
+<tr>
+<td>FCFS / priority</td>
+<td>等待与抢占的优先策略</td>
+<td>不等于短请求永远先执行</td>
+</tr>
+</tbody>
+</table>
+<p>KV 不足时，快照中的 running 分配路径会选出抢占对象，之后重新排队/恢复；不要直接套用老 V0“必然 swap 到 CPU”的描述。异步外部 KV 正在读写时，block 何时能释放，还受完成信号与生命周期约束。</p>
+<h3 id="q20vllm-和-sglang-怎么比较哪个更快">Q20：vLLM 和 SGLang 怎么比较？哪个更快？</h3>
+<p>先按<a href="../comparison/index.html">引擎架构对照表</a>定位差异。回答性能问题时，把前缀复用和外部读写分开测量。可分别沿 <a href="../vllm/index.html">vLLM 布局</a>、<a href="../sglang/index.html">SGLang 调度</a>和 <a href="../ucm/index.html">UCM 接入路径</a>核对配置。</p>
+<p>共同能力不等于每种模型、每张卡、每个特性组合都支持。应逐项核验目标配置下的 quant、speculation、chunking、PD、hybrid 支持和限制。</p>
+<p>最小公平 benchmark：固定模型 revision、tokenizer、硬件/并行度、权重及 KV 精度、输入/输出长度分布、prefix 共享率、到达速率、最大并发、预热和缓存冷热状态；报告 output tokens/s、TTFT/ITL 的 P50/P95/P99、SLO goodput、错误/OOM/抢占比例。</p>
+<p>SGLang 对照入口：<a href="https://github.com/sgl-project/sglang/blob/12771786f23190b1845db33366eba09cb5eacf41/python/sglang/srt/managers/scheduler.py">固定 SHA 的 scheduler.py</a>、<a href="https://github.com/sgl-project/sglang/blob/12771786f23190b1845db33366eba09cb5eacf41/python/sglang/srt/mem_cache/radix_cache.py">radix_cache.py</a>、<a href="https://docs.sglang.io/">官方文档</a>。</p>
+<p><a id="draft"></a></p>
+<h2 id="6-mtp-与投机解码">6. MTP 与投机解码</h2>
+<h3 id="q21speculative-decoding-是什么解决哪个瓶颈">Q21：Speculative decoding 是什么，解决哪个瓶颈？</h3>
+<p><strong>短答：</strong> 先用较便宜的方式提出多个候选 token，再让目标模型批量验证；尽量一次目标模型执行提交多个正确 token，减少昂贵目标模型的串行解码轮数。</p>
+<p>候选来源可以是独立 draft model、模型自带的 MTP 模块、其他预测头或规则/查找方式。给定候选后，各位置的条件分布能在因果 mask 下通过一次多位置 forward 计算；但候选本身未必一次并行生成。</p>
+<pre class="mermaid"><code>flowchart TD
+    A[已接受前缀] --&gt; B[便宜的提案器：提出多个候选]
+    B --&gt; C[目标模型：批量计算验证分布]
+    C --&gt; D{是否出现首个拒绝位置？}
+    D --&gt;|是| E[接受此前连续候选 + 纠正 token]
+    D --&gt;|否| F[接受全部候选 + 可能的 bonus token]
+    E --&gt; G[丢弃未接受后缀 / 修正 KV 与计数]
+    F --&gt; G
+    G --&gt; A</code></pre>
+<p>贪心示例：候选是“我 / 喜欢 / 吃 / 苹果”，目标模型在前两个位置同意，但第三个位置应为“看”。本轮只能接受“我 / 喜欢”并接上纠正的“看”，不能跳过第三个候选再接受第四个。<a href="https://arxiv.org/abs/2211.17192">投机解码原论文</a></p>
+<h3 id="q22mtp-是什么与投机解码到底有什么区别">Q22：MTP 是什么？与投机解码到底有什么区别？</h3>
+<p><strong>短答：</strong> MTP（Multi-Token Prediction，多 token 预测）描述模型预测多个未来位置的训练目标/结构能力；投机解码描述“提出候选、目标验证、接受/拒绝”的运行时算法。MTP 可以充当投机解码的提案器，二者不是互斥方案。</p>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>MTP</th>
+<th>投机解码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主要描述什么</td>
+<td>多个未来 token 的预测能力/模块</td>
+<td>如何验证并提交候选的解码协议</td>
+</tr>
+<tr>
+<td>是否必需另一个独立小模型</td>
+<td>不必；常利用主模型附加模块/共享部分能力</td>
+<td>不必；独立小模型只是候选来源之一</td>
+</tr>
+<tr>
+<td>是否一定启用于推理</td>
+<td>否，可用于训练而在普通推理时不使用</td>
+<td>是解码运行方式</td>
+</tr>
+<tr>
+<td>是否自动保证输出等价于主模型</td>
+<td>否，预测准确不等于严格验证</td>
+<td>合适的精确验证算法可保持目标分布</td>
+</tr>
+<tr>
+<td>是否无额外代价</td>
+<td>否，附加模块、状态和执行均可能有代价</td>
+<td>否，有 drafting、verification、回滚和额外 KV 开销</td>
+</tr>
+</tbody>
+</table>
+<p>DeepSeek-V3 的 MTP 使用顺序连接的预测模块，结合前一深度隐藏状态与后移 token embedding；不要泛化为“所有 MTP 都是一次 forward 的多个独立头”。其训练附加目标与推理时用作候选来源是两个层面的事。<a href="https://arxiv.org/html/2412.19437v2">DeepSeek-V3 §2.2</a></p>
+<p>工程命名也要尊重：vLLM 会把 <code>mtp</code> 称作一种 speculative decoding method，因此“从概念层面不同”不等于“引擎里不是投机解码”。部分实现还需额外 assistant checkpoint，不能背成“MTP 永远不需要额外权重或 KV”。<a href="https://github.com/vllm-project/vllm/blob/94848eda600a07c28675f5753a11b2c212c146ed/docs/features/speculative_decoding/mtp.md">快照中的 MTP 文档</a></p>
+<h3 id="q23随机采样时怎么验证为什么不是比较-argmax">Q23：随机采样时怎么验证？为什么不是比较 argmax？</h3>
+<p>设目标条件分布为 <code>p</code>，draft 条件分布为 <code>q</code>，候选 <code>x</code> 从 <code>q</code> 采出。经典精确投机采样的接受概率为：</p>
+<div class="highlight"><pre><span></span><code>accept(x) = min(1, p(x) / q(x))
+首次拒绝后，从 normalize(max(p − q, 0)) 采样纠正 token。
+</code></pre></div>
+<p>这里 p/q 必须对应同一已接受前缀及正确的采样处理。贪心模式可做目标 argmax 的连续匹配；随机模式不能简单以“候选是不是 argmax”判定而仍宣称保持原采样分布。</p>
+<p>“无损”通常指在算法假设下保持目标分布，不等于任意实现、浮点精度、随机种子下逐 token 字节完全相同。还需检验概率处理、拒绝后的 KV、位置和随机状态管理。<a href="https://arxiv.org/abs/2211.17192">算法依据</a></p>
+<h3 id="q24投机解码加速比怎么算为什么打开反而变慢">Q24：投机解码加速比怎么算？为什么打开反而变慢？</h3>
+<p>自建简化模型：每轮提议 K 个候选，每个候选在此前都接受的条件下具有同一接受概率 α，且全部接受后提交一个 bonus token，则：</p>
+<div class="highlight"><pre><span></span><code>E[每轮提交 token] = 1 + α + α² + ... + α^K
+Speedup ≈ E[提交 token] × T普通单步
+          / (T提案总耗时 + T目标批量验证 + T额外开销)
+</code></pre></div>
+<p>例：K=4、α=0.8，平均提交 3.3616 token；若提案总耗时为 0.4 个普通单步、验证为 1.2 个单步、忽略其他开销，估算加速 <code>3.3616/1.6≈2.10×</code>。这是假设推导，不是模型 benchmark。</p>
+<p>变慢的常见原因：候选接受率低；draft 本身贵；K 太大；目标已被大 batch 的 GEMM 占满；长上下文使验证 attention 更贵；额外 KV 降低了可用并发；通信/CPU 回滚成本增加。</p>
+<p>应记录 accepted length、proposal length、draft/verify 分项时间、SLO goodput。<strong>接受率高不必然代表加速高，候选越多也不必然越快。</strong></p>
+<p><a id="quant"></a></p>
+<h2 id="7-量化对象方法收益与误区">7. 量化：对象、方法、收益与误区</h2>
+<h3 id="q25量化怎么做scalezero-point-是什么">Q25：量化怎么做？Scale、Zero point 是什么？</h3>
+<p>以仿射整数近似为例，将浮点 x 映射到有限整数 q：</p>
+<div class="highlight"><pre><span></span><code>q = clip(round(x / scale) + zero_point, qmin, qmax)
+x_hat = scale × (q − zero_point)
+</code></pre></div>
+<p>Scale 表示一个整数刻度对应多大实数范围；zero point 让实数零有合适的整数表示。对称量化常取 zero point=0；非对称量化可更好覆盖偏斜范围，但实现/元数据更复杂。</p>
+<p>手算：对 <code>[-1, -0.3, 0.2, 1]</code> 使用对称 INT8 范围 [−127,127]，scale=1/127，得到 <code>[-127,-38,25,127]</code>；反量化约为 <code>[-1,-0.2992,0.1969,1]</code>。舍入、截断和离群值造成误差。FP8 是低位宽浮点格式，不能直接等同于此 INT8 网格公式。</p>
+<h3 id="q26w4a16w8a8fp8-kv-分别量化什么">Q26：W4A16、W8A8、FP8 KV 分别量化什么？</h3>
+<table>
+<thead>
+<tr>
+<th>表述</th>
+<th>直接量化对象</th>
+<th>主要收益</th>
+<th>不可推断的结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W4A16</td>
+<td>4 bit 权重，16 bit 激活</td>
+<td>权重驻留/读取负载降低</td>
+<td>不能说 KV 也少 75%</td>
+</tr>
+<tr>
+<td>W8A8</td>
+<td>8 bit 权重和激活，需说明 INT8/FP8 等格式</td>
+<td>存储、带宽及受硬件支持的低精度 GEMM</td>
+<td>不能保证所有算子、累加与 KV 都是 8 bit</td>
+</tr>
+<tr>
+<td>FP8 / INT8 KV</td>
+<td>历史 K/V 的存储表示</td>
+<td>KV 有效负载相对 BF16 约减半</td>
+<td>权重大小未必变化；算子是否低精度计算取决于后端</td>
+</tr>
+<tr>
+<td>INT4 KV</td>
+<td>更低位宽 KV</td>
+<td>理想有效负载相对 BF16 少 75%</td>
+<td>scale、packing、精度与 kernel 限制可能更明显</td>
+</tr>
+</tbody>
+</table>
+<p>权重量化省出的显存可以间接用于更大 KV 池，但这和“单 token KV 变小”是不同收益。vLLM 的 FP8 KV 是否同时量化 Q/以 FP8 做 attention，受 backend 等条件约束。<a href="https://github.com/vllm-project/vllm/blob/94848eda600a07c28675f5753a11b2c212c146ed/docs/features/quantization/quantized_kvcache.md">vLLM KV 量化源码文档</a>、<a href="https://lmdeploy.readthedocs.io/zh-cn/stable/quantization/kv_quant.html">LMDeploy 官方中文 KV 量化指南</a></p>
+<h3 id="q27gptqawqsmoothquant-有什么区别ptq-和-qat-呢">Q27：GPTQ、AWQ、SmoothQuant 有什么区别？PTQ 和 QAT 呢？</h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>核心想法</th>
+<th>常见面试误区</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPTQ</td>
+<td>利用校准输入和近似二阶信息，做逐层权重量化与误差补偿</td>
+<td>不只是逐元素直接 round；也不是全模型重新训练</td>
+</tr>
+<tr>
+<td>AWQ</td>
+<td>用激活分布识别重要权重通道，通过等价缩放保护其量化精度</td>
+<td>不应简单描述成“把最重要的 1% 权重永远保留 FP16”</td>
+</tr>
+<tr>
+<td>SmoothQuant</td>
+<td>对激活/权重做等价通道缩放，将激活离群值难度迁移到权重侧，方便 W8A8</td>
+<td>不等于裁掉大激活；量化前的等价变换和量化后的误差要区分</td>
+</tr>
+<tr>
+<td>PTQ</td>
+<td>模型训练完成后量化，可使用校准集</td>
+<td>训练免费不代表无需数据或评估</td>
+</tr>
+<tr>
+<td>QAT</td>
+<td>在训练/微调中模拟量化影响，使模型适应误差</td>
+<td>有训练成本，不能当纯格式转换</td>
+</tr>
+</tbody>
+</table>
+<p>SmoothQuant 的线性层直觉：<code>XW = (X D⁻¹)(D W)</code>，D 是合适的通道缩放矩阵；选 D 缓解激活离群，同时避免权重变得过难量化。</p>
+<p>证据：<a href="https://arxiv.org/abs/2210.17323">GPTQ</a>、<a href="https://arxiv.org/abs/2306.00978">AWQ</a>、<a href="https://arxiv.org/abs/2211.10438">SmoothQuant</a>。三者是算法思路，不等同于特定打包格式或 kernel。</p>
+<h3 id="q28per-tensorper-channelper-group动态量化怎么选">Q28：Per-tensor、Per-channel、Per-group、动态量化怎么选？</h3>
+<p>单个 tensor 一组 scale 元数据少，但不同通道范围差异大时误差可能更高；per-channel/per-head 更细；per-group 在局部精度与元数据/算子复杂度间折中。动态激活量化在运行时估计范围，增加一些计算；静态校准预先确定参数，需验证数据分布覆盖。</p>
+<p>KV 的 scale 粒度与数值范围也影响长上下文精度。当前核验的 vLLM 文档包含 per-tensor 和有 backend/校准约束的 per-attention-head 路径，所以旧博客的“只支持某一种 scale”不能当成永久结论。</p>
+<h3 id="q29int4-是否省-4-倍显存快-4-倍量化后怎么验收">Q29：INT4 是否省 4 倍显存、快 4 倍？量化后怎么验收？</h3>
+<p>以每组 128 个权重为例：BF16 为 256 字节；INT4 数据为 64 字节，再加一个 FP16 scale 为 66 字节，权重负载压缩约 <code>256/66=3.879×</code>，节省约 74.22%。若还有 zero point、padding 或未量化层，整体压缩比更低。</p>
+<p>速度取决于：实际 kernel 是否支持该位宽、解包/反量化是否融合、batch 大小、访存还是计算受限、是否触发 fallback。不能用 bit 数比例等同于速度倍数。</p>
+<p>验收至少覆盖：任务正确率/困惑度、长上下文检索与生成、结构化输出和工具调用稳定性、目标业务样本，以及不同 batch/长度下 TTFT、ITL、吞吐和显存。特别要区分“量化模型质量退化”和“kernel/layout/scale 实现错误”。</p>
+<p><a id="compute"></a></p>
+<h2 id="8-计算量激活与通信必须能手算">8. 计算量、激活与通信：必须能手算</h2>
+<h3 id="q30attention-与-ffn-的-flops-怎么算">Q30：Attention 与 FFN 的 FLOPs 怎么算？</h3>
+<p>记一次乘加为 <strong>2 FLOPs</strong>，本轮处理 T 个 token，hidden size=H，FFN intermediate size=I。先从矩阵乘 <code>M×K</code> 乘 <code>K×N</code> 得到 <code>2MKN</code>。</p>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>单层近似 FLOPs</th>
+<th>假设</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通 MHA 的 Q/K/V/O 投影</td>
+<td><code>8 T H²</code></td>
+<td>四个 H×H 矩阵</td>
+</tr>
+<tr>
+<td>GQA 的 Q/K/V/O 投影</td>
+<td><code>4 T H² + 4 T H Hkv d</code></td>
+<td>Hq×d=H，K/V 维度相同</td>
+</tr>
+<tr>
+<td>两矩阵 FFN</td>
+<td><code>4 T H I</code></td>
+<td>up/down，忽略激活函数</td>
+</tr>
+<tr>
+<td>SwiGLU 类三矩阵 FFN</td>
+<td><code>6 T H I</code></td>
+<td>gate/up/down，忽略逐元素操作</td>
+</tr>
+<tr>
+<td>Full attention 的 QKᵀ 和 AV</td>
+<td><code>4 B Hq S² d</code></td>
+<td>Prefill 的稠密方阵计数，未扣因果上三角</td>
+</tr>
+<tr>
+<td>理想跳过因果无效区域</td>
+<td><code>2 B Hq S(S+1) d</code></td>
+<td>仅计下三角有效 token 对；真实 kernel 有分块余量</td>
+</tr>
+<tr>
+<td>普通 Decode 的 QKᵀ 和 AV</td>
+<td><code>4 B Hq S d</code></td>
+<td>每请求一个 Query，访问 S 个 KV 位置</td>
+</tr>
+</tbody>
+</table>
+<p>表中只统计主要矩阵乘，不含 norm、RoPE、softmax、通信、词表投影等。多层求和；MoE 需根据路由和激活专家计算，不能直接把所有专家 FFN 当作每个 token 都执行。MLA 不应直接套上述普通 GQA 投影公式。</p>
+<p><strong>例：</strong> H=4096、I=14336，一个 token 经过单层 SwiGLU FFN，约 <code>6×4096×14336=352,321,536 FLOPs</code>，即 0.3523 GFLOPs。</p>
+<p>对于分块 Prefill，本轮 c 个 Query，已有 p 个历史位置，有效 token 对是 <code>cp+c(c+1)/2</code>，attention 主要 FLOPs 约 <code>4 Hq d × [cp+c(c+1)/2]</code>（单请求单层）。这解释了“每轮同样 c 个 token，靠后的 chunk 不一定与前面同样便宜”。以上均为矩阵形状的自行推导。</p>
+<h3 id="q31激活显存和-kv-显存有什么区别">Q31：激活显存和 KV 显存有什么区别？</h3>
+<p>某个形状 <code>[T,H]</code> 的激活 tensor，负载为 <code>T×H×b</code>；例如 T=4096、H=4096、BF16 时是 32 MiB。FFN 中间结果 <code>[T,I]</code>、Q/K/V、临时 workspace 另计。</p>
+<p>KV 是跨轮保存的历史状态，激活通常是本轮中间数据。推理没有反向传播需要，不应直接套训练的“所有层前向激活都留存”估算；但融合、重用、异步流水、graph 内存池会改变同时存活的 tensor 集合。准确峰值应按执行时刻统计存活 allocation，而非把所有变量大小简单相加。</p>
+<h3 id="q32怎么判断计算受限访存受限通信受限">Q32：怎么判断计算受限、访存受限、通信受限？</h3>
+<div class="highlight"><pre><span></span><code>算术强度 AI = FLOPs / 实际搬运字节
+简化计算时间下界 ≈ FLOPs / 有效计算吞吐
+简化访存时间下界 ≈ 搬运字节 / 有效内存带宽
+简化执行时间下界 ≳ max(上述二者)
+</code></pre></div>
+<p>实际还要考虑通信、启动与同步；若未重叠，阶段时间要叠加。用有效性能而非标称峰值，结合 profiler 的 kernel 时间、HBM 带宽、SM/Tensor Core 利用率、通信等待和 CPU 空洞判断。</p>
+<p>小 batch Decode 每步读大量权重，batch 增大可摊薄单位 token 的权重读取；但每请求历史 KV、attention 成本与排队压力仍增加。所以“batch 越大越好”和“GPU 利用率高就没有优化空间”都不成立。</p>
+<h3 id="q33通信原子分别做什么tpppdpep-用哪些">Q33：通信原子分别做什么？TP/PP/DP/EP 用哪些？</h3>
+<table>
+<thead>
+<tr>
+<th>原子</th>
+<th>定义</th>
+<th>推理中的典型位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AllReduce</td>
+<td>各 rank 对齐元素做归约，每个 rank 都拿到结果</td>
+<td>TP 的分片输出求和</td>
+</tr>
+<tr>
+<td>AllGather</td>
+<td>拼接所有 rank 的分片，每个 rank 得到完整结果</td>
+<td>恢复被切分的激活/输出等</td>
+</tr>
+<tr>
+<td>ReduceScatter</td>
+<td>先对齐归约，再把不同结果片段分给各 rank</td>
+<td>与分片激活布局配合，减少复制</td>
+</tr>
+<tr>
+<td>AllToAll</td>
+<td>每个 rank 向各目标 rank 发送不同片段</td>
+<td>EP 的专家 dispatch/combine</td>
+</tr>
+<tr>
+<td>Broadcast / Reduce</td>
+<td>单源分发 / 多源归约到指定 root</td>
+<td>参数或控制数据分发 / 集中归约</td>
+</tr>
+<tr>
+<td>Send/Recv</td>
+<td>点对点传输</td>
+<td>PP stage 间隐藏状态传递、部分 KV 传输</td>
+</tr>
+</tbody>
+</table>
+<p>TP 切同一层的矩阵，经典 column-parallel + row-parallel 组合在合并输出时通信；PP 切层，传 stage 边界激活；DP 在线服务通常让副本处理不同请求，<strong>没有训练式每步梯度 AllReduce</strong>；EP 切专家，按 token 路由交换激活；CP 切上下文，按具体 attention 算法交换 KV 或部分结果。</p>
+<p>算子语义见 <a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html">NCCL 官方文档</a>，TP 结构见 <a href="https://arxiv.org/abs/1909.08053">Megatron-LM</a>。现代融合/序列并行会改变通信位置，不能背成“所有实现每层固定几个 AllReduce”。</p>
+<h3 id="q34allreduceppep-的通信量怎么手算">Q34：AllReduce、PP、EP 的通信量怎么手算？</h3>
+<p>先明确自己统计的是<strong>逻辑 tensor 字节、每 rank 发送字节、发送加接收，还是全集群总量</strong>。</p>
+<p>对 p 个 rank 的理想 ring，令 D 为每 rank AllReduce 输入 tensor 字节：</p>
+<div class="highlight"><pre><span></span><code>ReduceScatter：每 rank 发送 (p−1)/p × D
+AllGather：若 D 表示最终完整结果大小，每 rank 发送 (p−1)/p × D
+AllReduce：每 rank 发送 2(p−1)/p × D，接收量相同
+</code></pre></div>
+<p>这是 ring 大消息模型，不是所有 NCCL 算法、网络拓扑和小消息路径的统一实测公式。</p>
+<p><strong>TP 例：</strong> 激活 <code>[1024,4096]</code>，BF16，D=8 MiB，TP=8。一轮该 tensor 的 ring AllReduce，每 rank 发送 14 MiB、接收 14 MiB，收发合计 28 MiB。不能把 TP 通信默认当成 KV Cache 大小。</p>
+<p><strong>PP 例：</strong> 未分片的 stage 边界激活 <code>[T,H]</code>，一次向下一 stage 发送约 <code>T H b</code> 字节；若 TP/SP 同时存在，按实际分片 shape 算。</p>
+<p><strong>EP 例：</strong> 当前源 rank 有 T 个 token，每个发往 k 个专家、hidden=H、dtype 字节=b，则 dispatch 激活上界约 <code>T k H b</code>；应扣掉本地专家目的地，再加元数据/padding。combine 通常还有同量级返回，但同卡多专家聚合和通信融合可减少重复。专家负载不均衡会使最慢 rank 决定尾延迟。</p>
+<p><a id="system"></a></p>
+<h2 id="9-系统设计pdhicachecuda-与正确性">9. 系统设计：PD、HiCache、CUDA 与正确性</h2>
+<h3 id="q35prefilldecode-分离解决什么为什么不是免费提速">Q35：Prefill/Decode 分离解决什么？为什么不是免费提速？</h3>
+<p>将 Prefill 与 Decode 放在不同实例/资源池，减少阶段干扰并分别调配算力。代价是 Prefill 结束后需要把 KV 与必要元数据交给 Decode，还涉及路由、队列、网络和失败恢复。</p>
+<pre class="mermaid"><code>flowchart LR
+    U[用户请求] --&gt; R[路由与队列]
+    R --&gt; P[Prefill 实例]
+    P --&gt;|KV + 元数据| D[Decode 实例]
+    D --&gt; O[持续输出]
+    S[共享 KV 存储] -.-&gt; P
+    D -.-&gt;|可选异步保存| S</code></pre>
+<p>传输时间下界为 <code>KV bytes / 有效带宽</code>。例如 1 GiB 缓存、25 GiB/s 有效带宽，仅搬运约 40 ms，另加握手、排队、布局转换与同步。可利用缓存命中、分层流式与计算重叠减少关键路径，但低延迟小请求未必赚得回来。<a href="https://docs.vllm.ai/en/stable/features/disagg_prefill/">vLLM PD 设计</a></p>
+<h3 id="q36hicache-外部-kv-缓存和-gpu-prefix-cache-有什么区别">Q36：HiCache / 外部 KV 缓存和 GPU prefix cache 有什么区别？</h3>
+<p>GPU prefix cache 在设备中直接复用 KV；HiCache 将复用扩展到设备显存、主机内存和外部存储层，用更多容量提高潜在命中率，但引入搬运成本。按所核验的 SGLang 文档，L1/L2 属于实例私有，跨实例共享依赖外部存储层与一致 namespace，不是“两实例在同一台机器就自动共享 CPU KV”。<a href="https://docs.sglang.io/docs/advanced_features/hicache_best_practices">HiCache 官方指南</a></p>
+<p>是否值得加载应比较：</p>
+<div class="highlight"><pre><span></span><code>查找 + 存储读取 + 必要 H2D/格式转换 + 同步等待 &lt; 可避免的重算时间
+</code></pre></div>
+<p>应统计 token hit rate、实际省下的计算、加载耗时和最终 TTFT；“命中率很高但服务更慢”可能是缓存层过远、颗粒太小、前缀太短或等待策略不合适。按可重用长度/预取窗口做决策，而不是命中就无条件加载。</p>
+<p>中文入口：<a href="https://docs.lmcache.ai/zh_CN/">LMCache 官方中文文档</a>。注意 LMCache 与 HiCache 的层级编号/对象模型不必完全相同，不要只根据 L1/L2 名称类比。</p>
+<h3 id="q37做-ucm-connector-hicache-适配面试会追问哪些正确性问题">Q37：做 UCM / connector / HiCache 适配，面试会追问哪些正确性问题？</h3>
+<p>这部分按缓存系统设计自行归纳，适合结合自己的项目回答，而不是宣称某个现有接口已实现全部能力：</p>
+<ol>
+<li><strong>身份：</strong> key 是否区分模型 revision、LoRA、token 前缀、位置、多模态内容和租户？跨 TP 能否转换布局？</li>
+<li><strong>布局：</strong> 普通 KV、MLA latent、SWA、Mamba checkpoint、不同 dtype/scale 如何描述？不能假设每层都是两块相同 K/V。</li>
+<li><strong>完成信号：</strong> 传输完成之前能否增加 computed-token 计数或开始 attention？GPU event 和跨进程状态怎样关联？</li>
+<li><strong>生命周期：</strong> 请求结束、取消、抢占、恢复时，谁仍持有 block？有在途 DMA 时能否回收？</li>
+<li><strong>共享与写入：</strong> 多请求命中同一个只读前缀，后缀写入如何隔离？多个 tensor view 如何识别实际共享？</li>
+<li><strong>失败：</strong> cache miss、短读、超时、实例退出、校验失败后，重算还是失败？怎样防止半成品缓存可见？</li>
+<li><strong>验证：</strong> 冷/热缓存输出一致性、异步压力、抢占取消、部分命中、混合模型缓存组与量化回归。</li>
+</ol>
+<p>最能体现工程深度的回答通常不是“我接好了 get/put”，而是给出一次异步加载与回收竞争的时间线，并说明什么事件之后内存才可安全复用。</p>
+<h3 id="q38cuda-graph算子融合torchcompile-优化什么">Q38：CUDA Graph、算子融合、torch.compile 优化什么？</h3>
+<p>CUDA Graph 记录一段可重复的 GPU 工作提交及依赖，减少重复 CPU launch 开销；算子融合可减少中间 tensor 和读写/launch；<code>torch.compile</code> 的图捕获与编译可参与算子优化，但不等于 CUDA Graph，也不替代请求调度器。</p>
+<p>连续批是动态的，如何与 graph 配合？通常为若干形状/batch 档位准备图，用稳定 buffer 更新输入，必要时 padding，或用分段 graph/eager fallback 处理不兼容部分。代价是捕获时间、额外内存、补齐工作与 backend 限制；不能声称“任意动态形状可以无成本重放同一图”。<a href="https://docs.vllm.ai/en/stable/design/cuda_graphs/">vLLM CUDA Graph 设计</a></p>
+<p>底层追问还包括：warp/block/SM、全局内存合并访问、shared memory tiling、bank conflict、寄存器压力与 occupancy、warp divergence、Tensor Core 的 shape/dtype 约束、stream/event 的依赖表达。两个 stream 不自动保证 overlap；资源饱和、数据依赖或隐式同步都可能阻止重叠。</p>
+<p>已有基础材料可联读：<a href="compute-and-communication.html">PyTorch、TensorRT 通信与 CUDA 并行计算</a>。</p>
+<h3 id="q39ttft-高itl-高吞吐差oom分别怎么排查">Q39：TTFT 高、ITL 高、吞吐差、OOM，分别怎么排查？</h3>
+<p>以下是诊断假设清单，不是单凭一个症状就能确定原因：</p>
+<table>
+<thead>
+<tr>
+<th>症状</th>
+<th>先分解什么</th>
+<th>可能的检查或实验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TTFT 高</td>
+<td>排队 vs Prefill vs 外部 KV 读取 vs 网络</td>
+<td>固定输入长度；冷热缓存对照；改变到达速率；查前缀身份是否稳定</td>
+</tr>
+<tr>
+<td>ITL/P99 卡顿</td>
+<td>大 Prefill 插入、单轮 token、抢占、通信长尾</td>
+<td>chunk 预算扫描；检查 running 中长请求；禁用投机做对照</td>
+</tr>
+<tr>
+<td>吞吐低且 GPU 空洞多</td>
+<td>CPU 调度、tokenizer、launch、同步等待</td>
+<td>profiler 时间线；固定负载；graph/编译前后对照</td>
+</tr>
+<tr>
+<td>GPU 忙但吞吐不高</td>
+<td>长上下文 KV 带宽、低效 kernel、padding、EP 不均衡</td>
+<td>按 kernel 分项；观察真实有效 token；各 rank 对比</td>
+</tr>
+<tr>
+<td>KV 很快耗尽</td>
+<td>并发×总长度、头数/精度、prefix 共享、lookahead</td>
+<td>核对物理 block 与公式；观察抢占；测分级负载</td>
+</tr>
+<tr>
+<td>量化后更慢</td>
+<td>解包、fallback、batch/shape 不适配</td>
+<td>同精度路径与 kernel 对照，查 scale/layout</td>
+</tr>
+<tr>
+<td>命中率高但没收益</td>
+<td>命中前缀是否足够长，加载是否比重算贵</td>
+<td>分离 token hit、saved prefill、I/O latency</td>
+</tr>
+</tbody>
+</table>
+<p>原则是一次只变一个因素，保留版本、配置、工作负载、结果分布和正确性结果。不能以提高利用率、放宽 SLO 或多排队来替代真实优化。</p>
+<h3 id="q40怎样把一个优化项目讲成合格的面试答案">Q40：怎样把一个优化项目讲成合格的面试答案？</h3>
+<p>按以下顺序准备，不要只报一个最终倍数：</p>
+<ol>
+<li>场景：模型/硬件、输入输出长度、并发/到达过程、缓存复用、SLO。</li>
+<li>证据：为什么确定瓶颈在调度、KV、算子、CPU 还是通信？</li>
+<li>机制：改了哪个对象或调用链？画出前后变化。</li>
+<li>正确性：怎样测试输出、生命周期、取消/抢占、不同精度与模型？</li>
+<li>结果：同条件的 TTFT/ITL 分位数、SLO goodput、显存、失败率；说明是否牺牲别的指标。</li>
+<li>边界：在哪些 workload 无收益甚至回退？有哪些开关和回退路径？</li>
+</ol>
+<p><a id="quiz"></a></p>
+<h2 id="10-六道手算自测题">10. 六道手算自测题</h2>
+<p>先不看答案，把单位、比较基准和假设写全。</p>
+<table>
+<thead>
+<tr>
+<th>题目</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L=32，Hq=32，Hkv=8，d=128，BF16，B=4，S=16384，普通 full KV 多大？</td>
+<td>每 token 128 KiB；每请求 2 GiB；总计 8 GiB</td>
+</tr>
+<tr>
+<td>上题只把权重 W16 改 W4，KV 变成多少？</td>
+<td>KV 仍为 8 GiB；若另把 KV BF16 改 FP8，理想负载才变为 4 GiB</td>
+</tr>
+<tr>
+<td>block size=16，请求缓存 130 token，需要多少块？</td>
+<td>9 块，144 个槽位，尾部空 14 个；未计共享</td>
+</tr>
+<tr>
+<td>一轮预算 2048，已有 64 个普通 Decode 请求各处理 1 token，Prefill 最多占多少？</td>
+<td>简化模型为 1984 token；实际还需检查其他预算和 KV 容量</td>
+</tr>
+<tr>
+<td>每 rank 的 AllReduce 输入 16 MiB，p=4，ring 单 rank 发送多少？</td>
+<td><code>2×3/4×16=24 MiB</code>；接收也为 24 MiB；收发合计 48 MiB</td>
+</tr>
+<tr>
+<td>KV=2 GiB，有效传输带宽 20 GiB/s，加载至少多久？若可避免重算 60 ms，串行加载划算吗？</td>
+<td>纯搬运下界 100 ms；不划算，尚未计额外开销；有重叠则另分析关键路径</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-中文资料入口与核验依据">11. 中文资料入口与核验依据</h2>
+<h3 id="中文阅读入口">中文阅读入口</h3>
+<table>
+<thead>
+<tr>
+<th>资料</th>
+<th>建议看什么</th>
+<th>使用边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://zhuanlan.zhihu.com/p/2060408485595050568">知乎：vLLM V1 源码精读（三）——KV Cache、Chunked Prefill 与异步架构</a></td>
+<td>帮助建立 V1 模块关系和源码阅读顺序</td>
+<td>本次可获取内容主要来自搜索摘要；不能据此声称完整审阅全文；实现与算例以官方/源码为准</td>
+</tr>
+<tr>
+<td><a href="https://blog.cptz.space/posts/aiinfra-interview-level-4-inference-serving/">AI Infra 面试题（四）：LLM 推理引擎与在线服务</a></td>
+<td>用作问题覆盖清单</td>
+<td>社区整理，不是面试频率调查，也不作为技术结论唯一证据</td>
+</tr>
+<tr>
+<td><a href="https://developer.nvidia.com/zh-cn/blog/mastering-llm-techniques-inference-optimization/">NVIDIA：掌握 LLM 技术——推理优化（中文）</a></td>
+<td>Prefill/Decode、显存与并行的入门图解</td>
+<td>旧文章需注意公式排版和架构假设，不套用其所有历史表述</td>
+</tr>
+<tr>
+<td><a href="https://lmdeploy.readthedocs.io/zh-cn/stable/">LMDeploy 中文文档</a></td>
+<td>服务与量化实践</td>
+<td>区分引擎和版本支持，不把 TurboMind 行为直接套到 vLLM</td>
+</tr>
+<tr>
+<td><a href="https://lmdeploy.readthedocs.io/zh-cn/v0.6.2/quantization/w4a16.html">LMDeploy：W4A16</a></td>
+<td>权重量化流程示例</td>
+<td>明确为 v0.6.2 历史版本教程；不直接复制安装参数用于最新版本</td>
+</tr>
+<tr>
+<td><a href="https://lmdeploy.readthedocs.io/zh-cn/stable/quantization/kv_quant.html">LMDeploy：KV 量化</a></td>
+<td>区分权重、激活、KV 量化</td>
+<td>实际支持精度/设备以部署版本为准</td>
+</tr>
+<tr>
+<td><a href="https://docs.lmcache.ai/zh_CN/">LMCache 中文文档</a></td>
+<td>外部缓存与层级存储</td>
+<td>概念与 HiCache 相近不等于接口/布局完全相同</td>
+</tr>
+</tbody>
+</table>
+<h3 id="一手资料按问题回查">一手资料，按问题回查</h3>
+<ul>
+<li>调度：<a href="https://www.usenix.org/conference/osdi22/presentation/yu">Orca</a>、<a href="https://arxiv.org/abs/2308.16369">SARATHI</a>、<a href="https://arxiv.org/abs/2403.02310">Sarathi-Serve</a>。理解机制起源，不引用历史倍数作为当前两引擎排名。</li>
+<li>Attention/缓存：<a href="https://arxiv.org/abs/2309.06180">PagedAttention</a>、<a href="https://arxiv.org/abs/2205.14135">FlashAttention</a>、<a href="https://docs.vllm.ai/en/stable/design/prefix_caching/">vLLM APC</a>、<a href="https://www.lmsys.org/blog/2024-01-17-sglang/">RadixAttention</a>。</li>
+<li>架构：<a href="https://arxiv.org/html/2412.19437v2">DeepSeek-V3</a>、<a href="https://arxiv.org/abs/2312.00752">Mamba</a>、<a href="https://arxiv.org/abs/2310.06825">Mistral 的 SWA/GQA</a>。实际缓存布局再对照引擎。</li>
+<li>解码：<a href="https://arxiv.org/abs/2211.17192">精确投机解码</a>。区分概率保证和实现/数值细节。</li>
+<li>量化：<a href="https://arxiv.org/abs/2306.00978">AWQ</a>、<a href="https://arxiv.org/abs/2210.17323">GPTQ</a>、<a href="https://arxiv.org/abs/2211.10438">SmoothQuant</a>。区分算法、格式和 kernel。</li>
+<li>系统：<a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html">NCCL collective 语义</a>、<a href="https://docs.sglang.io/docs/advanced_features/hicache_best_practices">HiCache</a>、<a href="https://docs.vllm.ai/en/stable/configuration/optimization/">vLLM 优化参数</a>。</li>
+</ul>
+<h2 id="12-最后十条面试中尽量不要说错">12. 最后十条：面试中尽量不要说错</h2>
+<ol>
+<li>Continuous batching ≠ 仅在请求开始时凑一个动态 batch。</li>
+<li>Chunked prefill ≠ 各个 chunk 互不关注，也不使 full attention 变线性。</li>
+<li>KV 公式用 KV heads，不盲目用 Query heads、hidden_size 或参数量。</li>
+<li>权重量化 ≠ KV 量化；bit 数比例 ≠ 实际速度比例。</li>
+<li>MTP 能提供候选，但不等于完整的接受/拒绝流程。</li>
+<li>随机投机验证 ≠ 比较 argmax；分布一致 ≠ 任意实现逐 token 相同。</li>
+<li>Prefix cache ≠ 答案缓存；同样文本片段 ≠ 同样上下文 KV。</li>
+<li>PagedAttention ≠ FlashAttention；vLLM/SGLang 都不能只用一个老标签概括。</li>
+<li>KV 总量不能总是除 TP；多个 tensor views 也不能重复算底层 allocation。</li>
+<li>推理优化的最终答案是正确性和 SLO 约束下的收益，不是一个脱离负载的 tokens/s。</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="compute-and-communication.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 计算与通信原理">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                计算与通信原理
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="review-checklist.html" class="md-footer__link md-footer__link--next" aria-label="下一页: AI Infra · 复习清单">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                AI Infra · 复习清单
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "navigation.top", "navigation.tabs", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/viewer.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning Records · 首页预览</title>
+<style>
+body{margin:0;color:#182738;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+header{border-bottom:1px solid #e6ebef}
+main,nav{width:min(90%,800px);margin:auto}
+nav,a{display:flex;align-items:center;justify-content:space-between}
+nav{height:68px}b:before{content:"◩";color:#087967;margin-right:9px}
+input{width:38%;padding:9px 14px;background:#f4f6f8;border:1px solid #e6ebef;border-radius:8px;font:inherit;font-size:14px}
+h1{margin:48px 0 4px;font-size:32px}p,small{color:#667687;margin:0}
+h2{font-size:15px;color:#087967;margin:30px 0 0;border-bottom:1px solid #dce4e7;padding-bottom:8px}
+a{padding:12px 0;text-decoration:none;color:inherit;border-bottom:1px solid #eef1f4}
+a:after{content:"→";color:#87949d;margin-left:12px}a:hover,a:hover:after{color:#087967;background:#f6fbfa}
+[hidden]{display:none}footer{margin:32px 0}
+</style>
+<header><nav><b>Learning Records</b><input type="search" aria-label="筛选文章" placeholder="搜索标题或主题"></nav></header>
+<main>
+<h1>推理系统学习笔记</h1>
+<p>源码分析、架构与实践</p>
+<section><h2>KV Cache</h2>
+<a href="../vllm/concepts/terminology.html">核心术语与数量口径</a>
+<a href="../vllm/concepts/layout-standardization.html">KV Cache Layout 标准化与 RFC #42082</a></section>
+<section><h2>SGLang</h2>
+<a href="../sglang/scheduler/scheduler-flow.html">Scheduler 主流程</a>
+<a href="../sglang/scheduler/scheduler-sequence.html">Scheduler 调度时序</a>
+<a href="../sglang/scheduler/prefill-adder.html">PrefillAdder 源码分析</a></section>
+<section><h2>AI Infra</h2>
+<a href="../ai-infra/compute-and-communication.html">PyTorch、TensorRT 通信与 CUDA 并行计算</a>
+<a href="../ai-infra/inference-interview.html">推理面试基础与常见考点</a></section>
+<section><h2>AI Agent</h2><a href="../ai-agent/index.html">AI Agent 架构学习指南</a></section>
+<p id="empty" hidden>没有匹配的文章，请换个关键词。</p>
+<footer><small>首页样式预览 · 文章链接指向专题正文</small></footer></main>
+<script>
+document.querySelector('input').oninput=function(){
+ const q=this.value.trim().toLowerCase()
+ for(const s of document.querySelectorAll('section')){
+  for(const a of s.querySelectorAll('a'))
+   a.hidden=!(s.querySelector('h2').textContent+' '+a.textContent).toLowerCase().includes(q)
+  s.hidden=!s.querySelector('a:not([hidden])')
+ }
+ document.querySelector('#empty').hidden=!!document.querySelector('section:not([hidden])')
+}
+</script></html>
