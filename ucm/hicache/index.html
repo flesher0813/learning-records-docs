@@ -11,10 +11,10 @@
         <link rel="canonical" href="https://flesher0813.github.io/learning-records-docs/ucm/hicache/index.html">
       
       
-        <link rel="prev" href="../vllm-connector/compatibility-matrix.html">
+        <link rel="prev" href="../vllm-connector/index.html">
       
       
-        <link rel="next" href="optimization.html">
+        <link rel="next" href="../linker/v2-current.html">
       
       
         
@@ -25,7 +25,7 @@
     
     
       
-        <title>HiCache - Learning Records</title>
+        <title>SGLang HiCache - Learning Records</title>
       
     
     
@@ -104,7 +104,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              HiCache
+              SGLang HiCache
             
           </span>
         </div>
@@ -1817,85 +1817,7 @@
   <span class="md-ellipsis">
     
   
-    UCM · 外部缓存接入
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    vLLM Connector
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    vLLM Connector
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../vllm-connector/index.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    vLLM Connector · 接入契约与验收
+    概览与待办
   
 
     
@@ -1916,14 +1838,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../vllm-connector/compatibility-matrix.html" class="md-nav__link">
+      <a href="../linker/index.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    UCM KV Cache 兼容矩阵
+    架构与读写流程
   
 
     
@@ -1932,14 +1854,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
     </li>
   
 
@@ -1975,7 +1889,7 @@
   <span class="md-ellipsis">
     
   
-    HiCache
+    引擎接入
   
 
     
@@ -1991,11 +1905,39 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    HiCache
+    引擎接入
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm-connector/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM Connector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -2020,7 +1962,7 @@
   <span class="md-ellipsis">
     
   
-    HiCache
+    SGLang HiCache
   
 
     
@@ -2038,7 +1980,7 @@
   <span class="md-ellipsis">
     
   
-    HiCache
+    SGLang HiCache
   
 
     
@@ -2062,6 +2004,39 @@
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#适用版本" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        适用版本
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#调用流程与数据位置" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        调用流程与数据位置
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#失败处理与验收" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        失败处理与验收
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#本目录" class="md-nav__link">
@@ -2090,42 +2065,14 @@
   
   
     <li class="md-nav__item">
-      <a href="optimization.html" class="md-nav__link">
+      <a href="../linker/v2-current.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    UCM HiCache 性能改进记录
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="pp-support.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UCM HiCache 与 SGLang Pipeline Parallelism 支持分析
+    SGLang External Linker v2
   
 
     
@@ -2175,7 +2122,7 @@
   <span class="md-ellipsis">
     
   
-    External Linker
+    Store v2
   
 
     
@@ -2191,7 +2138,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    External Linker
+    Store v2
   
 
           </label>
@@ -2204,14 +2151,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../linker/index.html" class="md-nav__link">
+      <a href="../store-v2-upgrade.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    External Linker
+    存储契约与升级验收
   
 
     
@@ -2239,7 +2186,7 @@
   <span class="md-ellipsis">
     
   
-    Linker page keys、存储身份与 v2 兼容性设计
+    Page Key 与存储身份
   
 
     
@@ -2267,7 +2214,7 @@
   <span class="md-ellipsis">
     
   
-    Linker v2 单机 TP 下的 Block ID、MLA 与 KV 头共享
+    单机 TP 与对象副本
   
 
     
@@ -2295,91 +2242,7 @@
   <span class="md-ellipsis">
     
   
-    TP 拓扑下的写入、读取与 Store 准入
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../linker/v2-current.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Store Adapter 实现
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../linker/v2-communication.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Linker v2 通信开销与故障路径
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../linker/metrics.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UCM 接入 SGLang metrics
+    TP 路由与写入准入
   
 
     
@@ -2407,7 +2270,7 @@
   <span class="md-ellipsis">
     
   
-    UCM Store v2 的 FA 与 SWA 槽位放大解决方案对比
+    FA 与 SWA 的槽位放大
   
 
     
@@ -2435,34 +2298,6 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../store-v2-upgrade.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UCM v2 升级设计与未解决问题
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
     
     
     
@@ -2475,17 +2310,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    历史方案
+    兼容性与性能
   
 
     
@@ -2496,12 +2331,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
             
   
-    历史方案
+    兼容性与性能
   
 
           </label>
@@ -2514,14 +2349,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../history/index.html" class="md-nav__link">
+      <a href="../vllm-connector/compatibility-matrix.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    历史方案
+    引擎与模型兼容矩阵
   
 
     
@@ -2542,14 +2377,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../history/integration-options-v1.2.html" class="md-nav__link">
+      <a href="pp-support.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    【历史】UCM 接入 SGLang：实现方案细化与架构评估（v1.2）
+    HiCache 的 PP 支持
   
 
     
@@ -2570,14 +2405,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../history/linker-v1.html" class="md-nav__link">
+      <a href="optimization.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    【历史】UCM 通过 External Linker 接入 SGLang L1 KV Cache
+    HiCache 性能案例
   
 
     
@@ -2598,14 +2433,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../history/linker-v2.html" class="md-nav__link">
+      <a href="../linker/v2-communication.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    【历史】SGLang 通过 External Linker 接入 UCM Store v2
+    Linker 通信与故障路径
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linker/metrics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang 指标采集
   
 
     
@@ -4388,6 +4251,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#适用版本" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        适用版本
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#调用流程与数据位置" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        调用流程与数据位置
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#失败处理与验收" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        失败处理与验收
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#本目录" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4416,6 +4312,25 @@
 
 
 <h1 id="hicache">HiCache</h1>
+<h2 id="适用版本">适用版本</h2>
+<p>以下为 UCM <code>d6bcc79a</code> 的 <code>UnifiedCacheStore</code> V2 批量接口。SGLang 的 Host 回载按 <code>33c3d594c1</code> 核对。两处源码用于定位接口和职责，部署验收按具体组合记录。</p>
+<h2 id="调用流程与数据位置">调用流程与数据位置</h2>
+<pre class="mermaid"><code>sequenceDiagram
+    participant H as SGLang HybridCacheController
+    participant U as UCM UnifiedCacheStore
+    participant C as UCM Connector
+    participant T as SGLang UnifiedRadixCache
+    H-&gt;&gt;U: batch_exists_v2()
+    U-&gt;&gt;C: batch_exists_v2()
+    H-&gt;&gt;U: batch_get_v2()
+    U-&gt;&gt;C: batch_io_v2(is_set=False)
+    C--&gt;&gt;H: 经后端返回各池结果，数据落在 Host
+    T-&gt;&gt;H: load() 排队 Host 回载
+    T-&gt;&gt;H: start_loading() 启动传输
+    Note over H,T: Device KV 随各层的就绪通知变为可读</code></pre>
+<p><code>UnifiedCacheStore.batch_set_v2()</code> 走同一个 <code>batch_io_v2()</code> 入口，方向为 Host 写出，使用 <code>is_set=True</code>。<a href="../../sglang/hicache/index.html">SGLang Host 回载细节</a></p>
+<h2 id="失败处理与验收">失败处理与验收</h2>
+<p>先对照每个池的预取结果，再查 Host → Device 回载和相应层的就绪状态。强制设备未命中后核对读回 KV、推理输出和槽位回收。多 PP stage 还需核对存储身份隔离和各 stage 的数据完整性。<a href="pp-support.html">PP 支持分析</a> · <a href="optimization.html">性能与故障案例</a> · <a href="../../labs/hicache.html">预取实验</a></p>
 <h2 id="本目录">本目录</h2>
 <ul>
 <li><a href="optimization.html">UCM HiCache 性能改进记录</a></li>
@@ -4457,7 +4372,7 @@
       <nav class="md-footer__inner md-grid" aria-label="页脚" >
         
           
-          <a href="../vllm-connector/compatibility-matrix.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: UCM KV Cache 兼容矩阵">
+          <a href="../vllm-connector/index.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: vLLM Connector">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -4467,20 +4382,20 @@
                 上一页
               </span>
               <div class="md-ellipsis">
-                UCM KV Cache 兼容矩阵
+                vLLM Connector
               </div>
             </div>
           </a>
         
         
           
-          <a href="optimization.html" class="md-footer__link md-footer__link--next" aria-label="下一页: UCM HiCache 性能改进记录">
+          <a href="../linker/v2-current.html" class="md-footer__link md-footer__link--next" aria-label="下一页: SGLang External Linker v2">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                UCM HiCache 性能改进记录
+                SGLang External Linker v2
               </div>
             </div>
             <div class="md-footer__button md-icon">
