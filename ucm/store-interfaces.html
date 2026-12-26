@@ -4727,9 +4727,11 @@
 <p>结构见 <code>ucm/common/type/block.h</code> 与 <code>ucm/v2/store/store.h</code>。jobId 作为 Load 或 Dump 的独立参数传入。</p>
 <h2 id="算例把两个片段写进同一个对象">算例：把两个片段写进同一个对象</h2>
 <p>对象 A 的大小为 8192 字节。传输描述为 <code>pointers=[p0,p1]</code>、<code>sizes=[4096,2048]</code>、<code>offsets=[0,6144]</code>。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart LR
     X["p0 · 4096 字节"] --&gt; A["对象 A · [0,4096)"]
     Y["p1 · 2048 字节"] --&gt; C["对象 A · [6144,8192)"]</code></pre>
+</div>
 <p>本次载荷合计 6144 字节，中间的 2048 字节没有对应传输片段。读回时可提供不同的目标地址，保持对象偏移与长度一致。检查每个片段的末端是否落在块内，并按后端要求核对对齐。</p>
 <h2 id="谁负责哪一步">谁负责哪一步</h2>
 <p><code>proxy/proxy_interface.h</code> 定义两组接口。Scheduler 用 Lookup 查对象，Prepare 决定哪些对象可访问，Finish 结算该次访问。Worker 接收 JobDescriptor 后提交 I/O。调用方负责维护一个访问窗口对应哪些作业，直至所有已受理的作业结束。</p>
@@ -4835,6 +4837,8 @@
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../assets/viewer.js"></script>
+      
+        <script src="../assets/diagram-viewer.js"></script>
       
     
   </body>

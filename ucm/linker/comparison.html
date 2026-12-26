@@ -4797,6 +4797,7 @@
 <p><strong>v1 以传输队列跟踪节点任务，v2 增加由 owner 管理的读写窗口。</strong> 窗口从 Prepare 获准开始，到 Finish 结算结束。v2 可以按组决定写入结果，还可以把节点写回与后台下沉分开追踪。代价是各 rank 必须对批次和通信顺序达成一致。</p>
 <p>源码基线为 UCM <code>70990b22</code>。v1 跟踪普通 UcmDirectLinker，v2 跟踪单机 TP=2、共享分片、无 CP 的路径，rank 0 为 owner。图中 Wrapper 表示 SGLang 接口调用方。</p>
 <h2 id="谁负责查询搬运和结算">谁负责查询、搬运和结算</h2>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TD
     E["SGLang Wrapper"] --&gt; L["v1 · UcmDirectLinker"]
     E --&gt; O["v2 · UcmDirectLinker"]
@@ -4807,6 +4808,7 @@
     S -.-&gt;|经 Linker 广播准入| R["各 rank 的 Linker"]
     R --&gt; W["本地 Store Worker"]
     R -.-&gt;|归约结果| O</code></pre>
+</div>
 <table>
 <thead>
 <tr>
@@ -4841,6 +4843,7 @@
 <h2 id="读两页命中两个-rank-如何恢复">读：两页命中，两个 rank 如何恢复</h2>
 <p>请求含 64 个 token，每页 8 个。设备已有 A、B，外部能连续恢复 C、D。只讨论普通全注意力池，假设单页对应一个逻辑对象。C、D 共恢复 16 个 token，E 至 H 的 32 个 token 交给模型计算。两个 rank 各自加载 C、D 的本地分片，逻辑命中长度仍为 16。</p>
 <h3 id="v1-从队列到层就绪">v1 · 从队列到层就绪</h3>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant S as Wrapper
     participant L as UcmDirectLinker
@@ -4860,8 +4863,10 @@
     opt 需要完成确认
         S-&gt;&gt;L: finish_layer_wise_loading(index)
     end</code></pre>
+</div>
 <p>图中展示单层的提交与就绪依赖。<code>_load_worker()</code> 可以先提交后续层，在提交间隙检查在途任务，按层发布完成信号。这里的 prepare_load 准备本地传输描述。v2 的同名方法调用 Store Scheduler 打开对象读窗口。</p>
 <h3 id="v2-从组开窗到关窗">v2 · 从组开窗到关窗</h3>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant S as Wrapper
     participant O as rank 0 Linker
@@ -4882,10 +4887,12 @@
     O-&gt;&gt;A: finish_load(keys, success)
     O--&gt;&gt;S: 组结果与关窗结果
     P--&gt;&gt;S: 本地结果</code></pre>
+</div>
 <p>若 rank 0 成功、rank 1 失败，owner 以失败状态关闭已打开的窗口。若两个 rank 都有请求，但一个登记 C、D，另一个登记 C、E，<code>_start_group_load()</code> 广播的 active 仍可能都为真。这里需要单独验证批次一致性。<a href="../issues.html#u03">U03 多卡一致性</a></p>
 <p>单 Worker 在 <code>load()</code> 中直接开窗，加载任务收尾时关窗。没有任务时逐层入口返回 -1。完整分支见 <a href="v2-current.html#逐层加载与读窗口">读窗口实现</a>。</p>
 <h2 id="写同一节点的两份分片">写：同一节点的两份分片</h2>
 <p>假设新算出的 E 至 H 已具备写回条件，以下跟踪其中一个待写节点。v1 使用普通节点写回路径，v2 使用组级 Dump。两个版本均需区分接口受理和任务最终成功。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant S as Wrapper
     participant V as v1 Linker
@@ -4897,7 +4904,9 @@
     S-&gt;&gt;V: num_completed_offloads()
     S-&gt;&gt;V: pop_completed_offload()
     V--&gt;&gt;S: 队列中的节点结果</code></pre>
+</div>
 <p>本地没有分到页时，v1 仍会排入占位项，维持结果顺序。Adapter 的 wait 会消费任务句柄，收尾后不可再次 check 同一批句柄。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant S as Wrapper
     participant L as v2 各 rank Linker
@@ -4914,6 +4923,7 @@
     L-&gt;&gt;O: owner 调用 finish_dump(keys, success)
     L--&gt;&gt;S: 节点写回结果
     Note over L,O: 后台单独执行 prepare_offload、submit_offload 和 finish_offload</code></pre>
+</div>
 <p><strong>轮询的职责发生了变化。</strong> v1 的 <code>num_completed_offloads()</code> 读取完成队列长度。v2 的组写路径还在这里调用 <code>_prepare_group_dumps()</code> 推进暂存计划。只调用 offload 而不继续轮询，组写可能停在准备阶段。</p>
 <p>若两个 rank 都进入本轮但 key 摘要不一致，对应计划可以报告失败。如果一个 rank 根本没进入本轮，摘要检查也无法替代通信参与。全复制布局下，非 owner 可以登记占位结果，不能将这张共享分片图直接套用到全复制路径。</p>
 <h2 id="源码与验证入口">源码与验证入口</h2>
@@ -5046,6 +5056,8 @@
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/viewer.js"></script>
+      
+        <script src="../../assets/diagram-viewer.js"></script>
       
     
   </body>

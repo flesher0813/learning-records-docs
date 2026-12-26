@@ -4781,6 +4781,7 @@
 <p>核对日期 2026-11-27。基线为 SGLang <code>20fa39b3e2</code>、vLLM <code>62d4bc3c7e</code>。用 CodeGraph 定位符号，以源码核对调用顺序。没有运行 GPU 测试。</p>
 <p><a href="index.html">架构总览</a></p>
 <h2 id="1-调度与-worker">1. 调度与 Worker</h2>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart LR
   subgraph V[vLLM V1]
     E[EngineCore] --&gt; A[Executor 初始化 GPU workers]
@@ -4791,13 +4792,17 @@
     G --&gt; H[初始化本地 TpModelWorker]
     I[入口 rank 广播请求] --&gt; G --&gt; J[推进本地 batch 和 KV 状态]
   end</code></pre>
+</div>
 <p>vLLM 每个 EngineCore 有一个 Scheduler，DP 可以有多个 EngineCore。SGLang 的 Scheduler 与本 rank 的分配、缓存事件和 forward 紧密连接。</p>
 <h2 id="2-缓存命中到-gpu-恢复">2. 缓存命中到 GPU 恢复</h2>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart LR
   V["vLLM: KVCacheManager 分配 block"] --&gt; VC["Scheduler connector 生成元数据"] --&gt; VW["Worker connector 加载目标 block"]
   S["SGLang: RadixCache + Linker lookup"] --&gt; M["命中标记 → load_back 分配 device_indices"] --&gt; L["Linker 恢复各 pool → 逐层 complete"]</code></pre>
+</div>
 <p>HiCache 另有 GPU、Host 和可选 L3 的分层路径。Linker 发出逐层就绪信号前，要等该层参与恢复的全部 pool 可读。</p>
 <h2 id="3-deepseek-v4-c4-层的调用关系">3. DeepSeek V4 C4 层的调用关系</h2>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TB
   subgraph S["SGLang: MQALayer.forward"]
     A1["_forward_prepare → C4Indexer"] --&gt; A2["pool getter → wait_layer_transfer"] --&gt; A3["读取 index K / scale，产出 top-k"]
@@ -4809,18 +4814,23 @@
     B2 -. top-k .-&gt; B3[forward_mqa]
     BS[SWA 窗口 KV] -.-&gt; B3
   end</code></pre>
+</div>
 <p>两边外层模块都包含 indexer 与主 attention。主 attention 消费 top-k，SWA 独立选窗。如果 vLLM connector 的第一次等待位于 forward_mqa，indexer 已经访问历史 KV。实际 hook 仍需结合 connector 核对。</p>
 <h2 id="4-pd-交接与外部缓存">4. PD 交接与外部缓存</h2>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart LR
   E[外部缓存] &lt;--&gt;|恢复或写回| P[Prefill KV pool]
   P --&gt;|本次请求的 PD KV 交接| D[Decode KV pool]
   E &lt;--&gt;|按配置独立读写| D</code></pre>
+</div>
 <p>Decode 已有前缀时可减少 PD 段传输。当前 SGLang PD decode 的 Linker 用于 offload，HiCache 有本地恢复前缀路径。</p>
 <h2 id="5-metrics-汇总边界">5. Metrics 汇总边界</h2>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart LR
   A[vLLM EngineCore] --&gt;|SchedulerStats 与 engine_index| B[前端 logger] --&gt; P[Prometheus]
   C[SGLang 指标采集 rank] --&gt; D[本机 Multiproc 文件] --&gt; E[本机 /metrics]
   F[其他节点的采集 rank] --&gt; G[其他节点的本地文件]</code></pre>
+</div>
 <p>vLLM 的调度统计经显式消息传递，Prometheus 层也支持 Multiproc。SGLang 的默认目录是本机目录，跨机需要单独采集。逻辑请求数按代表 rank 去重，物理 I/O 和等待保留 rank 维度。</p>
 <h2 id="6-投机推理与源码入口">6. 投机推理与源码入口</h2>
 <p>开启 MTP 后，需要按实际布局判断 draft KV 是否随目标页恢复。SGLang 用 <code>HiCacheDraftPlan</code> 区分 fused、packed 和 sidecar。仅看投机算法名无法确定外部缓存需要搬哪块物理内存。</p>
@@ -4956,6 +4966,8 @@
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../assets/viewer.js"></script>
+      
+        <script src="../assets/diagram-viewer.js"></script>
       
     
   </body>

@@ -4648,6 +4648,8 @@
 
 &lt;按触发、状态变化、完成通知、资源回收的顺序描述。有多个入口时按阶段拆小节，说明前一阶段通过哪个 ID 或状态把信息交给下一阶段。&gt;
 
+&lt;div class="diagram-scroll sequence" markdown="1" tabindex="0" aria-label="图示，可横向滚动"&gt;
+
 <span class="sb">```mermaid</span>
 <span class="s">sequenceDiagram</span>
 <span class="s">    participant C as 调用方</span>
@@ -4658,6 +4660,8 @@
 <span class="s">    B--&gt;&gt;F: 返回执行结果</span>
 <span class="s">    F--&gt;&gt;C: 通知完成或失败</span>
 <span class="sb">```</span>
+
+&lt;/div&gt;
 
 <span class="gu">## 方案对比（Alternatives）</span>
 
@@ -4783,6 +4787,8 @@
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../assets/viewer.js"></script>
+      
+        <script src="../assets/diagram-viewer.js"></script>
       
     
   </body>

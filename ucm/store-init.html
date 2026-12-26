@@ -4721,6 +4721,7 @@
 <p>在 <code>ucm/v2/proxy/proxy_assembler.h</code> 中，<code>Assembler::Create(config, runtime)</code> 先从 config 读取非空的 <code>store_pipeline</code>，再复制配置并调用 <code>Merge(runtime)</code>。同名运行参数覆盖配置值。层顺序取自合并前读出的管线字段。</p>
 <p>例如配置给出 <code>block_size=4096</code>，运行时传入 6000。Pipeline 按 4096 字节向上对齐，最终两个后端都收到 8192。对象的有效片段仍按实际字节长度传输。</p>
 <h2 id="创建与初始化顺序">创建与初始化顺序</h2>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant A as Assembler
     participant P as Pipeline
@@ -4734,6 +4735,7 @@
     P-&gt;&gt;C: Setup(config 含下层指针)
     P--&gt;&gt;A: 返回管线
     A-&gt;&gt;A: 从 Head() 创建两个代理</code></pre>
+</div>
 <p><code>proxy/proxy_pipeline.h</code> 的 <code>ParseSpec()</code> 去除两侧空白、统一小写，拒绝空层或重复层。例如 <code>Cache|cache</code> 在实例创建前失败。工厂先按配置顺序生成所有实例，随后从末层向首层调用 Setup。上层通过 <code>__ucm_lower_store__</code> 获取已经就绪的下层对象。任一层初始化失败都返回带层名的错误。</p>
 <p>销毁时代理先释放，Pipeline 从首层向末层释放对象。这样上层运行期间持有的下层指针始终有对应的对象。</p>
 <h2 id="一个-python-调用实例">一个 Python 调用实例</h2>
@@ -4840,6 +4842,8 @@
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../assets/viewer.js"></script>
+      
+        <script src="../assets/diagram-viewer.js"></script>
       
     
   </body>

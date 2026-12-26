@@ -4800,6 +4800,7 @@
 <p><strong>同样是预取，目标位置会影响选择。</strong> 如果要在执行前把 KV 放到设备，先看 Linker v1。如果要把 Posix 对象提前搬到 Cache，检查 <a href="../issues.html#u09-store">Store 预取联动</a>。HiCache 的 <code>batch_get_v2()</code> 表示批量接口版本，不能据此判断已启用 Linker v2。</p>
 <h2 id="架构与读写流程">架构与读写流程</h2>
 <p>下图展示 HiCache、Linker v2 和 Connector v2 的数据落点。<strong>HiCache 先经 Host，Linker v2 写入 SGLang 设备槽位，vLLM Connector 按 Worker 注册的 KV 布局传输。</strong> 图中实线表示数据读取方向，虚线表示查询或计划交接。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart LR
     HC["UCM UnifiedCacheStore"] --&gt; H["SGLang Host KV"]
     H --&gt;|HiCache 回载| HD["SGLang Device KV"]
@@ -4809,6 +4810,7 @@
     A -.-&gt;|查询和开窗| S
     Q["vLLM Connector Scheduler"] -.-&gt;|connector metadata| W["vLLM Connector Worker"]
     W -.-&gt;|提交读取| S</code></pre>
+</div>
 <p>vLLM 分支展示本地 v2 Connector 接口。部署时按具体 Connector 版本、配置和兼容记录确认实际后端。</p>
 <table>
 <thead>
@@ -4950,6 +4952,8 @@
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/viewer.js"></script>
+      
+        <script src="../../assets/diagram-viewer.js"></script>
       
     
   </body>

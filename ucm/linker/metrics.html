@@ -5152,6 +5152,7 @@
 <hr />
 <h3 id="12-实现路径">1.2 实现路径</h3>
 <h4 id="121-共用采集与导出链路">1.2.1 共用采集与导出链路</h4>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart LR
     A["启动 SGLang&lt;br/&gt;--enable-metrics"] --&gt; B["SGLang 准备 Prometheus 多进程目录&lt;br/&gt;PROMETHEUS_MULTIPROC_DIR"]
     H["HiCache 同步 I/O 埋点"] --&gt; U["记录指标样本&lt;br/&gt;ucmmetrics.update_stats"]
@@ -5161,6 +5162,7 @@
     B --&gt; F["Prometheus 客户端&lt;br/&gt;写入多进程目录"]
     E --&gt; F
     F --&gt; G["SGLang /metrics&lt;br/&gt;汇总并对外暴露"]</code></pre>
+</div>
 <p>标准启动时，SGLang 会在首次导入 <code>prometheus_client</code> 前准备目录。关闭 UCM metrics 时跳过计时和累加，上报失败不改变存储调用结果。 <a href="https://github.com/sgl-project/sglang/blob/main/python/sglang/srt/entrypoints/server_utils.py">SGLang 目录初始化</a></p>
 <h4 id="122-新增与修改文件">1.2.2 新增与修改文件</h4>
 <div class="highlight"><pre><span></span><code>unified-cache-management/
@@ -5614,6 +5616,8 @@ python3<span class="w"> </span>-m<span class="w"> </span>sglang.launch_server<sp
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/viewer.js"></script>
+      
+        <script src="../../assets/diagram-viewer.js"></script>
       
     
   </body>

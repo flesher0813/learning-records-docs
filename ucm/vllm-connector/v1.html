@@ -4697,6 +4697,7 @@
 <p><strong>vLLM Connector v1</strong> · <a href="comparison.html">v1 与 v2 读写时序</a> · <a href="../linker/index.html#vllm">实现对比与取舍</a> · <a href="../issues.html#connector-v1">本实现的验收状态</a></p>
 <p>UCM <code>70990b22</code> 的 <code>ucm/integration/vllm/ucm_connector.py</code> 在同一模块实现入口和多种传输策略。v1 和 <a href="index.html">v2</a> 都继承 vLLM 的 <code>KVConnectorBase_V1</code>。区分 UCM 版本要看加载的模块路径。</p>
 <h2 id="从命中到写回">从命中到写回</h2>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TD
     A["Scheduler 侧 UCMConnector.get_num_new_matched_tokens()"] --&gt; B["self.connector 查询外部可复用长度"]
     B --&gt; C["build_connector_meta() 组织批次元数据"]
@@ -4704,6 +4705,7 @@
     D --&gt; E["具体策略加载到分页 KV"]
     E --&gt; F["按策略等待层就绪与保存"]
     F --&gt; G["UCMConnector.wait_for_save()"]</code></pre>
+</div>
 <p>调度端返回外部新增命中长度和加载标志。追踪一次读取时，先扣除本地已经计算的 token，再核对该步选中的 block。执行端从 <code>self.connector.start_load_kv()</code> 继续，保存收尾转给同一策略的 <code>wait_for_save()</code>。</p>
 <h2 id="按具体策略定位">按具体策略定位</h2>
 <table>
@@ -4834,6 +4836,8 @@
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/viewer.js"></script>
+      
+        <script src="../../assets/diagram-viewer.js"></script>
       
     
   </body>

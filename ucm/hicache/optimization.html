@@ -4978,6 +4978,7 @@
 <p><strong>先看请求处于哪个阶段。</strong> 首次 Prefill 前资源不足，通常表现为排队、放弃部分预取或重算。Decode 期间设备 KV 不足，调度器才可能把正在运行的请求撤回队列。普通推理撤回时以 <code>checkpoint=False</code> 释放 KV，恢复依赖此前已保存的前缀。因此同一个请求可以多次进入预取流程，实际访问 UCM 的次数取决于每次重排后的缺口。</p>
 <p>以下用 CodeGraph 追踪 SGLang 调度、抢占和 UCM 存储入口，再按源码核对分支条件。示例采用普通文本生成、非 PD 分离、<code>wait_complete</code> 和 <code>write_through</code>。图中 L1 是设备 HBM 中的 KV，L2 是 Host KV，L3 是 UCM 存储。代码位置对应文首提交。</p>
 <h3 id="ⅰ-正常请求怎样从缓存命中走到首-token">Ⅰ. 正常请求怎样从缓存命中走到首 token</h3>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TD
     A["入队后匹配 Radix Tree"] --&gt; B{"L1 和 L2 之后还有可预取的前缀吗？"}
     B --&gt;|有| C["L3 Lookup 并在 TP 组内确认可恢复范围"]
@@ -4998,6 +4999,7 @@
     I --&gt; J["普通流式最终 Prefill 下发首 token"]
     J --&gt; K["符合写回条件的新增 KV 从 L1 备份到 L2"]
     K --&gt; L["D2H 完成后，后台 Dump 到 L3"]</code></pre>
+</div>
 <p>图中的重新匹配可能沿用已完成的预取，调度器按需决定是否重新发起 L3 查询。各阶段有三个不同的完成条件。</p>
 <table>
 <thead>
@@ -5096,6 +5098,7 @@
 </table>
 <p>判断压力时应查看实际 KV 页占用、共享前缀、可淘汰页、各池余量及下一步所需空间。多个请求的逻辑 token 数相加超过 KV 容量，只能提示存在压力。例如两个请求共享同一段设备前缀时，这段 KV 只占一份物理页。</p>
 <h3 id="ⅲ-抢占后怎样恢复什么时候会重复-lookup">Ⅲ. 抢占后怎样恢复，什么时候会重复 Lookup</h3>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TD
     A["Decode 下一步 KV 空间不足"] --&gt; B["retract_decode 选择被撤回请求"]
     B --&gt; C["retract_victim 判断能否恢复"]
@@ -5111,6 +5114,7 @@
     J --&gt;|未命中| I
     I --&gt; L["重算缺失部分并继续 Decode"]
     L --&gt;|再次出现内存压力| A</code></pre>
+</div>
 <ol>
 <li><strong>选择恢复方式。</strong> 普通文本请求一般保留已生成 token。重新 Prefill 时，输入可由原始输入与已生成 token 拼接。带输入 embedding 的请求可能需要丢弃尚未发送的输出并重新生成，已经发送输出等无法安全重放的场景会终止。PD 分离中的 Decode 备份另有专用路径。</li>
 <li><strong>释放与重置。</strong> <code>RequestRetirer._release_for_retraction</code> 调用 <code>release_kv_cache(..., checkpoint=False)</code>，再尝试淘汰已可回收的树节点。不能假定刚生成的 Decode KV 已经 Dump。<code>reset_for_retract</code> 清理旧匹配和锁状态，并累加 <code>retraction_count</code>。</li>
@@ -5419,6 +5423,8 @@ A 写入线程                                                                  
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/viewer.js"></script>
+      
+        <script src="../../assets/diagram-viewer.js"></script>
       
     
   </body>

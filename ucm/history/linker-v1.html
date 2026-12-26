@@ -4998,6 +4998,7 @@
 <p><code>UcmDirectLinker</code> 与 adapter 均位于 UCM 的 <code>ucm/integration/sglang/</code>；版本化 patch 将后端接入 SGLang factory。</p>
 <h3 id="类与持有关系">类与持有关系</h3>
 <p>类图只展示当前职责和持有关系。<code>DevicePoolGroup</code> 先生成多个 bundle；adapter 才根据 bundle 创建多个 Store。<code>LayerWiseLoadCounter</code> 由 linker 持有，供模型访问 KV buffer 时等待。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>classDiagram
     class UnifiedCacheLinker {
         &lt;&lt;interface&gt;&gt;
@@ -5075,9 +5076,11 @@
     UcmDirectLinker *-- LayerWiseLoadCounter : owns
     UcmDirectLinker --&gt; UcmDirectStoreAdapter : transfers
     UcmDirectStoreAdapter o-- UcmKVStoreBaseV1 : one per bundle</code></pre>
+</div>
 <p><code>UcmDirectLinker</code> 使用已有设备池的 buffer 视图解析传输地址，不分配 KV buffer。adapter 对每个 bundle 建立 Store；block ID 在 page key 外加入模型、并行身份和 store group，用于隔离不同模型、并行组和当前 Store 分组。当前 key 未包含实际 schema 的版本或字节布局指纹：若同一模型的同名 bundle 在后续版本改变布局，仍需额外的版本隔离或命中校验。当前 L1 路径与旧 HiCache 路径未声明数据互通。</p>
 <h3 id="devicepoolgroup-与-store-的映射">DevicePoolGroup 与 Store 的映射</h3>
 <p>一个 <code>DevicePoolGroup</code> 是 linker 可见的物理池视图集合，<strong>不是单个 Store</strong>。本节的“逻辑层”指本 rank 的 transfer layer index，通常对应模型全局层号减去该 pool 的 <code>start_layer</code>；Store 的 shard index 则是该层在 bundle 内的位置。从设备池到 Store 的拆分顺序如下：</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TD
     A["已分配的设备 KV cache"] --&gt; B["resolve_hybrid_device_pool_group()"]
     B --&gt; C["DevicePoolGroup&lt;br/&gt;一个或多个 DevicePoolEntry"]
@@ -5086,6 +5089,7 @@
     E --&gt; F["一个或多个 _PoolBundle"]
     F --&gt; G["每个 bundle 创建一个 UCM Store"]
     G --&gt; H["一个 block = 一个 page × bundle 内各层&lt;br/&gt;一个 shard = 其中一个逻辑层"]</code></pre>
+</div>
 <table>
 <thead>
 <tr>
@@ -5338,6 +5342,7 @@
 </table>
 <h3 id="初始化注册-l1-kv-cache">初始化：注册 L1 KV cache</h3>
 <p><code>UnifiedRadixCache(params)</code> 先创建缓存树；L1 KV pool 已由 allocator 提前分配。当前本地 v0.5.20 的注册发生在 <code>_create_unified_radix_cache</code> 的 external-linker 分支：linker 读取 <code>get_kvcache()</code>，登记 pool 元数据，再挂载 wrapper 和 layer counter；linker 不重新分配 KV buffer。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TB
     A["_create_unified_radix_cache"] --&gt; B["UnifiedRadixCache(params)"]
     B --&gt; C{"external linker enabled?"}
@@ -5352,8 +5357,10 @@
     N --&gt; O["cache.linker.layer_done_counter"]
     O --&gt; P["kvcache.register_layer_transfer_counter"]
     O --&gt; Q["tp_worker.register_hicache_layer_transfer_counter"]</code></pre>
+</div>
 <p>linker 注册 allocator 已分配的 L1 buffer，构造完成后启动 worker；registry 随后挂载 wrapper，并向 KV pool 和 TP worker 注册 layer counter。</p>
 <h3 id="前缀查询">前缀查询</h3>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TB
     A["UnifiedRadixCache.match_prefix(MatchPrefixParams)"] --&gt; B{"session.try_match_prefix 命中?"}
     B --&gt;|是| Z["返回 result"]
@@ -5376,6 +5383,8 @@
     N --&gt; O["hit_pages × page_size"]
     O --&gt; P["写入 hit_markers&lt;br/&gt;prefix_key / tail_hashes / device_hit_len"]
     P --&gt; Q["更新 MatchResult.host_hit_length&lt;br/&gt;以及 SWA 命中长度"]</code></pre>
+</div>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant Q as Request
     participant S as Scheduler
@@ -5410,6 +5419,7 @@
     T--&gt;&gt;S: MatchResult with host_hit_length
     Note over W: hit marker stays in wrapper, keyed by rid
     S-&gt;&gt;S: write req.prefix_indices and req.host_hit_length</code></pre>
+</div>
 <p><code>match_prefix</code> 及其 <code>lookup</code> 调用由 <code>Scheduler</code> 为当前 <code>Request</code> 的前缀匹配路径触发。查询只产生命中边界和外部命中标记，本身不把数据加载到设备 KV pool。之后 Scheduler 从 waiting queue 调度 prefill 请求；<code>PrefillAdder.add_one_req</code> 在检查 token 等调度预算后，若 <code>req.needs_host_load_back()</code> 为真，就调用 <code>init_load_back</code> 恢复外部命中的 KV，并把该请求加入可运行 batch。</p>
 <p>查询结果是“从设备命中边界开始，尾部可恢复的页数集合”，不是 token 数，也不是单个最大命中数。<code>FULL/ALL_PAGES</code> 必须从首个缺页处截断；<code>SWA/TRAILING_PAGES</code> 只要求候选边界对应的尾部窗口完整，因此结果可能是稀疏集合。跨相关 rank 求交集后，<code>MatchResult.host_hit_length = hit_pages × page_size</code>；总可复用前缀长度为 <code>device_hit_len + host_hit_length</code>。</p>
 <h3 id="加载恢复">加载恢复</h3>
@@ -5446,6 +5456,7 @@
 </table>
 <p><code>match()</code> 按 <code>rid</code> 保存 <code>ExternalCacheHitMarker(prefix_key, tail_hashes, device_hit_len)</code>。admission 阶段的 <code>load_back(req)</code> 消费 marker、重新构造 LOAD transfer 并分配 GPU 槽位。Linker 的 <code>host_indices</code> 沿用 HiCache 字段名，在这条路径中用于定位已注册的物理 GPU buffer。<a href="https://github.com/ModelEngine-Group/unified-cache-management/issues/1512">Issue #1512 的字段与阶段说明</a></p>
 <h4 id="入队逐层就绪与完成回收">入队、逐层就绪与完成回收</h4>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TB
     A["UnifiedCacheLinkerWrapper.load_back(req)"] --&gt; B["取出 hit_marker&lt;br/&gt;device_hit_len / tail_hashes"]
     B --&gt;|不存在| Z["返回 empty_indices"]
@@ -5469,6 +5480,8 @@
     T --&gt; W["check_hicache_events()&lt;br/&gt;all_reduce MIN"]
     U --&gt; W
     W --&gt; X["drain_loads()：pop rid + dec_lock_ref"]</code></pre>
+</div>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant Q as Request
     participant S as Scheduler
@@ -5524,6 +5537,7 @@
     C-&gt;&gt;L: num_completed_loads() and pop_completed_load()
     C-&gt;&gt;C: drain_loads and release pending lock
     C--&gt;&gt;S: pending load locks released</code></pre>
+</div>
 <p><code>get_key_buffer/get_value_buffer</code> 不是 <code>ModelRunner.forward</code> 中统一调用的函数。实际顺序是 <code>ModelRunner.forward</code> 驱动模型逐层执行，模型层进入 self-attention，attention backend 准备本层 attention 输入，再调用 KV pool getter，最后把返回的 KV buffer 传给 attention kernel。以本地 <code>TorchNativeAttnBackend.forward_extend/forward_decode</code> 为例，getter 在 <code>_run_sdpa_forward_*</code> 前调用；<code>memory_pool.py</code> 中的 pool getter 随即调用 <code>LayerDoneCounter.wait_until(layer_id - start_layer)</code>，本层 KV 未恢复完成时就在这里等待。对其他 backend，具体封装函数名可能不同，但 hook 仍由按层 buffer getter 承载。可对照 <code>python/sglang/srt/layers/attention/torch_native_backend.py</code> 与 <code>python/sglang/srt/mem_cache/memory_pool.py</code>。</p>
 <p>Layerwise 的关键交互是：<code>Scheduler</code> 为本批待加载请求调用一次 <code>start_layer_wise_loading()</code>，并把 batch 交给 <code>Model Runner</code>；<code>UcmDirectLinker</code> 逐层恢复数据并更新 counter。第 <code>i</code> 层 attention 访问对应 buffer 时，如果该层尚未就绪，当前执行路径在 pool getter 内等待；与此同时 linker 可以继续准备后续层。<code>completed_loads</code> 仅通知 Scheduler 清理请求对应的节点锁；逐层可用性和加载异常通过 counter 传给 KV pool。当前 worker 等本层所有 Store、所有请求的 Task 完成后才提交下一层，没有跨层预取窗口。</p>
 <p><code>load()</code> 与 <code>start_layer_wise_loading()</code> 保持“两阶段”语义：前者只保存请求和传输描述，后者启动逐层恢复。设备槽位在 <code>cache.insert</code> 后已进入树状态，但必须由 pending lock 保持，直到所有必要 layer 完成并由 <code>drain_loads()</code> 释放。</p>
@@ -5531,6 +5545,7 @@
 <p>External Linker 的 <code>start_layer_wise_loading()</code> 是批次启动入口，其名称不强制 Store 逐层 I/O。若选择整批恢复，worker 可调用现有 adapter 的 <code>submit_load(page_transfers)</code> 提交本批所有 layer/page 的 shard，等待全部 Task 成功后，再对该批所有逻辑层调用 <code>complete(index, layer)</code>；失败则调用 <code>fail(index, error)</code>。模型首次访问需要恢复的 KV buffer 时会一直等待整批完成，因此失去逐层 load/compute overlap，但仍符合 linker 的调用路径和 counter 契约。此处的“整批”是完成与放行粒度，不要求底层 Store 只返回一个 Task。当前 <code>UcmDirectLinker</code> 尚未采用这种加载方式；写回本来就按 node 提交全部相关数据，等待成功后才确认该 node 的 offload。</p>
 <h3 id="缓存写回">缓存写回</h3>
 <p>Offload 不只发生在请求终止或 chunk prefill 暂停时。SGLang external linker 的 <code>BackupKV</code> 动作有两类入口：请求完成后缓存新生成的 KV，insert walk 可能为符合条件的节点产生 <code>BackupKV</code>；后续请求查询并命中尚未写回的节点时，match walk 会更新 hit count，达到 write-through threshold 后也可能产生 <code>BackupKV</code>。external linker 将该阈值设为 <code>1</code>，所以命中尚未写回的节点即可触发写回。注意，标记为 <code>chunked=True</code> 的 chunk insert 会跳过该 hit-count 触发逻辑。两类 <code>BackupKV</code> 最终都进入 <code>_apply_cache_action(BackupKV)</code>。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TB
     A["UnifiedRadixCache._apply_cache_action(BackupKV)"] --&gt; B["wrapper.offload_nodes(node_ids)"]
     B --&gt; C["tree_core.build_external_linker_offload_transfers(node_id)"]
@@ -5553,6 +5568,8 @@
     R --&gt; S
     Y["节点 split"] --&gt; X["replace_pending_offload_node()&lt;br/&gt;更新待发布 node 列表"]
     X --&gt; P</code></pre>
+</div>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant Q as Request
     participant S as Scheduler
@@ -5584,6 +5601,7 @@
     C-&gt;&gt;C: finish_external_linker_offload(node ids)
     C-&gt;&gt;C: dec_lock_ref
     C--&gt;&gt;S: cache node state updated</code></pre>
+</div>
 <p>写回只有在本次 external linker 的全部传输都成功后才可发布为可恢复缓存；失败时清除 pending 状态但保留 <code>external_cache_stored=False</code>。对 <code>rank_replicated</code> 的设备池，当前 linker 由 TP rank 0 执行实际写回，其他 rank 返回本地成功；Scheduler 在各相关 rank 的完成结果上做 <code>MIN</code> 归约，再确认节点状态。写回期间发生节点 split 时，必须先通过 <code>replace_pending_offload_node</code> 更新待确认节点列表。</p>
 <h2 id="external-linker-接入方案">External Linker 接入方案</h2>
 <p>各方案共用 <code>UnifiedCacheLinker</code> 的查询、加载和写回契约。Store v1 在创建时固定 <code>tensor_size_list</code>、<code>shard_size</code> 和 <code>block_size</code>。<code>load_data</code> 与 <code>dump_data</code> 接收可变数量的 block ID，每个 block 或 shard 的字节数固定。方案一是 v1 实现，方案二和三沿用固定 schema，方案四依赖 Store 接口扩展。</p>
@@ -5837,6 +5855,8 @@ shard_size = block_size = 279296 B  # 如后端要求对齐，增加尾部 paddi
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/viewer.js"></script>
+      
+        <script src="../../assets/diagram-viewer.js"></script>
       
     
   </body>

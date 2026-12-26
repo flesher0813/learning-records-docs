@@ -4891,6 +4891,7 @@
 </tbody>
 </table>
 <h3 id="类与持有关系">类与持有关系</h3>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>classDiagram
     UnifiedCacheLinker &lt;|.. UcmDirectLinker
     UnifiedCacheLinkerWrapper --&gt; UcmDirectLinker : invokes
@@ -4901,6 +4902,7 @@
     Runtime *-- StoreAssembler
     StoreAssembler --&gt; StoreScheduler
     StoreAssembler --&gt; StoreWorker</code></pre>
+</div>
 <p>每 rank 创建自己的 linker 和 Assembler。Load 和 Dump 各有准备线程，Worker 的提交、job ID 分配和 <code>get_finished()</code> 由同一个 I/O executor 处理。Put 与下沉收尾使用 control executor，Scheduler 侧原生调用受 <code>_scheduler_lock</code> 保护。Scheduler 调用与 Worker 调用可以重叠。</p>
 <h3 id="数据映射与示例">数据映射与示例</h3>
 <table>
@@ -5032,6 +5034,7 @@
 <h2 id="主要流程">主要流程</h2>
 <h3 id="初始化与注册">初始化与注册</h3>
 <p>SGLang 先创建 allocator 与 KV pools，通过动态 linker factory 构造 <code>UcmDirectLinker</code>。Linker 解析池和布局，以最大 section 对象字节数作为 Assembler 的 <code>block_size</code>，并默认将各 tier 的 <code>llm_role</code> 设为 <code>both</code>。Mamba 池也注册同一个 layer counter。多 rank 时通过各 cache group 检查同一 DP 副本内的 Linux boot ID。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant R as SGLang Cache Registry
     participant P as Allocator / KV Pools
@@ -5053,12 +5056,14 @@
     L--&gt;&gt;R: 返回已初始化的 linker
     R-&gt;&gt;R: init_cache_linker(linker)
     R-&gt;&gt;P: 注册 layer counter</code></pre>
+</div>
 <h3 id="前缀查询与请求路由">前缀查询与请求路由</h3>
 <ol>
 <li><code>lookup</code> 首次遇到 <code>rid</code> 时调用 <code>OnNewRequest</code>，登记相应的 page keys。checkpoint 插树前的 hook 也可建立请求与页的关联，使新生成页有可追踪的 Put 路由。</li>
 <li>按 section 查询候选页。连续前缀策略截到首个缺失页，尾窗策略检查每个候选边界之前的窗口是否完整。最终返回交集，由 SGLang 再归约。</li>
 <li>已注册请求继续在其 Store 路由上查询。当前每轮仍执行 Store Lookup，<code>prefetchable</code> 信号暂未接入调度。</li>
 </ol>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant S as SGLang Scheduler
     participant T as UnifiedRadixCache / Wrapper
@@ -5082,9 +5087,11 @@
         T-&gt;&gt;T: 跨 rank 归约并记录外部命中
     end
     T--&gt;&gt;S: 返回 MatchResult</code></pre>
+</div>
 <h3 id="加载恢复">加载恢复</h3>
 <p>每个请求的每个 section 独立打开 Get 窗口并校验 token keys。同一窗口可对应多层作业，后续层可在前层 I/O 仍在途时提交。某层所有相关作业成功后才发布该层就绪。部分提交失败时等待全部已受理作业退出，再关闭窗口并通知失败。</p>
 <p>默认等待 forward 事件。打开 <code>forward_event_to_store</code> 且可取得事件句柄时，linker 把句柄放入 <code>IoContext.prerequisite_handle</code>，实际执行依赖所选后端支持该事件约束。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant S as SGLang Wrapper
     participant L as UcmDirectLinker
@@ -5118,6 +5125,7 @@
         end
     end
     S-&gt;&gt;L: finish_layer_wise_loading(index)</code></pre>
+</div>
 <h3 id="节点写回与组级提交">节点写回与组级提交</h3>
 <ol>
 <li>SGLang 缓存树触发写回。复制型布局下，FA 完整页按 attention TP rank 的连续页区间分摊，窗口 section 由尾部 page key 稳定选出的单一 rank 整体写入。无页 rank 也按节点顺序确认。共享分片布局下，每 rank 提交本地片段及其全局偏移。</li>
@@ -5126,6 +5134,7 @@
 <li>节点按受理顺序发布。请求提前结束时，仍有在途 Put 的请求路由延迟关闭。reset 排空作业，并以失败结果撤销仍无组级 verdict 的 reservation。</li>
 </ol>
 <p>图中用单次提交和回收表示每组作业的生命周期。多个节点或请求的 Put 可以同时在途。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant T as SGLang Cache / Wrapper
     participant L as UcmDirectLinker
@@ -5159,9 +5168,11 @@
         L--&gt;&gt;T: 返回收尾后的结果
     end
     T-&gt;&gt;T: 更新节点状态并释放 pending lock</code></pre>
+</div>
 <h3 id="store-下沉与关闭">Store 下沉与关闭</h3>
 <p>节点 Put 收尾、Scheduler 查完成和前一批下沉回执均可唤醒下沉驱动。驱动每次最多维持一批 plans，使用 token 返回生成分支。已受理作业结束后归还 plan，提交被拒绝时也归还。执行失败单独记录，节点结果由其自身 Put 决定。节点成功表示其 Put 已收尾，持久化保证取决于后端契约。</p>
 <p>Get、Put 和 Store Offload 通过同一个完成流按 job ID 分发。轮询异常时 I/O executor 使用单 job <code>wait(job_id)</code> 排空。close 拒绝新操作并执行 reset，等待节点及独立下沉收尾后关闭 executors。下沉回执异常会让排空报错。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant L as UcmDirectLinker
     participant E as Control Executor
@@ -5188,6 +5199,7 @@
     end
     L-&gt;&gt;E: close() 排空剩余下沉批次
     E--&gt;&gt;L: 全部 plan 已回执，或返回排空错误</code></pre>
+</div>
 <h2 id="方案对比alternatives">方案对比（Alternatives）</h2>
 <table>
 <thead>
@@ -5390,6 +5402,8 @@ SWA → Slot 1 → [页 2][页 3] … [页 90][页 91]  共 90 页
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/viewer.js"></script>
+      
+        <script src="../../assets/diagram-viewer.js"></script>
       
     
   </body>

@@ -5323,6 +5323,7 @@
 <p>调用图按 UCM <code>70990b22</code> 的 <code>ucm/integration/vllm/v2/ucm_connector.py</code> 核对。兼容性和下文的 RFC 设计建议分别以各自证据为准。</p>
 <p>与 <a href="v1.html">v1 策略分发</a> 对照，v2 调度端将匹配、元数据生成和回报处理委托给 <code>connector_scheduler</code>。执行端绑定本步元数据后，再由 <code>connector_worker</code> 发起传输。只有存在层加载任务且已绑定元数据，<code>wait_for_layer_load()</code> 才进入 Worker 等待。<a href="../issues.html#connector-v2">当前实现问题</a></p>
 <h2 id="调用流程与数据位置">调用流程与数据位置</h2>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant S as vLLM Scheduler
     participant C as UCMConnector 调度端
@@ -5338,6 +5339,7 @@
     end
     W-&gt;&gt;U: save_kv_layer()
     W-&gt;&gt;U: wait_for_save()</code></pre>
+</div>
 <p>Scheduler 侧负责前缀匹配和批次元数据，Worker 侧通过 <code>register_kv_caches()</code> 建立本地 KV 视图，并在绑定元数据后提交加载或保存。<a href="../../vllm/scheduling.html">vLLM 调度与执行边界</a></p>
 <h2 id="失败处理与验收">失败处理与验收</h2>
 <p>记录加载失败的 block ID 和 Worker 完成状态。核对每个 group 的片段顺序、stride、可恢复范围及释放时机，再按下文矩阵分模型进行字节与输出对拍。对照 <a href="compatibility-matrix.html">兼容矩阵</a> 和 <a href="../store-v2-upgrade.html#2-设计约束">Store 完成契约</a>。</p>
@@ -5736,6 +5738,8 @@ BLHNC
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/viewer.js"></script>
+      
+        <script src="../../assets/diagram-viewer.js"></script>
       
     
   </body>

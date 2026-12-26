@@ -4762,6 +4762,7 @@
 <h2 id="适用版本">适用版本</h2>
 <p>以下为 UCM <code>70990b22</code> 的 <code>UnifiedCacheStore</code> V2 批量接口。SGLang 的 Host 回载按 <code>33c3d594c1</code> 核对。两处源码用于定位接口和职责，部署验收按具体组合记录。</p>
 <h2 id="调用流程与数据位置">调用流程与数据位置</h2>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant H as SGLang HybridCacheController
     participant U as UCM UnifiedCacheStore
@@ -4775,6 +4776,7 @@
     T-&gt;&gt;H: load() 排队 Host 回载
     T-&gt;&gt;H: start_loading() 启动传输
     Note over H,T: Device KV 随各层的就绪通知变为可读</code></pre>
+</div>
 <p><code>UnifiedCacheStore.batch_set_v2()</code> 走同一个 <code>batch_io_v2()</code> 入口，方向为 Host 写出，使用 <code>is_set=True</code>。<a href="../../sglang/hicache/index.html">SGLang Host 回载细节</a></p>
 <h2 id="多池寻址与写回">多池寻址与写回</h2>
 <p>在 <code>ucm/integration/sglang/ucm_connector.py</code> 中，<code>SglangUcmConnector.batch_io_v2()</code> 从 <code>_pool_key_info</code> 取预计算的池后缀和复制标志。普通池经 <code>_transfer_meta()</code> 取得 Host 页指针与大小，<code>_encode_keys()</code> 编码带后缀的 key，随后 <code>_pool_io()</code> 发起读写。扁平池单独走 <code>_batch_io_flattened_pool()</code>。</p>
@@ -4888,6 +4890,8 @@
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/viewer.js"></script>
+      
+        <script src="../../assets/diagram-viewer.js"></script>
       
     
   </body>

@@ -4741,6 +4741,7 @@
 <p><strong>v2 把读写拆成可独立结算的 Store 作业。</strong> 调度端记录获准写入的对象和需要保留的设备块，执行端按 job ID 回报结果。排查“写回为什么迟迟不结束”时，v1 Direct 先查挂起的任务，v2 还要查哪个 rank 缺少回执。</p>
 <p>以下对照 UCM <code>70990b22</code>，v1 以 Direct 为主，v2 以单个全注意力组为例。两者都通过 vLLM 的 Connector 回调进入。图中的调度端与执行端通过引擎传递元数据。</p>
 <h2 id="组件与职责">组件与职责</h2>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TD
     E["vLLM 回调"] --&gt; A["v1 · UCMConnector"]
     E --&gt; S["v2 · UCMConnectorScheduler"]
@@ -4750,6 +4751,7 @@
     S -.-&gt;|计划经引擎传递| W["UCMConnectorWorker"]
     W --&gt; D["StoreWorkerClient&lt;br/&gt;提交与等待"]
     W -.-&gt;|作业结果| S</code></pre>
+</div>
 <table>
 <thead>
 <tr>
@@ -4783,6 +4785,7 @@
 </table>
 <h2 id="读64-个-token-中哪些需要重算">读：64 个 token 中哪些需要重算</h2>
 <p>假设每块 8 个 token，每个 chunk 恰好一块，单请求、无 CP，已超过加载阈值，关闭预取。A、B 在设备，C、D 能从外部读取，E 至 H 缺失。前缀共 32 个 token，<strong>本次外部新增 16 个，剩余 32 个需要计算</strong>。以下按同一批次处理完整后缀。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant E as vLLM
     participant V as v1 Direct
@@ -4810,10 +4813,12 @@
         E-&gt;&gt;S: update_connector_output()
         S-&gt;&gt;T: 回执齐全后 finish_load()
     end</code></pre>
+</div>
 <p>v1 Direct 首次从设备边界查起。排队请求再次进入时，满足续查条件就从上次最后一个命中块复查。如果 D 已被淘汰且续查没有命中，回退到 C 重新查询。</p>
 <p>v2 若开启预取且 Store 接受了候选，调度端登记 prefetch_job_id，推迟该请求的执行。上图的按需读路径会多出一次预取结算。逐层读模式下，Worker 还会在 <code>wait_for_layer_load()</code> 等待相应层。</p>
 <h2 id="写为什么只提交-e-和-g">写：为什么只提交 E 和 G</h2>
 <p>假设本轮写回候选为 E、F、G、H。v2 Store 返回示例掩码 <code>[1,0,1,0]</code>。E 和 G 进入传输计划，共 16 个 token。F 和 H 被过滤，具体原因需查看后端的重复对象与容量判断。v1 对照路径沿自身计划提交，不套用这个掩码。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant E as vLLM
     participant V as v1 Direct
@@ -4835,6 +4840,7 @@
     E-&gt;&gt;S: update_connector_output()
     S-&gt;&gt;T: _complete_ready_jobs → finish_dump()
     S-&gt;&gt;S: _unpin_dump_blocks()</code></pre>
+</div>
 <p><strong>两个容易误判的回调。</strong> v1 的 UCMLayerWiseConnector 重写了 Direct 的逐层保存逻辑。v2 的 <code>use_layerwise</code> 控制读取，写入另看布局。block-first 布局跳过逐层保存回调，其他布局可以在层回调提交，最后由 <code>wait_for_save()</code> 补交遗漏层。读写计划都可在同一次构造元数据时生成。</p>
 <p>若 job 18 预期 rank 0、1 都回报，即使 rank 0 已结束，也要等 rank 1 的结果。若其中一个失败，调度端用失败状态关窗，并在 finally 中解除固定。只有写入成功才标记后续下沉工作。</p>
 <h2 id="源码与验证入口">源码与验证入口</h2>
@@ -4967,6 +4973,8 @@
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/viewer.js"></script>
+      
+        <script src="../../assets/diagram-viewer.js"></script>
       
     
   </body>

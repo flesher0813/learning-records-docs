@@ -4762,6 +4762,7 @@
 </tbody>
 </table>
 <h2 id="从查询到完成">从查询到完成</h2>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TD
     A["PosixStore"] --&gt; B["PrepareLoad() 直接通过"]
     B --&gt; C["Load() 交给 reactor，打开文件时检查存在性"]
@@ -4771,6 +4772,7 @@
     E --&gt; F
     F --&gt;|读| G["FinishLoad() 无共享读窗口需要回收"]
     F --&gt;|写| H["FinishDump() 委托 finalizer.Conclude()"]</code></pre>
+</div>
 <p>读取时，Lookup 到实际打开文件之间仍可能发生缺失。按 job ID 追踪 NotFound，并核对上层失败处理。写入时，输入 <code>[A, B, A]</code> 对应准入掩码 <code>[1, 1, 0]</code>，调用方应按掩码提交。</p>
 <h2 id="异步作业与文件发布">异步作业与文件发布</h2>
 <p><code>PosixReactor::Load()</code> 和 <code>Dump()</code> 进入 Submit。Validate 检查每个 ID 有对应载荷、同一作业内 ID 唯一、三组片段数组等长非空、指针有效且片段位于块内。ReactorLoop 消费提交，OpenLaneLoop 负责打开文件，作业结果由 GetFinished 或 Wait 取回。</p>
@@ -4879,6 +4881,8 @@
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../assets/viewer.js"></script>
+      
+        <script src="../assets/diagram-viewer.js"></script>
       
     
   </body>

@@ -4888,6 +4888,7 @@
 <h2 id="多-tp-通信">多 TP 通信</h2>
 <h3 id="load">Load</h3>
 <p>纯 TP 先归约活跃位和 Block ID 集合摘要。摘要不一致时才聚合完整 Block ID。owner 调用 <code>prepare_load</code> 后广播开窗结果。当前本地 wrapper 调用 <code>finish_layer_wise_loading</code>，UCM 归约本地读取结果，owner 调用 <code>finish_load</code>。全组读取成功时再广播关窗结果。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant S as SGLang wrapper
     participant O as UCM owner
@@ -4914,6 +4915,7 @@
             O-&gt;&gt;P: UCM · broadcast 关窗结果
         end
     end</code></pre>
+</div>
 <p>图中 wrapper 调用启动和完成接口，图内的 collective 均由 UCM 发起。</p>
 <table>
 <thead>
@@ -4949,6 +4951,7 @@
 <h3 id="dump">Dump</h3>
 <p>纯 TP 全复制路径由 owner 实际写回，其他 rank 返回成功占位，UCM 无额外 collective。共享分片在完成轮询中由 owner 批量开窗，广播批次标识、摘要和开窗结果。wrapper 归约可完成的 FIFO 前缀长度，UCM 对其中每个节点向 owner 归约写入成功位。owner 按组内成功结果提交或取消，wrapper 再归约最终发布结果。</p>
 <h4 id="纯-tp-全复制-dump">纯 TP 全复制 Dump</h4>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant S as SGLang wrapper（各 rank）
     participant O as UCM worker 0（owner）
@@ -4977,8 +4980,10 @@
             S-&gt;&gt;S: 按全组结果发布节点
         end
     end</code></pre>
+</div>
 <p>其他 rank 的占位结果参与 FIFO 完成计数和最终成功位归约，最终写回结果由 worker 0 决定。开窗失败时，worker 0 直接记录失败，跳过 D2H 和关窗。图中两次 collective 均由 SGLang wrapper 发起。</p>
 <h4 id="纯-tp-共享分片-dump">纯 TP 共享分片 Dump</h4>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant S as SGLang wrapper（各 rank）
     participant O as UCM owner
@@ -5005,6 +5010,7 @@
         S&lt;&lt;-&gt;&gt;S: SGLang wrapper · all_reduce MIN 归约最终成功位向量
         S-&gt;&gt;S: 按全组结果发布节点
     end</code></pre>
+</div>
 <table>
 <thead>
 <tr>
@@ -5154,6 +5160,8 @@
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/viewer.js"></script>
+      
+        <script src="../../assets/diagram-viewer.js"></script>
       
     
   </body>

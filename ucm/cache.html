@@ -4776,6 +4776,7 @@
 </table>
 <h2 id="内存组织与分配">内存组织与分配</h2>
 <p><code>cache_buffer.cc</code> 用哈希桶定位候选槽位，再核对槽位里的完整 BlockId。共享元数据中的 SlotEntry 记录对象身份、生命周期和通知状态。槽位被复用时，新的保留操作会更新轮次。定位时要同时检查对象身份和状态。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TD
     R["ReserveNew → AllocateSlot"] --&gt; F{"PopFree 成功？"}
     F --&gt;|是| A["登记新 key 和保留状态"]
@@ -4786,6 +4787,7 @@
     C --&gt;|是| E["删除旧桶映射，通知 OnReleased"]
     E --&gt; A
     C --&gt;|否| T["重新选取，最多尝试 8 次"]</code></pre>
+</div>
 <p>空闲槽和隔离队列都耗尽且没有替换策略时返回 NoSpace。策略目录包含 FIFO、LRU 和 Clock。策略负责选候选项，Buffer 在复用前重新核对状态。若候选连续失效，达到尝试上限后返回 Retry。</p>
 <h2 id="读写窗口怎样保护槽位">读写窗口怎样保护槽位</h2>
 <p><code>CacheScheduler::PrepareLoad()</code> 先记录本地缺失项，逐块调用 Buffer 的 PrepareLoad。已就绪对象被固定，缺失对象需要预留位置。下层开窗失败会回滚本批本地窗口。FinishLoad 根据 <code>lowerWindows_</code> 配对下层访问，再结算本地状态。</p>
@@ -4895,6 +4897,8 @@
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../assets/viewer.js"></script>
+      
+        <script src="../assets/diagram-viewer.js"></script>
       
     
   </body>

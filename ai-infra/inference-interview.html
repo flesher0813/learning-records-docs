@@ -5982,6 +5982,7 @@
 <p><a href="index.html">AI Infra 导读</a> · <a href="compute-and-communication.html">计算与通信原理</a> · <a href="review-checklist.html">复习清单</a></p>
 <p><a id="map"></a></p>
 <h2 id="0-先建立全景优化到底发生在哪一层">0. 先建立全景：优化到底发生在哪一层？</h2>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TD
     A[请求到达：tokenize / 排队 / 路由] --&gt; B[查前缀缓存：哪些输入已经算过]
     B --&gt; C[调度器：本轮选哪些请求与多少 token]
@@ -5992,6 +5993,7 @@
     G --&gt;|否| C
     G --&gt;|是| H[返回 / 释放引用 / 保留可复用缓存]
     E -.-&gt; I[底层优化：量化 / CUDA Graph / kernel / 多卡通信]</code></pre>
+</div>
 <p>面试回答可以统一使用：<strong>瓶颈是什么 → 用什么机制 → 怎么算收益 → 有什么代价 → 如何验证。</strong></p>
 <table>
 <thead>
@@ -6118,7 +6120,7 @@
 <h3 id="q05chunked-prefill-解决什么问题怎么实现">Q05：Chunked prefill 解决什么问题，怎么实现？</h3>
 <p><strong>短答：</strong> 把一个长 prompt 的 Prefill 分成多轮 token chunk，限制它在单轮占用的工作量，并与已有 Decode 交错或混合执行，缓解长 Prefill 对正在输出的请求造成的长时间停顿。</p>
 <p>假设每轮输入 token 预算为 8，A、B 各需 1 个 Decode token，C 的 prompt 有 18 个 token，暂无缓存命中：</p>
-<p><img alt="分块 Prefill 与已有 Decode 的混合批次" src="assets/inference-interview/chunked-prefill.png" /></p>
+<p><a href="assets/inference-interview/chunked-prefill.png"><img alt="分块 Prefill 与已有 Decode 的混合批次" src="assets/inference-interview/chunked-prefill.png" /></a></p>
 <table>
 <thead>
 <tr>
@@ -6158,6 +6160,7 @@
 </tbody>
 </table>
 <p>每个 chunk 的 KV 留到下一轮；第二块需要关注第一块的 KV，以及本块内符合因果关系的 token。<strong>不是把长文本切成互不相关的多个请求，也不是只在各块内部做 attention。</strong></p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart LR
     P[18 token Prompt] --&gt; C1[轮1：处理1至6]
     C1 --&gt; K1[保留前6个 KV]
@@ -6165,6 +6168,7 @@
     C2 --&gt; K2[保留前12个 KV]
     K2 --&gt; C3[轮3：处理13至18]
     C3 --&gt; O[Prefill 完成：首 token]</code></pre>
+</div>
 <p>图中省略 A/B 的 Decode；上表表明它们每轮都能推进。此例是调度机制示意，不是时间收益实测。<a href="https://arxiv.org/abs/2308.16369">SARATHI</a>、<a href="https://docs.vllm.ai/en/stable/configuration/optimization/">vLLM 优化指南</a></p>
 <h3 id="q06chunk-越小越好吗跟-continuous-batching-什么关系">Q06：Chunk 越小越好吗？跟 Continuous batching 什么关系？</h3>
 <p>不是。更小的 chunk 往往改善 Decode 的 ITL，但可能增加 Prefill 的调度/启动次数、历史 KV 访问和首 token 等待；更大的 chunk 有利于较大 GEMM 的效率，却可能拉长单轮耗时。调参目标应是满足 SLO 的吞吐，不是固定追求最大或最小 chunk。</p>
@@ -6266,7 +6270,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="统一参数下的 KV 有效负载对比" src="assets/inference-interview/kv-memory-comparison.png" /></p>
+<p><a href="assets/inference-interview/kv-memory-comparison.png"><img alt="统一参数下的 KV 有效负载对比" src="assets/inference-interview/kv-memory-comparison.png" /></a></p>
 <p><strong>MLA 易错点：</strong> <code>(rKV+dRoPE)</code> 已经是在统计“压缩后的共享 KV 信息 + 位置 key”，不能再无条件乘一个 K/V 的 2。若 dtype 不同，则两项分别乘字节数。具体机制见 <a href="https://arxiv.org/html/2412.19437v2">DeepSeek-V3 报告 §2.1.1</a>。</p>
 <h3 id="q10真实模型到底用多少-kv为什么不能只说7b8b">Q10：真实模型到底用多少 KV？为什么不能只说“7B/8B”？</h3>
 <p>以下根据官方配置自行计算：单请求，BF16 KV，完整模型所有主干层，8K=8192、32K=32768；不计 TP 复制、MTP、scale、padding、索引与临时 buffer。<strong>不是单 GPU 实测显存。</strong></p>
@@ -6328,12 +6332,14 @@
 <h2 id="4-pagedattentionflashattention-与-prefix-cache">4. PagedAttention、FlashAttention 与 Prefix Cache</h2>
 <h3 id="q13pagedattention-解决什么block-table-如何工作">Q13：PagedAttention 解决什么？block table 如何工作？</h3>
 <p><strong>短答：</strong> 将每条序列的逻辑 KV 切成固定 token 数的 block，用映射表指向可不连续的物理块，按需分配和回收，从而减少连续分配造成的外部碎片与提前预留浪费，并支持块级共享。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart LR
     A0[请求A：逻辑块0] --&gt; P7[物理块7：公共前缀]
     A1[请求A：逻辑块1] --&gt; P2[物理块2]
     A2[请求A：逻辑块2] --&gt; P9[物理块9：尾块]
     B0[请求B：逻辑块0] --&gt; P7
     B1[请求B：逻辑块1] --&gt; P4[物理块4]</code></pre>
+</div>
 <p>图中 A/B 共用物理块 7，其他映射互不连续。block table 让 attention kernel 找到逻辑位置对应的物理缓存。共享只读前缀可复用；对真正共享且需要写入的区域，应使用私有写槽或 copy-on-write 等正确性机制。</p>
 <p>追问：分页不等于没有碎片。block size 为 P 时，独占序列占用 <code>ceil(S/P)×P</code> 个槽位，末块最多浪费 P−1 个。P 太小会增大元数据和管理开销；太大则尾部浪费与缓存复用粒度变粗。<a href="https://arxiv.org/abs/2309.06180">PagedAttention 论文</a></p>
 <h3 id="q14flashattention-和-pagedattention-有什么区别">Q14：FlashAttention 和 PagedAttention 有什么区别？</h3>
@@ -6365,12 +6371,14 @@
 <div class="highlight"><pre><span></span><code>block_hash = hash(parent_hash, 本块 token IDs, extra keys)
 </code></pre></div>
 <p><code>parent_hash</code> 表示此前完整上下文；extra keys 用来区分 LoRA、多模态输入、隔离 salt 等。跨进程/外部缓存还必须约定模型版本、位置编码、dtype、layout 等兼容身份，不应假定这些都自动包含在同一个本地哈希字段里。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TD
     R[共同 system prompt] --&gt; D1[文档 A]
     R --&gt; D2[文档 B]
     D1 --&gt; Q1[问题 1：独有后缀]
     D1 --&gt; Q2[问题 2：独有后缀]
     D2 --&gt; Q3[问题 3：独有后缀]</code></pre>
+</div>
 <p>问题 1/2 可复用 system+文档 A；问题 3 只能复用 system。相同词句如果前面的 token 或位置不同，KV 通常不同；语义相似也不是精确 prefix hit。</p>
 <p>普通 full-block 缓存只复用完整块：P=16，公共前缀 45 token，通常命中 32 token，剩余 13 个前缀 token 和新后缀仍需计算。hybrid/checkpoint 等路径有额外规则，不把此结论推广到所有缓存类型。<a href="https://docs.vllm.ai/en/stable/design/prefix_caching/">vLLM prefix caching 设计</a></p>
 <h3 id="q16缓存如何回收命中后是否连-decode-都免了">Q16：缓存如何回收？命中后是否连 Decode 都免了？</h3>
@@ -6404,6 +6412,7 @@ while 预算和活跃容量允许:
 <p>官网调优指南将通常效果描述为 Decode 优先并利用剩余预算做 Prefill；源码层面却不是“两条绝对隔离的队列 + 永远所有 Decode 排在所有 Prefill 前”。running 中也可能有未完成的 Prefill chunk。回答时应区分简化策略与实际状态机。</p>
 <p>源码证据：<a href="https://github.com/vllm-project/vllm/blob/94848eda600a07c28675f5753a11b2c212c146ed/vllm/v1/core/sched/scheduler.py">固定 SHA 的 scheduler.py</a>，重点读 <code>schedule()</code>、<code>_update_after_schedule()</code>、<code>update_from_output()</code>。</p>
 <h3 id="q19一次调度的调用链关键参数和抢占行为是什么">Q19：一次调度的调用链、关键参数和抢占行为是什么？</h3>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TD
     A[EngineCore.step 等执行入口] --&gt; B[Scheduler.schedule]
     B --&gt; C[KVCacheManager：get_computed_blocks / allocate_slots]
@@ -6413,6 +6422,7 @@ while 预算和活跃容量允许:
     F --&gt; G[Scheduler.update_from_output]
     G --&gt; H[完成 / 继续 / 释放或延迟回收]
     H --&gt; B</code></pre>
+</div>
 <p>这是概念调用链；异步调度可重叠不同轮次，执行和结果处理不一定是单线程严格串行。</p>
 <table>
 <thead>
@@ -6461,6 +6471,7 @@ while 预算和活跃容量允许:
 <h3 id="q21speculative-decoding-是什么解决哪个瓶颈">Q21：Speculative decoding 是什么，解决哪个瓶颈？</h3>
 <p><strong>短答：</strong> 先用较便宜的方式提出多个候选 token，再让目标模型批量验证；尽量一次目标模型执行提交多个正确 token，减少昂贵目标模型的串行解码轮数。</p>
 <p>候选来源可以是独立 draft model、模型自带的 MTP 模块、其他预测头或规则/查找方式。给定候选后，各位置的条件分布能在因果 mask 下通过一次多位置 forward 计算；但候选本身未必一次并行生成。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TD
     A[已接受前缀] --&gt; B[便宜的提案器：提出多个候选]
     B --&gt; C[目标模型：批量计算验证分布]
@@ -6470,6 +6481,7 @@ while 预算和活跃容量允许:
     E --&gt; G[丢弃未接受后缀 / 修正 KV 与计数]
     F --&gt; G
     G --&gt; A</code></pre>
+</div>
 <p>贪心示例：候选是“我 / 喜欢 / 吃 / 苹果”，目标模型在前两个位置同意，但第三个位置应为“看”。本轮只能接受“我 / 喜欢”并接上纠正的“看”，不能跳过第三个候选再接受第四个。<a href="https://arxiv.org/abs/2211.17192">投机解码原论文</a></p>
 <h3 id="q22mtp-是什么与投机解码到底有什么区别">Q22：MTP 是什么？与投机解码到底有什么区别？</h3>
 <p><strong>短答：</strong> MTP（Multi-Token Prediction，多 token 预测）描述模型预测多个未来位置的训练目标/结构能力；投机解码描述“提出候选、目标验证、接受/拒绝”的运行时算法。MTP 可以充当投机解码的提案器，二者不是互斥方案。</p>
@@ -6743,6 +6755,7 @@ AllReduce：每 rank 发送 2(p−1)/p × D，接收量相同
 <h2 id="9-系统设计pdhicachecuda-与正确性">9. 系统设计：PD、HiCache、CUDA 与正确性</h2>
 <h3 id="q35prefilldecode-分离解决什么为什么不是免费提速">Q35：Prefill/Decode 分离解决什么？为什么不是免费提速？</h3>
 <p>将 Prefill 与 Decode 放在不同实例/资源池，减少阶段干扰并分别调配算力。代价是 Prefill 结束后需要把 KV 与必要元数据交给 Decode，还涉及路由、队列、网络和失败恢复。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart LR
     U[用户请求] --&gt; R[路由与队列]
     R --&gt; P[Prefill 实例]
@@ -6750,6 +6763,7 @@ AllReduce：每 rank 发送 2(p−1)/p × D，接收量相同
     D --&gt; O[持续输出]
     S[共享 KV 存储] -.-&gt; P
     D -.-&gt;|可选异步保存| S</code></pre>
+</div>
 <p>传输时间下界为 <code>KV bytes / 有效带宽</code>。例如 1 GiB 缓存、25 GiB/s 有效带宽，仅搬运约 40 ms，另加握手、排队、布局转换与同步。可利用缓存命中、分层流式与计算重叠减少关键路径，但低延迟小请求未必赚得回来。<a href="https://docs.vllm.ai/en/stable/features/disagg_prefill/">vLLM PD 设计</a></p>
 <h3 id="q36hicache-外部-kv-缓存和-gpu-prefix-cache-有什么区别">Q36：HiCache / 外部 KV 缓存和 GPU prefix cache 有什么区别？</h3>
 <p>GPU prefix cache 在设备中直接复用 KV；HiCache 将复用扩展到设备显存、主机内存和外部存储层，用更多容量提高潜在命中率，但引入搬运成本。按所核验的 SGLang 文档，L1/L2 属于实例私有，跨实例共享依赖外部存储层与一致 namespace，不是“两实例在同一台机器就自动共享 CPU KV”。<a href="https://docs.sglang.io/docs/advanced_features/hicache_best_practices">HiCache 官方指南</a></p>
@@ -7042,6 +7056,8 @@ AllReduce：每 rank 发送 2(p−1)/p × D，接收量相同
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../assets/viewer.js"></script>
+      
+        <script src="../assets/diagram-viewer.js"></script>
       
     
   </body>

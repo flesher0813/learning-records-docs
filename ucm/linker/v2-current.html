@@ -5385,7 +5385,7 @@
 <p><a href="../history/linker-v1.html">Linker v1</a> 为兼容的 pool 建立 Store bundle，以固定 shard schema 提交读写。Store v2 按 section 和逻辑页组织对象，worker 通过对象内的字节偏移访问本层、本 rank 的片段。这样，FA、SWA 和 Mamba 可以各自采用匹配的布局，共享分片的多个 TP rank 也可以读写同一个对象。</p>
 <p>读写的完成条件见<a href="#io-boundaries">加载、写回与下沉</a>。</p>
 <h2 id="概要overview">概要（Overview）</h2>
-<p><img alt="Linker 与 Store 的组件职责" src="store-architecture.svg" /></p>
+<p><a href="store-architecture.svg"><img alt="Linker 与 Store 的组件职责" src="store-architecture.svg" /></a></p>
 <p>图中箭头表示请求或描述信息的传递。组内 rank 0 负责窗口控制，每个 rank 的 Worker 执行本地传输。</p>
 <table>
 <thead>
@@ -5418,6 +5418,7 @@
 </tbody>
 </table>
 <h3 id="类与持有关系">类与持有关系</h3>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>classDiagram
     UnifiedCacheLinker &lt;|-- UcmDirectLinker
     UcmDirectLinker *-- DeviceLayout
@@ -5427,6 +5428,7 @@
     UcmStoreAdapter *-- SchedulerOwner : group rank 0
     UcmStoreAdapter *-- StoreWorker : every rank
     SchedulerOwner *-- StoreScheduler</code></pre>
+</div>
 <h3 id="执行器与并发边界">执行器与并发边界</h3>
 <table>
 <thead>
@@ -5581,11 +5583,12 @@
 </tbody>
 </table>
 <h2 id="主要流程">主要流程</h2>
-<p><img alt="加载和写回的完成边界" src="store-flow.svg" /></p>
+<p><a href="store-flow.svg"><img alt="加载和写回的完成边界" src="store-flow.svg" /></a></p>
 <p>排查首 token 等待时先区分前缀命中、读窗口准备和本层就绪。排查重启后能否复用时，继续检查下沉回执和稳定文件发布。</p>
 <h3 id="初始化与注册">初始化与注册</h3>
 <p>Linker 从 SGLang pool assembler 解析设备池，以最大 section 对象大小作为 Store <code>block_size</code>。Mamba 池也注册同一个层计数器。<code>unique_id</code> 是布局指纹、DP rank、attention-DP rank、复制池的 Cache group 大小（分片池此项为 1）、PP rank/size、attention-CP rank/size 和各 section 字节数序列化后取 SHA-256 的前 32 个十六进制字符。布局指纹包含模型路径、页大小和各 section 的物理布局。<code>unique_id</code> 决定主机上的 Cache 共享域。Posix 的文件名由 section 指纹和逻辑页 key 生成的 Block ID 决定。</p>
 <p>Cache group 优先取 attention TP group。各 rank 先创建自己的 Worker，由 Worker 创建或挂接共享 Cache。组内 rank 0 在<strong>本地 Worker</strong> 就绪后直接挂接 Scheduler。Store 创建过程没有 PyTorch collective。原生初始化异常直接交给 SGLang，标准启动器负责处理失败的子进程。共享 Cache group 要求组内 rank 位于同一主机。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant O as  rank 0
     participant P as 其他 rank
@@ -5602,6 +5605,7 @@
         Note over O,P: 原始异常交给本地 SGLang 进程
         E-&gt;&gt;E: 处理子进程失败并清理
     end</code></pre>
+</div>
 <p>共享分片布局的元数据交换发生在 Store 创建之前，用于计算共同 Block ID 和各 rank 的片段偏移。 Store 创建（<code>unified-cache-management/ucm/integration/sglang/v2/ucm_direct_store_adapter.py</code>） · SGLang 启动错误处理（<code>sglang/python/sglang/srt/managers/scheduler.py</code>）</p>
 <h3 id="lookup-与断点续查">Lookup 与断点续查</h3>
 <ol>
@@ -5611,6 +5615,7 @@
 <li>对所有 section 的结果取交集。进度字典最多保留 128 条成功命中记录，<code>load(rid, ...)</code> 清除该请求的记录，<code>reset()</code> 清空全部记录。原生 lookup 同时返回的 <code>prefetchable</code> 当前未接入 SGLang 调度。</li>
 </ol>
 <p>下图中的 <code>N</code> 是各 rank 本次输入的 FA 页数，<code>m</code> 是上次共同命中的最大页边界。各 section 只查到当前最大的候选边界 <code>end</code>，前面的 section 已经排除的边界无需再查。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant T as SGLang Wrapper
     participant R as TP 组内 rank 0
@@ -5652,11 +5657,13 @@
         P--&gt;&gt;T: 返回所有候选边界 1 到 N，无可查页时返回空列表
     end
     T-&gt;&gt;T: 对各 rank 返回的边界集合取交集</code></pre>
+</div>
 <p>例如上次共同命中 4 页，这次要查到第 6 页，rank 0 先查第 4 到第 6 页。若第 4 页仍在、第 5 页缺失，本 section 仍只支持前 4 页。若第 4 页已缺失，rank 0 重新查询第 1 到第 6 页。Store 调用抛出的异常会向上传播。</p>
 <p>续查沿用 v1 的假设：上次边界之前的页仍存在。如果 GC 只淘汰更早的页、边界页还在，lookup 可能高估可恢复前缀，之后的读取可能失败。</p>
 <p>只有查询 Store 的 owner 记录 <code>[CacheLookup]</code>。每次实际探测有命中时打印请求 ID、section、探测方法、命中 Block ID 和 <code>hit_from_lower</code>。在 <code>Cache|Posix</code> 中，这个标记只表示本次探测报告了下层命中，不能逐块定位来源。请求汇总另报最大可恢复页数、续查起点及回退重查的 section 数。日志使用已有 Store 返回值，不增加探测，也没有获取 Posix 实际文件路径的接口。默认稳定文件名规则为 <code>&lt;storage_backends&gt;/&lt;BlockId 前 3 个十六进制字符&gt;/&lt;32 位 BlockId&gt;</code>，目录前缀长度可由 <code>posix_shard_bytes</code> 改变。CPU Cache 使用匿名 memfd，所有相关进程退出后，完整重启会创建新的共享内存。</p>
 <h3 id="linker-v2-读窗口调用链">Linker v2 读窗口调用链</h3>
 <p>本节按 UCM <code>70990b22</code> 的 <code>ucm/integration/sglang/v2/</code> 核对。<code>UcmDirectLinker</code> 通过 <code>UcmStoreAdapter</code> 开窗并提交逐层任务。与 <a href="v1.html">v1</a> 相比，设备预取入口仍抛出 NotImplementedError。<a href="../cache.html">Store 预取</a> 和 <a href="../issues.html#linker-v2">设备预取问题</a> 分别跟踪。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant S as SGLang UnifiedCacheLinkerWrapper
     participant L as UcmDirectLinker
@@ -5690,9 +5697,11 @@
         L-&gt;&gt;A: finish_load()（owner 汇总后关窗）
         A-&gt;&gt;Q: finish_load()
     end</code></pre>
+</div>
 <p>开窗、关窗的多 rank 同步见下一节。写入完成与后台下沉见 <a href="#节点写回与组级提交">节点写回</a> 和 <a href="#cache-下沉与关闭">Cache 下沉与关闭</a>。上游调用方见 <a href="../../sglang/linker.html">SGLang Linker 流程</a>。</p>
 <h3 id="逐层加载与读窗口">逐层加载与读窗口</h3>
 <p>组内 rank 0 是 owner。多 Worker 组依赖各 rank 按相同顺序登记相同逻辑页。owner 从本地队列提取并去重 Block ID，直接调用 Scheduler。各 rank 的设备地址和分片偏移可以不同。开窗前没有 Key 摘要归约，也不收集 Key 并集。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant S as SGLang wrapper（各 rank）
     participant O as UCM owner
@@ -5733,6 +5742,7 @@
     opt 需要结算的请求
         S-&gt;&gt;S: wrapper finish_loads 对请求成功位向量 all_reduce(MIN)
     end</code></pre>
+</div>
 <ul>
 <li><strong>单 Worker 组</strong>在 <code>load()</code> 内开窗，取消时用 <code>finish_load(false)</code> 释放。无需 UCM 广播或归约。</li>
 <li><strong>多 Worker 组</strong>每次进入逐层加载入口都广播一次。空批也要同步，空批状态不一致会报错。已开窗批次有 rank 读取失败时，owner 用失败状态关窗。关窗异常由 owner 返回失败，wrapper 的最终归约让全组看到失败，无需再广播。失败请求不插入缓存树，当前走中止路径（503）。</li>
@@ -5741,6 +5751,7 @@
 <h3 id="节点写回与组级提交">节点写回与组级提交</h3>
 <p>以下流程适用于非 PP。<code>offload()</code> 对应设备写入 Host Cache。Store 继续下沉到 Posix 的流程见下一节。是否需要组级提交取决于布局中是否有共享分片，或是否存在多 rank attention CP 组。</p>
 <h4 id="全复制-dump无多-rank-cp">全复制 Dump（无多 rank CP）</h4>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant S as SGLang wrapper（各 rank）
     participant O as UCM Worker 0
@@ -5764,8 +5775,10 @@
             S-&gt;&gt;S: wrapper ② all_reduce(MIN) 归约 N 个成功位
         end
     end</code></pre>
+</div>
 <p>其他 rank 的占位不会提前发布节点。第一步受 Worker 0 的实际完成进度限制，第二步传播 Worker 0 的开窗、写入或关窗失败。单 Worker 组省略其他 rank 的操作。</p>
 <h4 id="共享分片或多-rank-cp-的-dump">共享分片或多 rank CP 的 Dump</h4>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant S as SGLang wrapper（各 rank）
     participant O as UCM 组内 owner
@@ -5796,6 +5809,7 @@
     opt N 大于 0
         S-&gt;&gt;S: wrapper ② all_reduce(MIN) 一次归约 N 个成功位
     end</code></pre>
+</div>
 <p>多 Worker 组在首次轮询新计划时合并广播，后续等待不重复开窗。单 Worker 组本地开窗，若存在多 rank CP，仍需在 CP 组同步写入结果。计划数量不同会报错，计划标识或摘要不匹配、开窗异常均按失败处理。掩码全空时没有窗口需要关闭。已开窗时任一分片失败都要以失败状态关窗。owner 的关窗失败通过 wrapper 第二步传播。</p>
 <h4 id="通信次数与空轮询">通信次数与空轮询</h4>
 <p>按每个参与 rank 的集合通信调用计数。<code>W</code> 是每组 Worker 数，<code>C</code> 是 attention CP 大小。<code>B</code> 表示本轮是否有新计划要广播（有为 1，否则为 0），<code>N</code> 是本轮共同完成并弹出的节点数。</p>
@@ -5850,6 +5864,7 @@
 <p>UCM Linker（<code>unified-cache-management/ucm/integration/sglang/v2/ucm_direct_linker.py</code>） · SGLang wrapper（<code>sglang/python/sglang/srt/mem_cache/unified_cache/unified_cache_linker.py</code>） · 归约与轮询入口（<code>sglang/python/sglang/srt/mem_cache/unified_radix_cache.py</code>）</p>
 <h3 id="cache-下沉与关闭">Cache 下沉与关闭</h3>
 <p>下沉把 UCM 主机内存 Cache 中的 KV block 写入 <code>storage_backends</code> 指定的 Posix 目录。<code>finish_dump</code> 成功时，原生 Scheduler 登记待下沉的 Block ID。SGLang wrapper 提交节点结果后会清除自己的 <code>pending_offloads</code>，而 UCM owner 通过独立的待处理标记和 drain Future 继续驱动 Store 下沉。最后一个节点解锁后，即使 wrapper 停止写回轮询，成功回执也会触发下一批，直到 <code>prepare_offload</code> 返回空。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant T as SGLang Wrapper
     participant I as owner 的 Adapter I/O executor
@@ -5873,6 +5888,7 @@
             I-&gt;&gt;I: 完成本轮 drain Future
         end
     end</code></pre>
+</div>
 <ul>
 <li><strong>I/O 失败</strong>。owner 调用 <code>finish_offload(false)</code> 释放本批窗口，原生 pipeline 将对象重新登记到待下沉集合。是否立即再试取决于期间有没有新的下沉触发。关闭过程中遇到失败回执会结束本轮排空。</li>
 <li><strong>回执调用异常</strong>。UCM 保存异常并终止 drain。后续 <code>reset/close</code> 报告异常，避免把仍可能持有的窗口当作已释放。</li>
@@ -6275,6 +6291,8 @@ python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'from u
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/viewer.js"></script>
+      
+        <script src="../../assets/diagram-viewer.js"></script>
       
     
   </body>

@@ -4744,6 +4744,7 @@
 </table>
 <p>查询后对象仍可能被淘汰。读取前调用 PrepareLoad，成功后再交给执行端。</p>
 <h2 id="一次读和一次写">一次读和一次写</h2>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant A as 调用方
     participant S as ProxyScheduler
@@ -4760,6 +4761,7 @@
     A-&gt;&gt;W: GetFinished()
     W--&gt;&gt;A: 收到 18 的结果
     A-&gt;&gt;S: FinishDump([D], success)</code></pre>
+</div>
 <p>写掩码和输入逐项对应。示例只给 D 开窗，E 被过滤。若整批掩码为零，跳过数据提交。图中轮询省略了暂时没有完成结果的轮次。</p>
 <h2 id="部分提交失败">部分提交失败</h2>
 <p>假设一个窗口要提交作业 21、22，21 已受理，22 提交时报错。记录 21 的完成状态，等待其停止访问缓冲区，再按失败结算已开的窗口。Prepare 本身失败时由后端回滚已取得的资源。将窗口状态、作业回执和对象可见性分开记录，才能定位失败发生在哪一步。</p>
@@ -4865,6 +4867,8 @@
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../assets/viewer.js"></script>
+      
+        <script src="../assets/diagram-viewer.js"></script>
       
     
   </body>

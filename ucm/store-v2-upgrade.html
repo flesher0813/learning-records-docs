@@ -4805,6 +4805,7 @@
 <p>Store v2 按 BlockId 存取数据。调用方提供对象标识、传输地址和长度。Store 决定对象在哪一层、能否读写，以及何时可以释放它占用的资源。以下七章按 UCM <code>70990b22</code> 的 <code>ucm/v2/</code> 核对。</p>
 <h2 id="store-v2-的运行路径">Store v2 的运行路径</h2>
 <p>以 <code>Cache|Posix</code> 为例。调用方只访问首层。Cache 检查本地槽位，必要时请求 Posix 访问文件。单独配置 Posix 时，首层直接是 Posix。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TD
     A["Assembler 持有 Pipeline"] --&gt; S["ProxyScheduler&lt;br/&gt;查询、准入、收尾"]
     A --&gt; W["ProxyWorker&lt;br/&gt;传输、完成回收"]
@@ -4814,6 +4815,7 @@
     CW --&gt;|数据读写| B
     CS --&gt;|下层查询与准入| P["PosixStore"]
     CW --&gt;|下层 I/O| P</code></pre>
+</div>
 <p>图中展示逻辑职责。每个 Assembler 对应一条本进程的管线，部署可以分别创建调度角色与执行角色实例。Scheduler 在这里管理存储对象的访问窗口。Worker 按作业 ID 搬运字节并报告结果。</p>
 <table>
 <thead>
@@ -5086,6 +5088,8 @@
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../assets/viewer.js"></script>
+      
+        <script src="../assets/diagram-viewer.js"></script>
       
     
   </body>

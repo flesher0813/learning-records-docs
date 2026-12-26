@@ -4717,6 +4717,7 @@
 <p>在 <code>Cache|Posix</code> 中，Cache 是首层。预取把下层对象提前搬入 Cache，下沉把 Cache 中的对象写给下层。两种迁移都需先取得允许操作的对象集合，再由 Worker 提交作业。</p>
 <h2 id="预取从文件到内存">预取：从文件到内存</h2>
 <p>假设候选为 A、B、B、C，A 已在 Cache，预取预算只剩一个名额，可申请槽位充足。调度器排除 A、合并重复的 B，最终只接纳 B。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant P as ProxyScheduler
     participant C as CacheScheduler
@@ -4730,8 +4731,10 @@
     W-&gt;&gt;F: 读取 B 到 Cache
     P-&gt;&gt;C: FinishPrefetch(B, success)
     C-&gt;&gt;F: FinishLoad(B, success)</code></pre>
+</div>
 <p><code>CacheScheduler::PreparePrefetch()</code> 同时受预取窗口预算和 ClaimableHeadroom 限制。没有下层时返回空集合。FinishPrefetch 移除在途记录后复用 FinishLoad。调用方可以重查命中范围，判断还有哪些对象需要加载。</p>
 <h2 id="下沉从内存到文件">下沉：从内存到文件</h2>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant A as 调用方
     participant P as ProxyScheduler
@@ -4750,6 +4753,7 @@
     A-&gt;&gt;P: FinishOffload(keys, success)
     P-&gt;&gt;C: FinishOffload(keys, success)
     C-&gt;&gt;F: FinishDump(keys, success)</code></pre>
+</div>
 <p><code>ProxyScheduler::FinishDump()</code> 在写入成功且首层支持下沉时收集候选。PrepareOffload 成功返回计划后清空本次候选集。CacheScheduler 过滤重复、已被淘汰或已有下沉窗口的对象，立即释放下层拒绝的对象。FinishOffload 收到失败时，ProxyScheduler 把失败对象重新放回候选集，下一次调度才有机会重试。</p>
 <h2 id="怎样验证下沉">怎样验证下沉</h2>
 <p>以 B 为例，记录四个时点。先检查 Cache 写入成功，再检查 Offload 作业结果，然后从下层独立查询 B，最后清空上层并重启读回，逐字节对照原始数据。若作业成功但文件暂时查不到，检查 <a href="posix.html">Posix 的异步发布</a> 和停止时的待处理队列。</p>
@@ -4855,6 +4859,8 @@
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../assets/viewer.js"></script>
+      
+        <script src="../assets/diagram-viewer.js"></script>
       
     
   </body>
