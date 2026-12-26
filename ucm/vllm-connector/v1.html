@@ -1845,7 +1845,7 @@
   <span class="md-ellipsis">
     
   
-    架构与读写流程
+    引擎接入对比
   
 
     
@@ -1941,7 +1941,7 @@
   <span class="md-ellipsis">
     
   
-    Connector
+    vLLM Connector
   
 
     
@@ -1957,7 +1957,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Connector
+    vLLM Connector
   
 
           </label>
@@ -2110,7 +2110,7 @@
   <span class="md-ellipsis">
     
   
-    HiCache
+    SGLang HiCache
   
 
     
@@ -2152,7 +2152,7 @@
   <span class="md-ellipsis">
     
   
-    Linker
+    SGLang Linker
   
 
     
@@ -2168,7 +2168,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Linker
+    SGLang Linker
   
 
           </label>
@@ -4638,6 +4638,7 @@
 
 
 <h1 id="connector-v1-策略与传输">Connector v1 · 策略与传输</h1>
+<p><strong>vLLM Connector v1</strong> · <a href="../linker/index.html#vllm">实现对比与取舍</a> · <a href="../issues.html#connector-v1">本实现的验收状态</a></p>
 <p>UCM <code>70990b22</code> 的 <code>ucm/integration/vllm/ucm_connector.py</code> 在同一模块实现入口和多种传输策略。v1 和 <a href="index.html">v2</a> 都继承 vLLM 的 <code>KVConnectorBase_V1</code>。区分 UCM 版本要看加载的模块路径。</p>
 <h2 id="从命中到写回">从命中到写回</h2>
 <pre class="mermaid"><code>flowchart TD
@@ -4711,7 +4712,7 @@
       <nav class="md-footer__inner md-grid" aria-label="页脚" >
         
           
-          <a href="../linker/index.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 架构与读写流程">
+          <a href="../linker/index.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 引擎接入对比">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -4721,7 +4722,7 @@
                 上一页
               </span>
               <div class="md-ellipsis">
-                架构与读写流程
+                引擎接入对比
               </div>
             </div>
           </a>

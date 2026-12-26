@@ -1845,7 +1845,7 @@
   <span class="md-ellipsis">
     
   
-    架构与读写流程
+    引擎接入对比
   
 
     
@@ -1937,7 +1937,7 @@
   <span class="md-ellipsis">
     
   
-    Connector
+    vLLM Connector
   
 
     
@@ -1953,7 +1953,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Connector
+    vLLM Connector
   
 
           </label>
@@ -2037,7 +2037,7 @@
   <span class="md-ellipsis">
     
   
-    HiCache
+    SGLang HiCache
   
 
     
@@ -2079,7 +2079,7 @@
   <span class="md-ellipsis">
     
   
-    Linker
+    SGLang Linker
   
 
     
@@ -2095,7 +2095,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Linker
+    SGLang Linker
   
 
           </label>
@@ -5125,7 +5125,8 @@
 
 <h1 id="ucm-hicache-与-sglang-pipeline-parallelism-支持分析">UCM HiCache 与 SGLang Pipeline Parallelism 支持分析</h1>
 <blockquote>
-<p><strong>版本评估</strong> · 以 2026-10-17 的支持矩阵为准，改造建议单列。 <a href="optimization.html">单阶段性能记录</a></p>
+<p><strong>当前进展</strong> · UCM <code>70990b22</code> 已按 PP stage 隔离存储目录，跨阶段读回仍待验证。<a href="../issues.html#hicache">查看当前实现问题</a></p>
+<p><strong>历史版本评估</strong> · 以 2026-10-17 的支持矩阵为准，改造建议单列。 <a href="optimization.html">单阶段性能记录</a></p>
 <p>核对日期：2026-10-17<br />
 UCM 仓库：<code>unified-cache-management</code>，分支 <code>develop_simple_products</code>，HEAD <code>2ddf1335</code>  对照版本：SGLang 主线源码，重点核对 HiCache storage config、cache controller 和原生文件后端。</p>
 </blockquote>

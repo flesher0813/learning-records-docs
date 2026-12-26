@@ -25,7 +25,7 @@
     
     
       
-        <title>架构与读写流程 - Learning Records</title>
+        <title>引擎接入对比 - Learning Records</title>
       
     
     
@@ -104,7 +104,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              架构与读写流程
+              引擎接入对比
             
           </span>
         </div>
@@ -1854,7 +1854,7 @@
   <span class="md-ellipsis">
     
   
-    架构与读写流程
+    引擎接入对比
   
 
     
@@ -1872,7 +1872,7 @@
   <span class="md-ellipsis">
     
   
-    架构与读写流程
+    引擎接入对比
   
 
     
@@ -1896,6 +1896,28 @@
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#vllm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vLLM · Connector v1 与 v2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sglang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SGLang · HiCache 与 Linker
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#架构与读写流程" class="md-nav__link">
@@ -2006,7 +2028,7 @@
   <span class="md-ellipsis">
     
   
-    Connector
+    vLLM Connector
   
 
     
@@ -2022,7 +2044,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Connector
+    vLLM Connector
   
 
           </label>
@@ -2106,7 +2128,7 @@
   <span class="md-ellipsis">
     
   
-    HiCache
+    SGLang HiCache
   
 
     
@@ -2148,7 +2170,7 @@
   <span class="md-ellipsis">
     
   
-    Linker
+    SGLang Linker
   
 
     
@@ -2164,7 +2186,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Linker
+    SGLang Linker
   
 
           </label>
@@ -4595,6 +4617,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#vllm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vLLM · Connector v1 与 v2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sglang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SGLang · HiCache 与 Linker
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#架构与读写流程" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4633,9 +4677,69 @@
 
 
 
-<h1 id="external-linker">External Linker</h1>
-<p><a href="../issues.html">当前实现问题</a> · <a href="../vllm-connector/v1.html">Connector v1</a> · <a href="v1.html">Linker v1</a></p>
-<p><a href="metrics.html">指标采集与导出</a> · <a href="v2-block-size-alternatives.html">FA 与 SWA 槽位放大方案</a></p>
+<h1 id="external-linker">引擎接入对比</h1>
+<p>同一需求在两套引擎里有不同入口。以下按 UCM <code>70990b22</code> 的调用路径比较能力与代价。性能取决于模型、拓扑和后端，下表按功能选型。</p>
+<h2 id="vllm">vLLM · Connector v1 与 v2</h2>
+<table>
+<thead>
+<tr>
+<th>比较项</th>
+<th><a href="../vllm-connector/v1.html">Connector v1</a></th>
+<th><a href="../vllm-connector/index.html">Connector v2</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>适用场景</td>
+<td>已经使用 Direct、LayerWise 或 CP 策略，需沿现有模型布局定位问题</td>
+<td>要接入 Store v2，跟踪预取、分片和读写窗口</td>
+</tr>
+<tr>
+<td>优势</td>
+<td>可按策略选择整批或逐层搬运，加载失败跳写已有 CPU 回归</td>
+<td>Scheduler 管理准入，Worker 回报作业结果，可单独追踪请求失败与预取</td>
+</tr>
+<tr>
+<td>代价</td>
+<td>不同策略各有地址生成和释放逻辑，同一修复需跨策略回归</td>
+<td>需要维护跨步元数据、窗口配对和失败回报，部分失败后须验证健康请求仍可写回</td>
+</tr>
+<tr>
+<td>排查入口</td>
+<td><a href="../issues.html#connector-v1">失败后是否释放 HBM</a></td>
+<td><a href="../issues.html#connector-v2">失败范围与分片回收</a></td>
+</tr>
+</tbody>
+</table>
+<p>两个入口都可以继承 <code>KVConnectorBase_V1</code>。看实际加载的模块，<code>ucm.integration.vllm.ucm_connector</code> 对应 v1，<code>ucm.integration.vllm.v2.ucm_connector</code> 对应 v2。</p>
+<h2 id="sglang">SGLang · HiCache 与 Linker</h2>
+<table>
+<thead>
+<tr>
+<th>实现</th>
+<th>适合什么需求</th>
+<th>代价与当前限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../hicache/index.html">HiCache</a></td>
+<td>已有 Host 池，希望复用 SGLang 的 Host 缓存和外部预取机制</td>
+<td>需预留 Host 容量，外部命中后还要回载设备。<a href="../issues.html#hicache">PP 读回待验</a></td>
+</tr>
+<tr>
+<td><a href="v1.html">Linker v1</a></td>
+<td>需要将外部页直接加载到设备槽位，或提前预取到私有槽位</td>
+<td>需管理队列、Future 和槽位保活。<a href="../issues.html#linker-v1">在途取消待真机验证</a></td>
+</tr>
+<tr>
+<td><a href="v2-current.html">Linker v2</a></td>
+<td>使用 Store v2 的分层存储、组级开窗与独立下沉回执</td>
+<td>多 rank 要保持批次一致。设备预取入口仍未实现。<a href="../issues.html#linker-v2">查看 U03、U04 与 U09</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>同样是预取，目标位置会影响选择。</strong> 如果要在执行前把 KV 放到设备，先看 Linker v1。如果要把 Posix 对象提前搬到 Cache，检查 <a href="../issues.html#u09-store">Store 预取联动</a>。HiCache 的 <code>batch_get_v2()</code> 表示批量接口版本，不能据此判断已启用 Linker v2。</p>
 <h2 id="架构与读写流程">架构与读写流程</h2>
 <p>下图展示 HiCache、Linker v2 和 Connector v2 的数据落点。<strong>HiCache 先经 Host，Linker v2 写入 SGLang 设备槽位，vLLM Connector 按 Worker 注册的 KV 布局传输。</strong> 图中实线表示数据读取方向，虚线表示查询或计划交接。</p>
 <pre class="mermaid"><code>flowchart LR

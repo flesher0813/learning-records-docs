@@ -1936,7 +1936,7 @@
   <span class="md-ellipsis">
     
   
-    架构与读写流程
+    引擎接入对比
   
 
     
@@ -2028,7 +2028,7 @@
   <span class="md-ellipsis">
     
   
-    Connector
+    vLLM Connector
   
 
     
@@ -2044,7 +2044,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Connector
+    vLLM Connector
   
 
           </label>
@@ -2128,7 +2128,7 @@
   <span class="md-ellipsis">
     
   
-    HiCache
+    SGLang HiCache
   
 
     
@@ -2170,7 +2170,7 @@
   <span class="md-ellipsis">
     
   
-    Linker
+    SGLang Linker
   
 
     
@@ -2186,7 +2186,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Linker
+    SGLang Linker
   
 
           </label>
@@ -4682,34 +4682,44 @@
 <p><strong>HiCache 和 External Linker v2 均已实测启动成功。</strong> <a href="issues.html">当前实现问题</a> 按版本列出验收条件，可直接查看 <a href="issues.html#u01">U01 真实缓存重载</a>。</p>
 <p><a id="待办与关闭条件"></a><a id="p0-首版正确性与资源回收"></a><a id="p1-恢复能力路由与性能"></a><a id="p2-部署与平台扩展"></a><a id="u13-说明page-key-处理与-vllm-的差异"></a></p>
 <h2 id="接入路径">接入路径</h2>
-<p>UCM <code>70990b22</code> 中，Connector 对接 vLLM，HiCache 和 Linker 对接 SGLang。先从运行配置确认加载的模块，再沿 <a href="linker/index.html">架构与数据流</a> 查数据落点。</p>
+<p><a href="linker/index.html#vllm">对比 vLLM Connector v1/v2</a> · <a href="linker/index.html#sglang">对比 SGLang 三条路径</a></p>
 <table>
 <thead>
 <tr>
-<th>实现</th>
-<th>源码与流程</th>
-<th>当前实现问题</th>
+<th>接入方式</th>
+<th>数据路径</th>
+<th>版本对应的问题</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Connector</td>
-<td><a href="vllm-connector/v1.html">v1 策略分发</a> · <a href="vllm-connector/index.html">v2 调度与执行</a></td>
-<td><a href="issues.html#connector-v1">v1</a> · <a href="issues.html#connector-v2">v2</a></td>
+<td><a href="vllm-connector/v1.html">vLLM Connector v1</a></td>
+<td>按 Direct、LayerWise 或 CP 策略搬运</td>
+<td><a href="issues.html#connector-v1">失败跳写与 HBM 回收</a></td>
 </tr>
 <tr>
-<td>HiCache</td>
-<td><a href="hicache/index.html">Host 池与批量读写</a></td>
-<td><a href="issues.html#hicache">回载与 PP</a></td>
+<td><a href="vllm-connector/index.html">vLLM Connector v2</a></td>
+<td>Scheduler 生成计划，Worker 执行 Store 作业</td>
+<td><a href="issues.html#connector-v2">失败传播与预取</a></td>
 </tr>
 <tr>
-<td>Linker</td>
-<td><a href="linker/v1.html">v1 队列</a> · <a href="linker/v2-current.html">v2 窗口</a></td>
-<td><a href="issues.html#linker-v1">v1</a> · <a href="issues.html#linker-v2">v2</a></td>
+<td><a href="hicache/index.html">SGLang HiCache</a></td>
+<td>外部存储 → Host → 设备</td>
+<td><a href="issues.html#hicache">分池读回与 PP 隔离</a></td>
 </tr>
 <tr>
-<td>Store v2</td>
-<td><a href="store-v2-upgrade.html">架构</a> · <a href="store-io.html">读写</a> · <a href="store-tiers.html">多级存储</a></td>
+<td><a href="linker/v1.html">SGLang Linker v1</a></td>
+<td>加载队列 → 设备槽位</td>
+<td><a href="issues.html#linker-v1">取消与设备写入</a></td>
+</tr>
+<tr>
+<td><a href="linker/v2-current.html">SGLang Linker v2</a></td>
+<td>组级开窗 → 逐层加载 → 关窗</td>
+<td><a href="issues.html#linker-v2">多卡一致性与事件依赖</a></td>
+</tr>
+<tr>
+<td><a href="store-v2-upgrade.html">Store v2</a></td>
+<td>Cache 与 Posix 之间的对象迁移</td>
 <td><a href="issues.html#store-v2">并发与下沉</a></td>
 </tr>
 </tbody>
@@ -4779,13 +4789,13 @@
         
         
           
-          <a href="linker/index.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 架构与读写流程">
+          <a href="linker/index.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 引擎接入对比">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                架构与读写流程
+                引擎接入对比
               </div>
             </div>
             <div class="md-footer__button md-icon">

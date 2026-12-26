@@ -1845,7 +1845,7 @@
   <span class="md-ellipsis">
     
   
-    架构与读写流程
+    引擎接入对比
   
 
     
@@ -1937,7 +1937,7 @@
   <span class="md-ellipsis">
     
   
-    Connector
+    vLLM Connector
   
 
     
@@ -1953,7 +1953,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Connector
+    vLLM Connector
   
 
           </label>
@@ -2037,7 +2037,7 @@
   <span class="md-ellipsis">
     
   
-    HiCache
+    SGLang HiCache
   
 
     
@@ -2079,7 +2079,7 @@
   <span class="md-ellipsis">
     
   
-    Linker
+    SGLang Linker
   
 
     
@@ -2095,7 +2095,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Linker
+    SGLang Linker
   
 
           </label>
@@ -2804,6 +2804,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#当前最急的三件事" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        当前最急的三件事
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#各版本还有哪些问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        各版本还有哪些问题
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#共同验收" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2811,6 +2833,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="共同验收">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#u01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        U01 · 强制未命中后的读回
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2833,6 +2872,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Connector v2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#u13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        U13 · 跨引擎对象复用
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2871,10 +2927,43 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#u03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        U03 · 多卡一致性与故障收尾
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#u04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        U04 · 前向事件依赖
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#多卡验收与候选改动" class="md-nav__link">
     <span class="md-ellipsis">
       
         多卡验收与候选改动
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#u11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        U11 · 部署边界
       
     </span>
   </a>
@@ -2891,6 +2980,56 @@
     <span class="md-ellipsis">
       
         Store v2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Store v2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#u02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        U02 · Scheduler 与 Worker 并发
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#u12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        U12 · Cache 到 Posix 下沉
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#u09-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        U09 · Store 预取
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#核对依据" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        核对依据
       
     </span>
   </a>
@@ -4667,6 +4806,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#当前最急的三件事" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        当前最急的三件事
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#各版本还有哪些问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        各版本还有哪些问题
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#共同验收" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4674,6 +4835,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="共同验收">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#u01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        U01 · 强制未命中后的读回
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -4696,6 +4874,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Connector v2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#u13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        U13 · 跨引擎对象复用
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -4734,10 +4929,43 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#u03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        U03 · 多卡一致性与故障收尾
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#u04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        U04 · 前向事件依赖
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#多卡验收与候选改动" class="md-nav__link">
     <span class="md-ellipsis">
       
         多卡验收与候选改动
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#u11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        U11 · 部署边界
       
     </span>
   </a>
@@ -4754,6 +4982,56 @@
     <span class="md-ellipsis">
       
         Store v2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Store v2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#u02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        U02 · Scheduler 与 Worker 并发
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#u12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        U12 · Cache 到 Posix 下沉
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#u09-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        U09 · Store 预取
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#核对依据" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        核对依据
       
     </span>
   </a>
@@ -4778,152 +5056,262 @@
 
 
 <h1 id="当前实现问题">当前实现问题</h1>
-<p><strong>优先验证 <a href="#u01">U01 真实缓存重载</a></strong>。HiCache 与 Linker v2 已实测启动成功。下面按实现定位，P0 关注正确性及回收，P1 关注恢复与性能，P2 关注部署。编号沿用原记录，U05 已移出范围，U09 分两条路径。源码基线为 UCM <code>70990b22</code>，验收结论沿用联调反馈和 2026-11-17 的记录。</p>
-<h2 id="共同验收">共同验收</h2>
-<p><a id="u01"></a></p>
+<h2 id="当前最急的三件事">当前最急的三件事</h2>
+<p><strong>先做 <a href="#u01">U01 真实缓存重载</a>。</strong> HiCache 和 Linker v2 均已实测启动成功。下一步要拿到强制 HBM miss 后的读回字节、输出及资源回收记录。</p>
 <table>
 <thead>
 <tr>
-<th>编号</th>
-<th>优先级 / 责任</th>
-<th>问题与影响</th>
-<th>关闭条件</th>
+<th>顺序</th>
+<th>状态</th>
+<th>本轮要取得的结果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>U01</td>
-<td>P0 / Store</td>
-<td>HiCache 和 Linker v2 均已实测启动成功。强制 HBM miss 后的命中重载待验。Cache → Posix 下沉见 U12。</td>
-<td>强制 HBM miss 后验证 Cache 命中重载、字节及输出一致性，验证 pin/alloc、失败回收和下沉，明确可见性及持久化承诺。</td>
+<td>1 · HiCache / Linker v2 <a href="#u01">U01 重载</a></td>
+<td>已实现待验证</td>
+<td>两条路径各做一次冷写、清缓存、命中读回，与重算基线对拍。</td>
+</tr>
+<tr>
+<td>2 · Linker v2 <a href="#u03">U03 多卡一致性</a></td>
+<td>仍未解决</td>
+<td>两个 rank 都有请求但 key 或顺序不同，须在传输前识别差异，所有 rank 一致退出并释放窗口。</td>
+</tr>
+<tr>
+<td>3 · Store v2 <a href="#u12">U12 下沉与重启</a></td>
+<td>已实现待验证</td>
+<td>清空 Cache 后从 Posix 读回，分别记录文件发布、进程重启和失败重试结果。</td>
+</tr>
+</tbody>
+</table>
+<p>并行检查 <a href="#u04">U04 事件依赖</a> 与 <a href="#u02">U02 并发收尾</a>。以上排序依据数据正确性和复现依赖。跨主机部署前还需处理 <a href="#u11">U11</a>。</p>
+<p>本页按 UCM <code>feature/hicache-optimization</code> 的 <code>70990b22</code> 核对。<strong>已解决</strong>仅覆盖写明的行为和证据。<strong>已实现待验证</strong>表示已有代码路径，仍缺目标场景的结果。<strong>仍未解决</strong>表示存在实现缺口或契约待定。U05 沿用原记录移出范围，U09 按预取方向分列。<a href="#核对依据">本次测试范围</a></p>
+<h2 id="各版本还有哪些问题">各版本还有哪些问题</h2>
+<table>
+<thead>
+<tr>
+<th>实现</th>
+<th>已解决（限列明范围）</th>
+<th>已实现待验证</th>
+<th>仍未解决</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#connector-v1">Connector v1</a></td>
+<td>加载失败跳写的 CPU 回归</td>
+<td>各策略实际地址和释放时机</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="#connector-v2">Connector v2</a></td>
+<td>—</td>
+<td>失败传播、Store 预取</td>
+<td>U13 跨引擎对象复用</td>
+</tr>
+<tr>
+<td><a href="#hicache">HiCache</a></td>
+<td>GC 所有者选择</td>
+<td>PP 隔离、Host 和外部读回</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="#linker-v1">Linker v1</a></td>
+<td>排队取消与失败排空的模拟测试</td>
+<td>在途取消后槽位复用</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="#linker-v2">Linker v2</a></td>
+<td>部分提交和空批处理的模拟测试</td>
+<td>多卡重载、路由、性能</td>
+<td>U03 批次校验、U04 多事件、U07 格式隔离、U09 预取、U11 部署检查</td>
+</tr>
+<tr>
+<td><a href="#store-v2">Store v2</a></td>
+<td>U02 原生实例已拆分</td>
+<td>并发压力、重启恢复</td>
+<td>U09 与 Linker v2 的预取联动</td>
+</tr>
+</tbody>
+</table>
+<p>“—”表示本次没有列入该类的结论。<a href="linker/index.html">各版本适用场景与取舍</a></p>
+<h2 id="共同验收">共同验收</h2>
+<h3 id="u01">U01 · 强制未命中后的读回</h3>
+<p><strong>P0 · 已实现待验证</strong>。固定模型、输入、并行配置和采样参数，保存重算基线。每次试验都记录命中层级、有效页数、读回字节、推理输出和释放前后的槽位数。</p>
+<table>
+<thead>
+<tr>
+<th>实现</th>
+<th>如何排除上层命中</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#hicache">HiCache</a></td>
+<td>先清设备保留 Host，再同时清设备与 Host，保留外部对象</td>
+<td>第一次证明 Host 回载，第二次能观察到外部读取。各池内容与基线一致。</td>
+</tr>
+<tr>
+<td><a href="#linker-v2">Linker v2</a></td>
+<td>冷写后清除设备前缀，保留 Store，分别做单卡和单机 TP</td>
+<td>核对外部命中页、每层就绪信号、各 rank 结果与关窗成功位。失败请求的槽位可安全复用。</td>
 </tr>
 </tbody>
 </table>
 <h2 id="connector-v1">Connector v1</h2>
-<p><a href="vllm-connector/v1.html">策略选择与物理布局</a>需要按实际启用的 Direct、LayerWise 或 CP 路径验收。记录每层的源地址、块跨度和写回完成点，覆盖共享 backing 与非连续片段。按 <a href="vllm-connector/compatibility-matrix.html">模型矩阵</a> 逐项复核。</p>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>已核对行为</th>
+<th>后续检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已解决</td>
+<td>Direct 和 LayerWise 在加载失败时跳过受影响的写回。CPU 回归覆盖混合批、延迟释放和多 rank 回报。</td>
+<td>保留 <code>test_load_failure_skip_dump.py</code> 作为回归依据。</td>
+</tr>
+<tr>
+<td>已实现待验证</td>
+<td>Direct、LayerWise、CP 有独立的寻址和传输入口。</td>
+<td>按 <a href="vllm-connector/compatibility-matrix.html">模型矩阵</a> 记录每层地址、实际长度、stride 与写回完成点，覆盖共享 backing 和非连续片段。</td>
+</tr>
+</tbody>
+</table>
+<p><a href="vllm-connector/v1.html">策略分发与队列</a></p>
 <h2 id="connector-v2">Connector v2</h2>
-<p>核对 <a href="vllm-connector/index.html">调度与执行</a> 两端的请求、分片和失败 block ID。注入部分读取失败后，对照 Worker 回报与 Scheduler 释放的块。跨引擎复用见 U13。</p>
-<table>
-<thead>
-<tr>
-<th>编号</th>
-<th>优先级 / 责任</th>
-<th>问题与影响</th>
-<th>关闭条件</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>U13</td>
-<td>P1 / SGLang Linker、vLLM UCM Connector</td>
-<td>两侧的 page key 来源和 Block ID 生成规则不同，相同 token 前缀无法直接推出同一存储对象</td>
-<td>固定两侧版本建立 key 对照测试。验收各自 Lookup/Get/Put 的 ID 一致性、请求隔离，以及跨引擎复用的布局和命名空间条件。见 <a href="linker/page-keys.html#sglang-与-vllm-的-key-对照">跨引擎 key 对照</a>。</td>
-</tr>
-</tbody>
-</table>
+<p><strong>已实现待验证 · 失败传播</strong>。<code>UCMConnectorWorker._mark_load_failed()</code> 同时登记本步和回报中的失败请求。写回路径检查该集合。注入部分加载失败，验证只有对应请求的 Dump 被跳过，健康请求仍完成，Scheduler 收到正确的失败块并回收资源。两项协议测试本次阻塞于依赖导入。</p>
+<p><strong>已实现待验证 · Store 预取</strong>。<code>connector_scheduler.py</code> 保存 prefetch_job_id，等待期间推迟调度。验证完成后重新查询，失败时回退计算，并核对取消后的任务释放。<a href="vllm-connector/index.html">调度与执行</a></p>
+<h3 id="u13">U13 · 跨引擎对象复用</h3>
+<p><strong>P1 · 仍未解决</strong>。vLLM v2 使用 RequestHasher 生成 chunk 哈希。SGLang Linker v2 的 <code>SectionLayout.block_ids()</code> 组合布局身份、section 名和上游页 key。统一输入后先验证各端 Lookup、Load、Dump 的对象 ID 一致，再核对命名空间、页粒度和分片布局。若要共享对象，需双向写入读回并比较字节。<a href="linker/page-keys.html#sglang-与-vllm-的-key-对照">对照步骤</a></p>
 <h2 id="hicache">HiCache</h2>
-<p><a href="#u01">U01</a> 分两次验证。先清设备缓存保留 Host，验证回载。再清 Host 并保留外部对象，核对各池读取结果和设备内容。另测复制池的非零 rank 跳写及 PP stage 的 key 隔离。<a href="hicache/pp-support.html">PP 风险与验收</a></p>
-<h2 id="linker-v1">Linker v1</h2>
-<p><a href="linker/v1.html">设备预取</a> 已有队列入口。分别在排队、传输中和完成后取消，验证 Future 完成时设备写入已停止。对照任务完成记录检查槽位复用，避免套用 v2 的 U09 状态。</p>
-<h2 id="linker-v2">Linker v2</h2>
-<p><a href="#u01">U01</a> 核对外部命中页、开窗结果、逐层完成与关窗成功位。重点覆盖 owner 失败、空分片和取消。<a href="linker/v2-current.html#逐层加载与读窗口">读写时序</a></p>
 <table>
 <thead>
 <tr>
-<th>编号</th>
-<th>优先级 / 责任</th>
-<th>问题与影响</th>
-<th>关闭条件</th>
+<th>状态</th>
+<th>行为与证据</th>
+<th>验收边界</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>U03</td>
-<td>P0 / Linker、测试</td>
-<td>模拟测试已覆盖部分作业和窗口生命周期。完成轮询失败时，逐 job Wait 会占用 I/O executor。</td>
-<td>在真实后端注入部分提交、轮询和 Complete 失败，覆盖取消及 reset/close，验证已受理作业全部收尾、Future 结束、设备槽位释放安全。</td>
+<td>已解决</td>
+<td>配置开启 Posix GC 时，仅运行时 TP 和 DP rank 都为 0 的进程开启 GC。配置测试覆盖运行时 rank 优先级及手动关闭。</td>
+<td>结论限 GC 所有者选择。</td>
 </tr>
 <tr>
-<td>U04</td>
-<td>P0 / Linker、Store</td>
-<td>事件支持依赖手动配置；<code>_resolve_prerequisite_handle()</code> 读取 forward_events[0]，多事件顺序待验</td>
-<td>明确并校验事件数量/类型/后端能力，必要时合并依赖；用延迟事件证明全部设备访问顺序和保活，不能仅有 handle 就判为支持。</td>
+<td>已实现待验证</td>
+<td><code>UnifiedCacheStoreConfig</code> 按 <code>sglang_pp/pp_{rank}_{size}</code> 隔离后端目录，并校验 PP rank。</td>
+<td>两个 stage 写入相同逻辑 key，检查各自根目录、数据及共同可恢复前缀。补跑 PP 集成测试。</td>
 </tr>
 <tr>
-<td>U08</td>
-<td>P1 / Linker、路由</td>
-<td>复制页分工依赖组内共享后端。节点级 <code>external_cache_stored</code> 可能阻止后来命中同页的请求向另一分支补写。</td>
-<td>验证各 rank 可读 owner 写入的页，覆盖空分片和请求间分支变化，并为需要补写的分支验证触发与发布规则。</td>
-</tr>
-<tr>
-<td>U09（设备 Prefetch）</td>
-<td>P1 / Linker、上游</td>
-<td><code>prefetch()</code> 尚未实现。</td>
-<td>验证私有槽位上的全层 Get、完成 Future、失败回退与取消保活，确保作业终止前槽位仍受保护。</td>
-</tr>
-<tr>
-<td>U10</td>
-<td>P1 / Linker、性能</td>
-<td>每轮仍访问 Store Lookup。轮询、Wait 回退及读写竞争的成本待量化。</td>
-<td>先以无结果复用为基线测查询次数、首层等待、p50/p95 TTFT、吞吐和 CPU。若加入结果复用，验证失效与 PrepareGet 准入。</td>
-</tr>
-<tr>
-<td>U11</td>
-<td>P2 / 部署、上游</td>
-<td>同一 DP 副本的单机检查与不同 DP 副本的 Cache 域隔离已实现。跨机多 DP、异构 TP 和旧版 SGLang 待验证。<strong>Ascend 尚未探索</strong>，包括设备绑定、事件和 DMA、Cache 读写及模型重载。</td>
-<td>固定各部署的版本和拓扑，验证布局兼容、路由可达、失败归约及资源回收。Ascend 单独探索并记录验收结果。</td>
+<td>已实现待验证</td>
+<td><code>SglangUcmConnector.batch_io_v2()</code> 对复制池在非零 TP rank 跳过写入并返回成功位。</td>
+<td>核对 rank 0 的实际写入及其他 rank 的读回，配合 <a href="#u01">U01</a> 验证普通 KV、MLA 与混合池。</td>
 </tr>
 </tbody>
 </table>
+<p><a href="hicache/index.html">批量读写</a> · <a href="hicache/pp-support.html">旧版 PP 风险分析</a></p>
+<h2 id="linker-v1">Linker v1</h2>
+<p><strong>已解决 · 队列内取消与失败收尾</strong>。<code>test_sglang_workers.py</code> 覆盖已取消预取不触碰设备、失败时排空已提交层、全部层完成后兑现 Future。适用范围是模拟 Worker。</p>
+<p><strong>已实现待验证 · 在途设备写入</strong>。在预取排队、首层执行中和最后一层完成后分别取消，核对 Future 结束时设备访问已停止，再复用槽位。记录每次写回的提交与完成顺序。<a href="linker/v1.html">设备队列</a></p>
+<h2 id="linker-v2">Linker v2</h2>
+<h3 id="u03">U03 · 多卡一致性与故障收尾</h3>
+<p><strong>P0 · 仍未解决</strong>。<code>_start_group_load()</code> 由 owner 根据本地请求开窗，广播是否有任务和开窗错误。两个 rank 都非空时，仅靠该广播无法发现请求次序或 key 集合不同。先构造 rank 0 为 A、B，rank 1 为 B、A 的批次，再测试单 rank 分配失败与写回缺项。通过条件是各 rank 对同一逻辑批次达成一致，或全组退出且无残留窗口。</p>
+<ul>
+<li><strong>已解决</strong>。模拟测试已覆盖空批分歧、部分提交后排空、组读结果归约及 reset/close 收尾。</li>
+<li><strong>已实现待验证</strong>。<code>UcmStoreAdapter._drain_jobs()</code> 在轮询失败后持 Worker 锁逐个 Wait。真实后端还需注入轮询、Wait 和关窗异常，记录 Future、锁、作业及槽位的最终状态。</li>
+</ul>
+<h3 id="u04">U04 · 前向事件依赖</h3>
+<p><strong>P0 · 仍未解决</strong>。<code>_record_transfer_events()</code> 可以接收事件列表。取出 indices_ready 后，<code>_resolve_prerequisite_handle()</code> 只消费第一个 forward event。常规路径只生成一个前向事件。多事件风险取决于上游实际传入的列表。</p>
+<p>先统计各后端事件数量。若允许多个，延迟第二个事件，验证读写在所有依赖完成后启动。若契约只允许一个，在入口明确校验。覆盖 CUDA handle 及无 handle 时的同步路径。</p>
 <h3 id="多卡验收与候选改动">多卡验收与候选改动</h3>
-<ol>
-<li><strong>先完成单机 TP 验收。</strong> 重编 CUDA Store V2 后分别跑冷启动首个 prefill、Posix 真实命中、CPU Cache 热命中、非 0 GPU H2D、flush 和完整重启。还需在 Ascend 验证单次注册及 H2D 线程调整。</li>
-<li><strong>补齐批次一致性和失败收尾。</strong> Lookup 命中归约早于本地 slot 分配和入队。Load 只同步空批状态和开窗结果，无法检测非空批次的 Key 或请求顺序差异。Dump 也依赖各 rank 都登记相同节点，否则可能在进入轮询之前就发生 collective 分歧。注入单 rank 分配、开窗、读取和写回失败，验证请求退出、锁和窗口释放。</li>
-<li><strong>补齐持久化身份和复杂并行。</strong> <code>unique_id</code> 含 PP/CP 信息，<code>BlockId</code> 当前由模型路径、section 布局和逻辑页 key 派生。不同 stage 或 CP 分片若布局与逻辑 key 相同、且共用 Posix 根目录，存在持久化身份碰撞风险。先明确 PP/CP/DCP 的磁盘命名与分片语义，再开启现有启动限制下尚不能运行的拓扑。</li>
-<li><strong>验证缓存正确性与下沉重试。</strong> 续查可能高估仍命中边界之前的旧页，单 rank 的分 section Dump 可能部分提交。成功回执驱动的空闲连续下沉已有本地回归覆盖。下沉失败后的空闲重试和 Posix 文件发布后的重启恢复仍需实测。独立的 Store 预取仍待接入。</li>
-<li><strong>评估减少一个 owner 工作线程。</strong> 备选方案是把下沉的 Scheduler 操作放到现有 dump executor，让 Adapter I/O executor 恢复为单线程。这样已提交的 load 可继续回收，慢回执可能延迟后续 dump 准备。新 load 开窗和既有 load 关窗仍受共用 Scheduler 锁影响。此方案尚待实现和验证。</li>
-</ol>
-<h2 id="store-v2">Store v2</h2>
-<p><a href="cache.html">Cache</a> 与 <a href="posix.html">Posix</a> 分开记录作业结果、对象可见性与重启读回。Store 预取完成后重新查询可恢复范围。</p>
 <table>
 <thead>
 <tr>
-<th>编号</th>
-<th>优先级 / 责任</th>
-<th>问题与影响</th>
+<th>编号与状态</th>
+<th>现状</th>
 <th>关闭条件</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>U02</td>
-<td>P0 / 接入执行层、Proxy</td>
-<td>核对 SchedulerOwner 的锁与 Worker 执行器对共享原生对象的并发访问</td>
-<td>统一原生调用执行者，或补明确并发契约及竞争验证；查询、完成和窗口关闭并发无状态损坏。</td>
+<td>U06 · P1 · 已实现待验证</td>
+<td>DSA、V4 有启动记录，Mamba 有布局和层计数器。</td>
+<td>对拍 GLM packed draft、V4 rope/scale/state、Mamba checkpoint，记录最大对象对应的 <a href="linker/v2-block-size-alternatives.html">槽位开销</a>。</td>
 </tr>
 <tr>
-<td>U12</td>
-<td>P0 / Linker、Store 执行层</td>
-<td>节点 Put 和下沉已解耦并通过模拟回归。Cache 已能生成并执行向下层提交的计划（#1675），Posix 已实现读写，真实 Cache → Posix 的持久化与重启恢复待验。</td>
-<td>验证真实 pin 生命周期、独立下沉回执与持久化。失败记录并归还 plan，验证 reset/close 排空及字节级背压。</td>
+<td>U07 · P1 · 仍未解决</td>
+<td>Cache 域 unique_id 包含 PP、CP 信息。文件路径按 BlockId 派生，共用根目录时需单独证明分片隔离。</td>
+<td>同页跨 stage、格式和旧盘做反例，验证不兼容对象无法误读，明确共享与迁移规则。</td>
 </tr>
 <tr>
-<td>U06</td>
-<td>P1 / 布局、Store</td>
-<td>DSA 和 V4 布局已随纯 Cache 服务完成冒烟。Mamba 已接入布局和逐层等待，真实重载与最大对象 slot 的容量开销待验。见 <a href="history/linker-v2.html#fa-与-swa-的槽位放大">FA 与 SWA 的槽位放大</a>和<a href="linker/v2-block-size-alternatives.html">解决方案对比</a>。</td>
-<td>对拍 GLM packed draft、V4 rope/scale/state 与 Mamba checkpoint，确定后端对象大小和区域容量契约。</td>
+<td>U08 · P1 · 已实现待验证</td>
+<td>已有复制页分工、共享分片写回与空分片处理。上游节点标记是否阻碍跨分支补写仍需复现。</td>
+<td>同一页换请求、换路由，检查各 rank 可读、缺失分支会补写。</td>
 </tr>
 <tr>
-<td>U07</td>
-<td>P1 / 布局、部署</td>
-<td>格式版本、分片身份、旧盘隔离及 alias 策略未形成通用契约</td>
-<td>同内容不兼容格式必不命中；兼容共享可证明；稳定对象格式、ownership、transfer policy 和迁移范围写入能力矩阵。</td>
+<td>U09 设备预取 · P1 · 仍未解决</td>
+<td>v2 的 <code>prefetch()</code> 直接抛出 NotImplementedError。</td>
+<td>私有槽位完成全层加载，覆盖失败回退和取消保活。</td>
 </tr>
 <tr>
-<td>U09（Store Prefetch）</td>
-<td>P1 / Store、Linker、上游</td>
-<td>CacheStore 已提供 Prefetchable，Linker v2 的查询与预取联动待验</td>
-<td>验证原请求下的准入、搬运、完成后重查和取消，保证跨 rank 的一致性。</td>
+<td>U10 · P1 · 已实现待验证</td>
+<td><code>_lookup_progress</code> 已按请求记录进度。策略与前缀一致时可续查，旧页被淘汰仍可能导致读失败。</td>
+<td>对比全查与续查，测请求数、查询页数、首层等待、TTFT、吞吐和 CPU，加入旧页淘汰用例。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="u11">U11 · 部署边界</h3>
+<p><strong>P2 · 仍未解决</strong>。<code>UcmDirectLinker.__init__()</code> 按 DP 等信息构造 Cache 域，源码注明同组要求位于一台主机，强制校验仍待补齐。跨机测试先验证错误配置能被拒绝，再验证合法多 DP 的隔离。异构 TP、旧版 SGLang 和 Ascend 需分别核对设备绑定、注册、非零设备 H2D 和重载。</p>
+<p>减少 owner 线程属于性能候选项。先测慢回执对读回收、写准备和 Scheduler 锁的影响，再决定是否调整执行器。<a href="linker/v2-current.html#逐层加载与读窗口">读写窗口与组级提交</a></p>
+<h2 id="store-v2">Store v2</h2>
+<h3 id="u02">U02 · Scheduler 与 Worker 并发</h3>
+<p><strong>P0 · 已实现待验证</strong>。Linker v2 的 <code>create_store()</code> 先创建 Worker，owner 再用独立 Assembler 创建 Scheduler。<code>SchedulerOwner</code> 用 RLock 串行化元数据调用，Worker 提交与轮询由另一把锁保护。原记录中“共用同一原生根对象”的前提已消除。</p>
+<p>真实共享缓存域仍需并发压力测试。并行发起查询、提交、完成轮询和关闭，验证慢回执下已有读作业能回收，关闭后无悬挂任务、重复回执和泄漏。<a href="store-init.html">实例构建</a></p>
+<h3 id="u12">U12 · Cache 到 Posix 下沉</h3>
+<p><strong>P0 · 已实现待验证</strong>。节点 Dump 与后台 Offload 独立结算。模拟测试已覆盖连续下沉、慢回执及关闭等待。PosixFinalizer 异步发布，停止时可能放弃待处理项。</p>
+<ol>
+<li>对同一对象记录写入完成、下沉完成、文件首次可见和重启读回四个时点。</li>
+<li>注入下沉失败，检查 pin 释放和候选重新入队。Linker 在失败且没有新请求时会结束当前轮次，分别检查空闲期及下一次触发后的重试行为。</li>
+<li>在发布前后执行 reset/close，对拍文件和恢复输出，测量在途字节及背压。明确允许丢弃的缓存与要求持久化的数据范围。</li>
+</ol>
+<p><a href="cache.html">Cache</a> · <a href="posix.html">Posix 文件发布</a> · <a href="store-tiers.html">多级存储</a></p>
+<h3 id="u09-store">U09 · Store 预取</h3>
+<p><strong>P1 · 仍未解决，缺口在 Linker v2 接入</strong>。CacheScheduler 已实现 PreparePrefetch 和 FinishPrefetch。Linker v2 的 <code>_probe_lookup()</code> 使用 <code>result, _</code>，丢弃下层命中标志。验收需沿同一请求跟踪准入、搬运、完成重查、跨 rank 一致性和取消。Connector v2 的独立实现见 <a href="#connector-v2">Connector v2</a>。</p>
+<h2 id="核对依据">核对依据</h2>
+<p>CodeGraph 同步并扫描本地 UCM 仓库，结合源码与以下测试核对。启动成功来自已有联调反馈。本轮在 CPU 环境执行，未覆盖真实设备、跨进程故障注入和持久化验收。</p>
+<table>
+<thead>
+<tr>
+<th>测试范围（相对 UCM 的 test 目录）</th>
+<th>本次结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_sglang_v2_protocol.py</code>、<code>test_sglang_v2_linker.py</code></td>
+<td>84 项通过，另有 11 个子测试通过</td>
+</tr>
+<tr>
+<td><code>test_sglang_hicache_config.py</code>、<code>test_sglang_workers.py</code></td>
+<td>41 项通过，另有 38 个子测试通过，2 条模拟模块弃用警告</td>
+</tr>
+<tr>
+<td><code>suites/Unit/test_load_failure_skip_dump.py</code></td>
+<td>14 项 CPU 回归通过</td>
+</tr>
+<tr>
+<td><code>suites/Unit/connector/v2/test_store_protocol.py</code> 中两项 load_failure 用例</td>
+<td>导入 ucm.shared.infra 相关依赖失败，未进入行为断言</td>
+</tr>
+<tr>
+<td><code>test_sglang_hicache_integration.py</code> 中 PP 目录隔离用例</td>
+<td>环境缺少 torch，未执行</td>
 </tr>
 </tbody>
 </table>
