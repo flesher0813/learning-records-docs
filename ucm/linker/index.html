@@ -14,7 +14,7 @@
         <link rel="prev" href="../index.html">
       
       
-        <link rel="next" href="../vllm-connector/v1.html">
+        <link rel="next" href="../vllm-connector/comparison.html">
       
       
         
@@ -2057,6 +2057,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../vllm-connector/comparison.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connector v1/v2 对比
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../vllm-connector/v1.html" class="md-nav__link">
         
   
@@ -2191,6 +2219,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="comparison.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linker v1/v2 对比
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -4680,6 +4736,7 @@
 <h1 id="external-linker">引擎接入对比</h1>
 <p>同一需求在两套引擎里有不同入口。以下按 UCM <code>70990b22</code> 的调用路径比较能力与代价。性能取决于模型、拓扑和后端，下表按功能选型。</p>
 <h2 id="vllm">vLLM · Connector v1 与 v2</h2>
+<p><a href="../vllm-connector/comparison.html">跟踪同一个请求：Direct 策略与 v2 作业如何读写</a></p>
 <table>
 <thead>
 <tr>
@@ -4713,6 +4770,7 @@
 </table>
 <p>两个入口都可以继承 <code>KVConnectorBase_V1</code>。看实际加载的模块，<code>ucm.integration.vllm.ucm_connector</code> 对应 v1，<code>ucm.integration.vllm.v2.ucm_connector</code> 对应 v2。</p>
 <h2 id="sglang">SGLang · HiCache 与 Linker</h2>
+<p><a href="comparison.html">跟踪同一个请求：Linker v1 队列与 v2 组窗口如何读写</a></p>
 <table>
 <thead>
 <tr>
@@ -4843,13 +4901,13 @@
         
         
           
-          <a href="../vllm-connector/v1.html" class="md-footer__link md-footer__link--next" aria-label="下一页: v1 · 策略与传输">
+          <a href="../vllm-connector/comparison.html" class="md-footer__link md-footer__link--next" aria-label="下一页: Connector v1/v2 对比">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                v1 · 策略与传输
+                Connector v1/v2 对比
               </div>
             </div>
             <div class="md-footer__button md-icon">

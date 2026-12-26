@@ -1966,6 +1966,34 @@
   
   
     <li class="md-nav__item">
+      <a href="vllm-connector/comparison.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connector v1/v2 对比
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="vllm-connector/v1.html" class="md-nav__link">
         
   
@@ -2100,6 +2128,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="linker/comparison.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linker v1/v2 对比
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -5162,6 +5218,7 @@
 </table>
 <p><a href="vllm-connector/v1.html">策略分发与队列</a></p>
 <h2 id="connector-v2">Connector v2</h2>
+<p><a href="vllm-connector/comparison.html">对照 v1 与 v2 的任务和回执</a></p>
 <p><strong>已实现待验证 · 失败传播</strong>。<code>UCMConnectorWorker._mark_load_failed()</code> 同时登记本步和回报中的失败请求。写回路径检查该集合。注入部分加载失败，验证只有对应请求的 Dump 被跳过，健康请求仍完成，Scheduler 收到正确的失败块并回收资源。两项协议测试本次阻塞于依赖导入。</p>
 <p><strong>已实现待验证 · Store 预取</strong>。<code>connector_scheduler.py</code> 保存 prefetch_job_id，等待期间推迟调度。验证完成后重新查询，失败时回退计算，并核对取消后的任务释放。<a href="vllm-connector/index.html">调度与执行</a></p>
 <h3 id="u13">U13 · 跨引擎对象复用</h3>
@@ -5199,6 +5256,7 @@
 <p><strong>已实现待验证 · 在途设备写入</strong>。在预取排队、首层执行中和最后一层完成后分别取消，核对 Future 结束时设备访问已停止，再复用槽位。记录每次写回的提交与完成顺序。<a href="linker/v1.html">设备队列</a></p>
 <h2 id="linker-v2">Linker v2</h2>
 <h3 id="u03">U03 · 多卡一致性与故障收尾</h3>
+<p><a href="linker/comparison.html">对照读写时序</a> · 组写路径在 <code>_prepare_group_dumps()</code> 中核对批次数、签名与 key 摘要。下文的缺口集中在组读校验和各 rank 能否进入同一轮通信。</p>
 <p><strong>P0 · 仍未解决</strong>。<code>_start_group_load()</code> 由 owner 根据本地请求开窗，广播是否有任务和开窗错误。两个 rank 都非空时，仅靠该广播无法发现请求次序或 key 集合不同。先构造 rank 0 为 A、B，rank 1 为 B、A 的批次，再测试单 rank 分配失败与写回缺项。通过条件是各 rank 对同一逻辑批次达成一致，或全组退出且无残留窗口。</p>
 <ul>
 <li><strong>已解决</strong>。模拟测试已覆盖空批分歧、部分提交后排空、组读结果归约及 reset/close 收尾。</li>
