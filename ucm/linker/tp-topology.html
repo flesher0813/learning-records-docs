@@ -2221,6 +2221,58 @@
                 
   
   
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_3_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_3_4" id="__nav_4_3_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    实现专题
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_3_3_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_3_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    实现专题
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
   
   
     <li class="md-nav__item">
@@ -2404,6 +2456,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -4716,6 +4776,7 @@
 
 
 <h1 id="tp-拓扑下的写入读取与-store-准入">TP 拓扑下的写入、读取与 Store 准入</h1>
+<p><a href="../issues.html#linker-v2">Linker v2 当前实现问题</a></p>
 <blockquote>
 <p><strong>早期拓扑设计</strong> · 按 2cfd5fb2 解读，后续共享分片实现另见主文。 <a href="v2-current.html">实现主文</a></p>
 </blockquote>
@@ -4752,7 +4813,7 @@
 <p>当前本地 SGLang 已有对可恢复边界掩码和加载结果的跨 rank 归约。GQA 应先核对能否复用这些调度点。即使 Lookup 已归约，后端驱逐或分支变化仍可能让 PrepareGet 失败。各 rank 应在模型消费失败数据前达成一致结果。各 rank 的 Dump 部分成功时，只有所有必需页或 shard 都可见的范围才能作为完整前缀复用。</p>
 <p>可分两步实现。第一步保留各 rank 本地 Prepare，在共享后端上验证页或 shard 编址、稳定读写位置、命中与失败归约。第二步如需多分支路由，由 TP 控制面 owner 统一选路并分发各 rank 可执行的计划。若 token 绑定本地后端实例，就只分发显式路由或对象位置，由各 rank 在指定分支本地 Prepare 和 Complete。若 Store 支持跨进程 token，则可由 owner 统一 Prepare，等计划覆盖的全部 Worker 回报后再 Complete。两种方式都需要定义跨请求如何找到已写对象，例如按对象稳定放置或维护位置索引。按请求 TTL 或长度重新选分支时，单独同步本次 Dump 的分支无法保证后续请求命中。</p>
 <h2 id="故障验证">故障验证</h2>
-<p>优先验证三组故障。单机复制型布局让一个 rank 的分片写入失败，检查共同前缀。多机 MLA 让远端机器只能访问下层，分别验证下沉前和下沉后的可见性。单机 GQA 丢失一个 shard 或在 Lookup 后让 PrepareGet 失败，检查全组能否按同一个结果继续调度且不会出现 collective 顺序分歧。</p>
+<p><a href="../issues.html#linker-v2-topology">查看 TP 拓扑的故障验证</a></p>
 
 
 

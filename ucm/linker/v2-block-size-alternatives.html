@@ -2221,6 +2221,58 @@
                 
   
   
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_3_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_3_4" id="__nav_4_3_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    实现专题
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_3_3_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_3_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    实现专题
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
   
   
     <li class="md-nav__item">
@@ -2403,6 +2455,14 @@
     </ul>
   
 </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -4716,6 +4776,7 @@
 
 
 <h1 id="ucm-store-v2-的-fa-与-swa-槽位放大解决方案对比">UCM Store v2 的 FA 与 SWA 槽位放大解决方案对比</h1>
+<p><a href="../issues.html#linker-v2">Linker v2 当前实现问题</a></p>
 <p>GLM-5.3-Flash 场景中，FA 单对象占用约为有效数据的 45 倍。当前 Linker 用 <code>max(self.layout.section_sizes.values())</code> 设置共享 Store 的固定槽位大小。以下用 FA 8 KiB、SWA 360 KiB 示意这一比例，实际大小由模型布局决定。</p>
 <h2 id="同一对对象如何分配">同一对对象如何分配</h2>
 <p>每行假设同时驻留一个 FA 对象和一个 SWA 对象。只计算已分配的数据槽位，忽略元数据和预留容量。多规格方案假设两种规格恰好匹配对象大小。</p>
@@ -4760,12 +4821,7 @@
 </table>
 <p>若只改 Linker，可先验证按 section 拆 Store。若还要求动态共享容量，可评估拆分大对象。若同时要求动态共享和单对象单 ID，可评估 Store 分页。验收时固定总缓存预算和请求轨迹，记录各 section 的驻留数量、有效字节、实际占用、命中率和首 token 延迟。</p>
 <h2 id="验证重点">验证重点</h2>
-<ul>
-<li><strong>按 section 拆 Store</strong>。固定总预算，改变 FA 与 SWA 的驻留比例，检查一个 Store 淘汰时另一个 Store 是否仍有大量空闲容量。</li>
-<li><strong>拆分大对象</strong>。让一个 SWA 子块写入失败或被淘汰，验证缺失子块时不会报告完整命中。逐层读取时检查跨子块的偏移和长度。</li>
-<li><strong>多规格槽位</strong>。测试对象略大于某一规格时的浪费，并观察负载变化后空闲容量能否转给另一规格。</li>
-<li><strong>变长对象分页</strong>。覆盖非整页尾部、物理页不连续和写入中途失败，核对读回内容与释放的页数。</li>
-</ul>
+<p><a href="../issues.html#linker-v2-slots">查看槽位方案的验证计划</a></p>
 
 
 

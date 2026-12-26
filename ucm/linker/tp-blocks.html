@@ -2221,6 +2221,58 @@
                 
   
   
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_3_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_3_4" id="__nav_4_3_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    实现专题
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_3_3_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_3_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    实现专题
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
   
   
     <li class="md-nav__item">
@@ -2426,6 +2478,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -4764,7 +4824,7 @@
 <p><strong>实例推导</strong> · 单机 TP 的对象标识与实际数据份数。 <a href="v2-current.html">实现主文</a></p>
 </blockquote>
 <p><a href="../../labs/tp-blocks.html">打开交互图解 · Block ID、MLA 与 KV 头共享</a></p>
-<p>基于本地 UCM <code>d6bcc79a</code> 和 SGLang <code>33c3d594</code> 工作区源码。范围为单机、一个 attention TP 组、无 CP。本文是静态分析，未做多卡实测。相关笔记见 <a href="v2-current.html">v2 当前实现</a>、<a href="page-keys.html">page keys</a> 和 <a href="tp-topology.html">TP 拓扑</a>。</p>
+<p>基于本地 UCM <code>d6bcc79a</code> 和 SGLang <code>33c3d594</code> 工作区源码。范围为单机、一个 attention TP 组、无 CP。本文是静态分析。<a href="../issues.html#linker-v2-topology">单机 TP 验收与待复现事项</a>。相关笔记见 <a href="v2-current.html">v2 当前实现</a>、<a href="page-keys.html">page keys</a> 和 <a href="tp-topology.html">TP 拓扑</a>。</p>
 <p><strong>同一个逻辑页在同一个 section 内，TP 各 rank 使用同一个 Block ID。</strong> 是否重复存储取决于对象内的字节布局。当前 Linker 能识别整个 section 复制，也能把各 rank 的分片拼在一起。它没有描述“哪些 rank 持有同一个 KV 头”的映射。</p>
 <h2 id="1-从-token-到-store-的-block-id">1. 从 token 到 Store 的 Block ID</h2>
 <ol>

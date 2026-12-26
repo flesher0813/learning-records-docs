@@ -2225,6 +2225,58 @@
   
   
   
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_3_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_3_4" id="__nav_4_3_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    实现专题
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_3_3_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_3_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    实现专题
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
     <li class="md-nav__item md-nav__item--active">
       
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
@@ -2395,17 +2447,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-验收矩阵" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. 验收矩阵
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#sglang-与-vllm-的-key-对照" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2515,6 +2556,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -4888,17 +4937,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-验收矩阵" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. 验收矩阵
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#sglang-与-vllm-的-key-对照" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4938,6 +4976,7 @@
 
 
 <h1 id="linker-page-keys存储身份与-v2-兼容性设计">Linker page keys、存储身份与 v2 兼容性设计</h1>
+<p><a href="../issues.html#linker-v2">Linker v2 当前实现问题</a></p>
 <blockquote>
 <p><strong>设计分析</strong> · 区分已有行为、兼容性建议与验收条件。 <a href="tp-blocks.html">单机实例</a></p>
 </blockquote>
@@ -5102,83 +5141,18 @@ h[i] = SHA256(h[i-1] + encode(page[i]))
 <p>store_group 仅在同次构建重名时追加详细布局摘要。两次部署分别无重名但片段语义不同，仍可能同名。bf16 和 fp16 每页大小相同，因此尺寸不是充分兼容性依据。</p>
 <p>v2 DSA 原型的布局指纹更完整，但当前限制为 replicated、packed、KV/indexer 共用 KV indices。不能因此宣称支持 GQA、跨 PP/CP 复用或所有模型；推广时必须补全全局层身份、编码和 revision，不能只沿用本地层序号。</p>
 <h2 id="5-linker-v2-设计输入建议未全部实现">5. Linker v2 设计输入（建议，未全部实现）</h2>
+<p><a href="../issues.html#linker-v2-key">查看存储身份的待解决事项与验收矩阵</a></p>
 <h3 id="51-统一可解释的兼容性身份">5.1 统一、可解释的兼容性身份</h3>
-<p>建议区分：</p>
-<ol>
-<li>请求内容身份：上游 page_key 及 hash/namespace 契约。不能在摘要后补救上游遗漏的语义，也不能消除已经混入的 salt。</li>
-<li>缓存兼容性：模型稳定标识/revision、KV dtype/编码/量化、page 粒度、全局层映射、pool 成员顺序、draft 布局、打包规则和格式版本。</li>
-<li>分片与可达性：按实际数据 shard 定义身份；writer rank 和存储位置是运行信息。仅对字节确实相同的副本省略 rank。</li>
-</ol>
-<div class="highlight"><pre><span></span><code>BlockId = H(format_version, compatibility_fingerprint,
-            region, object_type, shard_identity, ordered_page_keys)
-</code></pre></div>
-<p>使用有版本、有字段边界的规范化编码。单页/多页对象明确页顺序。lookup、Prepare、Get、Put 共用构造函数。格式变化默认不复用旧盘；迁移和双读另外设计。</p>
+<p><a href="../issues.html#linker-v2-key">查看存储身份的待解决事项与验收矩阵</a></p>
 <h3 id="52-跨拓扑复用不能靠删字段实现">5.2 跨拓扑复用不能靠删字段实现</h3>
-<p>保守方案显式隔离有效 TP/PP/CP/DCP 和 shard。高级方案使用稳定的全局 layer/head/切片坐标，但必须配套标准化打包、拆分/拼接及完整 shard 命中校验。</p>
-<p>DP 副本可在兼容时共享身份，但共享身份不代表数据可达。应读取实际 attention TP group、pool replication 和 DCP sharding，不能只看模型名/全局 TP。</p>
+<p><a href="../issues.html#linker-v2-key">查看存储身份的待解决事项与验收矩阵</a></p>
 <h3 id="53-上游语义与诊断">5.3 上游语义与诊断</h3>
-<p>记录 hash schema、page_size、bigram 模式和 namespace 契约，以及可解释的 fingerprint 字段，不记录敏感原始 prompt。</p>
-<p>本地 LoRA ID 与 extra_key 直接拼接，字段组合可能有歧义；应在上游用带边界编码或明确限制命名。相同 LoRA ID 更换权重需 revision 隔离。多模态与 prompt embeddings 的完整语义覆盖要独立验证，不能由 hash 函数接口推定。</p>
-<h2 id="6-验收矩阵">6. 验收矩阵</h2>
-<table>
-<thead>
-<tr>
-<th>场景</th>
-<th>预期</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>相同输入/namespace/page_size/视图，不同 request ID</td>
-<td>page_keys 相同</td>
-</tr>
-<tr>
-<td>修改第一页 token 或 namespace</td>
-<td>相应后续链变化</td>
-</tr>
-<tr>
-<td>GPU 已缓存前几页</td>
-<td>列表缩短，公共页 key 不变</td>
-</tr>
-<tr>
-<td>SWA window / Mamba 边界变化</td>
-<td>正确选择子集及恢复边界</td>
-</tr>
-<tr>
-<td>相同 page_key，不同 revision、bf16/fp16 或 layout</td>
-<td>BlockId 或兼容性 namespace 隔离</td>
-</tr>
-<tr>
-<td>TP2 与 TP4 同模型 rank0</td>
-<td>保守隔离；跨拓扑方案必须验证 shard/转换正确</td>
-</tr>
-<tr>
-<td>PP 局部层数相同但全局层不同</td>
-<td>对象不得重名</td>
-</tr>
-<tr>
-<td>replicated ranks、DP 副本、重启地址变化</td>
-<td>兼容对象 ID 不受 writer/地址污染</td>
-</tr>
-<tr>
-<td>仅共享内存 ID 改变而持久化根目录相同</td>
-<td>旧盘不得跨不兼容配置误命中</td>
-</tr>
-<tr>
-<td>Mooncake Direct DCP</td>
-<td>检查实际 storage_config 与最终对象 key，不只测 helper</td>
-</tr>
-<tr>
-<td>lookup 后 GC / 部分 shard 丢失</td>
-<td>Prepare/load 有一致失败处理；lookup 不等于数据被固定</td>
-</tr>
-</tbody>
-</table>
+<p><a href="../issues.html#linker-v2-key">查看存储身份的待解决事项与验收矩阵</a></p>
 <h2 id="sglang-与-vllm-的-key-对照">SGLang 与 vLLM 的 key 对照</h2>
 <ul>
 <li><strong>SGLang Linker v2</strong> 接收 <code>PoolTransfer.keys</code> 中已生成的前缀 page key。分页和请求 namespace（如 <code>extra_key</code>、<code>cache_salt</code>）在上游参与计算。Linker 将布局指纹、section 名和 page key 拼接，以 BLAKE2b 生成 16 字节 Block ID。该入口拿到的是摘要，重算 token 级哈希链需要上游提供相应输入。</li>
 <li><strong>vLLM 侧 UCM Connector</strong> 的本地 <code>RequestHasher</code> 从 <code>request.all_token_ids</code> 按块生成哈希链。每个完整块的输入包括前一个块的哈希、当前块的 token 和请求 extra keys，外加 connector 提供的 namespace 元数据。链起点为默认 seed 或调用方传入的 <code>initial_hash</code>。</li>
-<li><strong>验收</strong> 用固定 token 序列对照页大小、前缀续接、<code>cache_salt</code> 和布局变化，记录两侧中间 key 与最终 Block ID。验证各自的读取和写回能定位同一对象。如果需要跨引擎复用，还需明确共同的内容标识、页粒度、对象字节布局和分片契约，并通过写入后跨端读取的字节对拍。</li>
+<li><a href="../issues.html#linker-v2-key">跨引擎对象复用验收</a></li>
 </ul>
 <p>本地实现入口为 SGLang 侧 UCM <code>ucm/integration/sglang/v2/device_layout.py</code> 的 <code>SectionLayout.block_ids()</code>，以及 vLLM 侧 UCM <code>ucm/integration/vllm/request_hasher.py</code> 的 <code>RequestHasher.make_request_block_hasher()</code>。</p>
 <h2 id="7-源码定位">7. 源码定位</h2>
