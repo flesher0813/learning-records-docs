@@ -5057,34 +5057,12 @@
 
 <h1 id="当前实现问题">当前实现问题</h1>
 <h2 id="当前最急的三件事">当前最急的三件事</h2>
-<p><strong>先做 <a href="#u01">U01 真实缓存重载</a>。</strong> HiCache 和 Linker v2 均已实测启动成功。下一步要拿到强制 HBM miss 后的读回字节、输出及资源回收记录。</p>
-<table>
-<thead>
-<tr>
-<th>顺序</th>
-<th>状态</th>
-<th>本轮要取得的结果</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1 · HiCache / Linker v2 <a href="#u01">U01 重载</a></td>
-<td>已实现待验证</td>
-<td>两条路径各做一次冷写、清缓存、命中读回，与重算基线对拍。</td>
-</tr>
-<tr>
-<td>2 · Linker v2 <a href="#u03">U03 多卡一致性</a></td>
-<td>仍未解决</td>
-<td>两个 rank 都有请求但 key 或顺序不同，须在传输前识别差异，所有 rank 一致退出并释放窗口。</td>
-</tr>
-<tr>
-<td>3 · Store v2 <a href="#u12">U12 下沉与重启</a></td>
-<td>已实现待验证</td>
-<td>清空 Cache 后从 Posix 读回，分别记录文件发布、进程重启和失败重试结果。</td>
-</tr>
-</tbody>
-</table>
-<p>并行检查 <a href="#u04">U04 事件依赖</a> 与 <a href="#u02">U02 并发收尾</a>。以上排序依据数据正确性和复现依赖。跨主机部署前还需处理 <a href="#u11">U11</a>。</p>
+<ol>
+<li><strong><a href="#u01">U01 真实缓存重载</a></strong> · HiCache / Linker v2 · 已实现待验证。强制 HBM miss，核对读回字节和输出。</li>
+<li><strong><a href="#u03">U03 多卡一致性</a></strong> · Linker v2 · 仍未解决。传输前识别各 rank 的请求顺序或 key 差异。</li>
+<li><strong><a href="#u12">U12 下沉与重启</a></strong> · Store v2 · 已实现待验证。清空 Cache，重启后从 Posix 读回。</li>
+</ol>
+<p>HiCache 和 Linker v2 均已实测启动成功。并行检查 <a href="#u04">U04 事件依赖</a> 与 <a href="#u02">U02 并发收尾</a>。以上排序依据数据正确性和复现依赖。跨主机部署前还需处理 <a href="#u11">U11</a>。</p>
 <p>本页按 UCM <code>feature/hicache-optimization</code> 的 <code>70990b22</code> 核对。<strong>已解决</strong>仅覆盖写明的行为和证据。<strong>已实现待验证</strong>表示已有代码路径，仍缺目标场景的结果。<strong>仍未解决</strong>表示存在实现缺口或契约待定。U05 沿用原记录移出范围，U09 按预取方向分列。<a href="#核对依据">本次测试范围</a></p>
 <h2 id="各版本还有哪些问题">各版本还有哪些问题</h2>
 <table>
