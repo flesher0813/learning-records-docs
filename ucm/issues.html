@@ -5076,37 +5076,37 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="#connector-v1">Connector v1</a></td>
+<td><a href="#connector-v1" style="display:inline-block;white-space:nowrap">Connector v1</a></td>
 <td>加载失败跳写的 CPU 回归</td>
 <td>各策略实际地址和释放时机</td>
 <td>—</td>
 </tr>
 <tr>
-<td><a href="#connector-v2">Connector v2</a></td>
+<td><a href="#connector-v2" style="display:inline-block;white-space:nowrap">Connector v2</a></td>
 <td>—</td>
 <td>失败传播、Store 预取</td>
 <td>U13 跨引擎对象复用</td>
 </tr>
 <tr>
-<td><a href="#hicache">HiCache</a></td>
+<td><a href="#hicache" style="display:inline-block;white-space:nowrap">HiCache</a></td>
 <td>GC 所有者选择</td>
 <td>PP 隔离、Host 和外部读回</td>
 <td>—</td>
 </tr>
 <tr>
-<td><a href="#linker-v1">Linker v1</a></td>
+<td><a href="#linker-v1" style="display:inline-block;white-space:nowrap">Linker v1</a></td>
 <td>排队取消与失败排空的模拟测试</td>
 <td>在途取消后槽位复用</td>
 <td>—</td>
 </tr>
 <tr>
-<td><a href="#linker-v2">Linker v2</a></td>
+<td><a href="#linker-v2" style="display:inline-block;white-space:nowrap">Linker v2</a></td>
 <td>部分提交和空批处理的模拟测试</td>
 <td>多卡重载、路由、性能</td>
 <td>U03 批次校验、U04 多事件、U07 格式隔离、U09 预取、U11 部署检查</td>
 </tr>
 <tr>
-<td><a href="#store-v2">Store v2</a></td>
+<td><a href="#store-v2" style="display:inline-block;white-space:nowrap">Store v2</a></td>
 <td>U02 原生实例已拆分</td>
 <td>并发压力、重启恢复</td>
 <td>U09 与 Linker v2 的预取联动</td>
@@ -5127,12 +5127,12 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="#hicache">HiCache</a></td>
+<td><a href="#hicache" style="display:inline-block;white-space:nowrap">HiCache</a></td>
 <td>先清设备保留 Host，再同时清设备与 Host，保留外部对象</td>
 <td>第一次证明 Host 回载，第二次能观察到外部读取。各池内容与基线一致。</td>
 </tr>
 <tr>
-<td><a href="#linker-v2">Linker v2</a></td>
+<td><a href="#linker-v2" style="display:inline-block;white-space:nowrap">Linker v2</a></td>
 <td>冷写后清除设备前缀，保留 Store，分别做单卡和单机 TP</td>
 <td>核对外部命中页、每层就绪信号、各 rank 结果与关窗成功位。失败请求的槽位可安全复用。</td>
 </tr>
