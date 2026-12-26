@@ -3219,56 +3219,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="4. 未解决问题与关闭条件">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#p0-首版正确性与资源回收" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        P0 首版正确性与资源回收
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#p1-恢复能力路由与性能" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        P1 恢复能力、路由与性能
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#p2-部署与平台扩展" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        P2 部署与平台扩展
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#u13-说明page-key-处理与-vllm-的差异" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        U13 说明：Page Key 处理与 vLLM 的差异
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -5274,56 +5224,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="4. 未解决问题与关闭条件">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#p0-首版正确性与资源回收" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        P0 首版正确性与资源回收
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#p1-恢复能力路由与性能" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        P1 恢复能力、路由与性能
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#p2-部署与平台扩展" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        P2 部署与平台扩展
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#u13-说明page-key-处理与-vllm-的差异" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        U13 说明：Page Key 处理与 vLLM 的差异
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -5366,6 +5266,7 @@
 
 
 <h1 id="ucm-v2-升级设计与未解决问题">UCM v2 升级设计与未解决问题</h1>
+<p><a href="index.html#linker-v2-与-store-v2-优先验收">查看优先验收项</a></p>
 <blockquote>
 <p><a href="linker/v2-current.html">Store Adapter 实现</a></p>
 </blockquote>
@@ -5480,132 +5381,7 @@
 </tbody>
 </table>
 <h2 id="4-未解决问题与关闭条件">4. 未解决问题与关闭条件</h2>
-<p>P0 用于首版正确性和资源回收验收，P1 用于恢复能力、路由和性能验收，P2 用于部署与平台扩展。责任栏标记模块边界。沿用现有问题编号，U05 已移出范围，U09 分别跟踪 Store Prefetch 和设备 Prefetch。</p>
-<h3 id="p0-首版正确性与资源回收">P0 首版正确性与资源回收</h3>
-<table>
-<thead>
-<tr>
-<th>编号</th>
-<th>优先级 / 责任</th>
-<th>问题与影响</th>
-<th>关闭条件</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>U01</td>
-<td>P0 / Store</td>
-<td>GLM-5.2 和 DeepSeek V4 的纯 Cache 启动与运行已通过。纯 Cache 命中重载待验，内置 Posix 尚未接通。</td>
-<td>强制 HBM miss 后验证 Cache 命中重载、字节及输出一致性，验证 pin/alloc、失败回收和下沉，明确可见性及持久化承诺。</td>
-</tr>
-<tr>
-<td>U02</td>
-<td>P0 / 接入执行层、Proxy</td>
-<td>Scheduler/Worker 共享对象但不同步，线程安全契约未收口</td>
-<td>统一原生调用执行者，或补明确并发契约及竞争验证；查询、完成和窗口关闭并发无状态损坏。</td>
-</tr>
-<tr>
-<td>U03</td>
-<td>P0 / Linker、测试</td>
-<td>模拟测试已覆盖部分作业和窗口生命周期。完成轮询失败时，逐 job Wait 会占用 I/O executor。</td>
-<td>在真实后端注入部分提交、轮询和 Complete 失败，覆盖取消及 reset/close，验证已受理作业全部收尾、Future 结束、设备槽位释放安全。</td>
-</tr>
-<tr>
-<td>U04</td>
-<td>P0 / Linker、Store</td>
-<td>事件支持依赖手动配置；当前 <code>_apply_forward_dependency</code> 仅取第一个 forward event</td>
-<td>明确并校验事件数量/类型/后端能力，必要时合并依赖；用延迟事件证明全部设备访问顺序和保活，不能仅有 handle 就判为支持。</td>
-</tr>
-<tr>
-<td>U12</td>
-<td>P0 / Linker、Store 执行层</td>
-<td>节点 Put 和下沉已解耦并通过模拟回归。Cache 已能生成并执行向下层提交的计划（#1675），真实 Cache→Posix 尚待内置 Posix 接通。</td>
-<td>验证真实 pin 生命周期、独立下沉回执与持久化。失败记录并归还 plan，验证 reset/close 排空及字节级背压。</td>
-</tr>
-</tbody>
-</table>
-<h3 id="p1-恢复能力路由与性能">P1 恢复能力、路由与性能</h3>
-<table>
-<thead>
-<tr>
-<th>编号</th>
-<th>优先级 / 责任</th>
-<th>问题与影响</th>
-<th>关闭条件</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>U06</td>
-<td>P1 / 布局、Store</td>
-<td>DSA 和 V4 布局已随纯 Cache 服务完成冒烟。Mamba 已接入布局和逐层等待，真实重载与最大对象 slot 的容量开销待验。见 <a href="history/linker-v2.html#fa-与-swa-的槽位放大">FA 与 SWA 的槽位放大</a>和<a href="linker/v2-block-size-alternatives.html">解决方案对比</a>。</td>
-<td>对拍 GLM packed draft、V4 rope/scale/state 与 Mamba checkpoint，确定后端对象大小和区域容量契约。</td>
-</tr>
-<tr>
-<td>U07</td>
-<td>P1 / 布局、部署</td>
-<td>格式版本、分片身份、旧盘隔离及 alias 策略未形成通用契约</td>
-<td>同内容不兼容格式必不命中；兼容共享可证明；稳定对象格式、ownership、transfer policy 和迁移范围写入能力矩阵。</td>
-</tr>
-<tr>
-<td>U08</td>
-<td>P1 / Linker、路由</td>
-<td>复制页分工依赖组内共享后端。节点级 <code>external_cache_stored</code> 可能阻止后来命中同页的请求向另一分支补写。</td>
-<td>验证各 rank 可读 owner 写入的页，覆盖空分片和请求间分支变化，并为需要补写的分支验证触发与发布规则。</td>
-</tr>
-<tr>
-<td>U09（Store Prefetch）</td>
-<td>P1 / Store、Linker、上游</td>
-<td>Cache 缺少 Prefetchable 后端能力，Linker 尚未消费 Lookup 的预取信号</td>
-<td>验证原请求下的准入、搬运、完成后重查和取消，保证跨 rank 的一致性。</td>
-</tr>
-<tr>
-<td>U09（设备 Prefetch）</td>
-<td>P1 / Linker、上游</td>
-<td><code>prefetch()</code> 尚未实现。</td>
-<td>验证私有槽位上的全层 Get、完成 Future、失败回退与取消保活，确保作业终止前槽位仍受保护。</td>
-</tr>
-<tr>
-<td>U10</td>
-<td>P1 / Linker、性能</td>
-<td>每轮仍访问 Store Lookup。轮询、Wait 回退及读写竞争的成本待量化。</td>
-<td>先以无结果复用为基线测查询次数、首层等待、p50/p95 TTFT、吞吐和 CPU。若加入结果复用，验证失效与 PrepareGet 准入。</td>
-</tr>
-<tr>
-<td>U13</td>
-<td>P1 / SGLang Linker、vLLM UCM Connector</td>
-<td>两侧的 page key 来源和 Block ID 生成规则不同，相同 token 前缀无法直接推出同一存储对象</td>
-<td>固定两侧版本建立 key 对照测试。验收各自 Lookup/Get/Put 的 ID 一致性、请求隔离，以及跨引擎复用的布局和命名空间条件。见 <a href="#u13-说明page-key-处理与-vllm-的差异">U13 说明</a>。</td>
-</tr>
-</tbody>
-</table>
-<h3 id="p2-部署与平台扩展">P2 部署与平台扩展</h3>
-<table>
-<thead>
-<tr>
-<th>编号</th>
-<th>优先级 / 责任</th>
-<th>问题与影响</th>
-<th>关闭条件</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>U11</td>
-<td>P2 / 部署、上游</td>
-<td>同一 DP 副本的单机检查与不同 DP 副本的 Cache 域隔离已实现。跨机多 DP、异构 TP 和旧版 SGLang 待验证。<strong>Ascend 尚未探索</strong>，包括设备绑定、事件和 DMA、Cache 读写及模型重载。</td>
-<td>固定各部署的版本和拓扑，验证布局兼容、路由可达、失败归约及资源回收。Ascend 单独探索并记录验收结果。</td>
-</tr>
-</tbody>
-</table>
-<p>Store Prefetch 完成后需重查可恢复范围，调度可以先恢复当前已命中的页。</p>
-<h3 id="u13-说明page-key-处理与-vllm-的差异">U13 说明：Page Key 处理与 vLLM 的差异</h3>
-<ul>
-<li><strong>SGLang Linker v2</strong> 接收 <code>PoolTransfer.keys</code> 中已生成的前缀 page key。分页和请求 namespace（如 <code>extra_key</code>、<code>cache_salt</code>）在上游参与计算。Linker 将布局指纹、section 名和 page key 拼接，以 BLAKE2b 生成 16 字节 Block ID。该入口拿到的是摘要，重算 token 级哈希链需要上游提供相应输入。</li>
-<li><strong>vLLM 侧 UCM Connector</strong> 的本地 <code>RequestHasher</code> 从 <code>request.all_token_ids</code> 按块生成哈希链。每个完整块的输入包括前一个块的哈希、当前块的 token 和请求 extra keys，外加 connector 提供的 namespace 元数据。链起点为默认 seed 或调用方传入的 <code>initial_hash</code>。</li>
-<li><strong>验收</strong> 用固定 token 序列对照页大小、前缀续接、<code>cache_salt</code> 和布局变化，记录两侧中间 key 与最终 Block ID。验证各自的读取和写回能定位同一对象。如果需要跨引擎复用，还需明确共同的内容标识、页粒度、对象字节布局和分片契约，并通过写入后跨端读取的字节对拍。</li>
-</ul>
-<p>SGLang 的 key 输入、作用范围和兼容性示例见 <a href="linker/page-keys.html">Page Key 与缓存身份</a>。本地实现入口为 SGLang 侧 UCM <code>ucm/integration/sglang/v2/device_layout.py</code> 的 <code>SectionLayout.block_ids()</code>，以及 vLLM 侧 UCM <code>ucm/integration/vllm/request_hasher.py</code> 的 <code>RequestHasher.make_request_block_hasher()</code>。</p>
+<p><a href="index.html#待办与关闭条件">查看 UCM 首页的完整待办与关闭条件</a>。</p>
 <h2 id="5-实施与验收顺序">5. 实施与验收顺序</h2>
 <ol>
 <li>固定本地 C++/binding 契约和可用后端，关闭 U01；同步确定 U02 的线程模型，补 U03/U04 的协议与故障验证，并按 U12 验收真实后端的节点 Put 与 Store 下沉完成边界。</li>
