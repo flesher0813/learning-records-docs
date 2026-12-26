@@ -4477,13 +4477,13 @@
 
 <h1 id="ucm-外部缓存接入">UCM · 外部缓存接入</h1>
 <h2 id="linker-v2-与-store-v2-优先验收">Linker v2 与 Store v2 · 优先验收</h2>
-<p><strong>建议先验证真实缓存重载（U01）。</strong> GLM-5.2 和 DeepSeek V4 已完成纯 Cache Store 服务冒烟。下一步是强制 HBM miss，确认 Store 命中后能够重载，且读回字节与推理输出一致。</p>
+<p><strong>HiCache 和 External Linker v2 均已实测启动成功。</strong> 下一项验收是 U01，强制 HBM miss 后验证两条路径的缓存命中和重载。</p>
 <ol>
 <li><strong>U01 · 真实缓存重载</strong>。强制 HBM miss，验证 Store 命中、读回字节、推理输出及槽位回收。</li>
 <li><strong>U02–U04 · 并发与失败收尾</strong>。覆盖提交和轮询失败、取消、reset/close 及延迟设备事件。</li>
 <li><strong>U12 · Cache → Posix 下沉</strong>。接通内置 Posix 后，验证独立回执、持久化、失败回收和背压。</li>
 </ol>
-<p>状态来自 2026-11-17 的验收记录。首项顺序按现有记录建议，实际进展以最新联调结果为准。</p>
+<p>启动状态来自最新联调反馈。其余条目沿用 2026-11-17 的验收记录。</p>
 <p><a href="#待办与关闭条件">完整待办与关闭条件</a> · <a href="store-v2-upgrade.html#3-实现与验证进展">已验证范围</a> · <a href="linker/v2-current.html">Store Adapter 实现</a></p>
 <h2 id="待办与关闭条件">待办与关闭条件</h2>
 <p>P0 用于首版正确性和资源回收验收，P1 用于恢复能力、路由和性能验收，P2 用于部署与平台扩展。责任栏标记模块边界。沿用现有问题编号，U05 已移出范围，U09 分别跟踪 Store Prefetch 和设备 Prefetch。</p>
@@ -4501,7 +4501,7 @@
 <tr>
 <td>U01</td>
 <td>P0 / Store</td>
-<td>GLM-5.2 和 DeepSeek V4 的纯 Cache 启动与运行已通过。纯 Cache 命中重载待验，内置 Posix 尚未接通。</td>
+<td>HiCache 和 Linker v2 均已实测启动成功。强制 HBM miss 后的命中重载待验。Cache → Posix 下沉见 U12。</td>
 <td>强制 HBM miss 后验证 Cache 命中重载、字节及输出一致性，验证 pin/alloc、失败回收和下沉，明确可见性及持久化承诺。</td>
 </tr>
 <tr>

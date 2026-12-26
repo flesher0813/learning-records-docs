@@ -4360,7 +4360,7 @@
 <blockquote>
 <p><a href="linker/v2-current.html">Store Adapter 实现</a></p>
 </blockquote>
-<p>设计初稿基线为 2026-11-12 的本地 UCM <code>be54736cf009c9cee0a975ad67ef856787bb0d6f</code>。本次进展按 2026-11-17 的本地 <code>feature_ucm_v2_sgl</code>（<code>6013d88a</code>）核对。GLM-5.2 和 DeepSeek V4 已在纯 Cache Store 配置下完成服务启动与运行冒烟。Ascend 相关适配和运行行为尚未探索。</p>
+<p>设计初稿基线为 2026-11-12 的本地 UCM <code>be54736cf009c9cee0a975ad67ef856787bb0d6f</code>。原验收记录按 2026-11-17 的本地 <code>feature_ucm_v2_sgl</code>（<code>6013d88a</code>）核对。GLM-5.2 和 DeepSeek V4 已在纯 Cache Store 配置下完成服务启动与运行冒烟。Ascend 相关适配和运行行为尚未探索。</p>
 <p>本文记录 Store v2 的设计契约和带版本的验收证据。调用细节统一见 <a href="linker/v2-current.html">Linker v2 当前实现</a>，问题状态以 <a href="index.html#待办与关闭条件">UCM 首页</a> 为入口。</p>
 <h2 id="1-升级要解决什么">1. 升级要解决什么</h2>
 <p>UCM v2 的接口目标是性能、稳定性和扩展性：用 Store 协议承载不同介质，以 Scheduler/Worker 分离控制与传输，用 Entry/Pipe/Peer 编排拓扑，让模型布局、请求恢复策略和存储实现可以分别演进。结合 learning records，验收需要落到以下结果。</p>
@@ -4439,6 +4439,7 @@
 </tbody>
 </table>
 <h2 id="3-实现与验证进展">3. 实现与验证进展</h2>
+<p>最新联调确认 HiCache 和 External Linker v2 均已启动成功。强制 HBM miss 后的命中重载、字节和输出对拍仍按 <a href="index.html#待办与关闭条件">U01</a> 跟踪。下表保留原验收记录及其适用范围。</p>
 <table>
 <thead>
 <tr>
