@@ -14,7 +14,7 @@
         <link rel="prev" href="../vllm/ascend/glm-5-2-ascend-0-23-0rc1.html">
       
       
-        <link rel="next" href="scheduler/index.html">
+        <link rel="next" href="scheduler/scheduler-flow.html">
       
       
         
@@ -25,7 +25,7 @@
     
     
       
-        <title>SGLang 推理流程 - Learning Records</title>
+        <title>概览 - Learning Records</title>
       
     
     
@@ -104,7 +104,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              SGLang 推理流程
+              概览
             
           </span>
         </div>
@@ -1115,7 +1115,7 @@
   <span class="md-ellipsis">
     
   
-    SGLang 推理流程
+    概览
   
 
     
@@ -1133,7 +1133,7 @@
   <span class="md-ellipsis">
     
   
-    SGLang 推理流程
+    概览
   
 
     
@@ -1181,10 +1181,21 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#缓存命中" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        缓存命中
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#本目录" class="md-nav__link">
     <span class="md-ellipsis">
       
-        本目录
+        对比与实验
       
     </span>
   </a>
@@ -1228,7 +1239,7 @@
   <span class="md-ellipsis">
     
   
-    Scheduler
+    请求调度
   
 
     
@@ -1244,39 +1255,11 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Scheduler
+    请求调度
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="scheduler/index.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Scheduler
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -1320,7 +1303,7 @@
   <span class="md-ellipsis">
     
   
-    预填充准入
+    预填充准入与预算
   
 
     
@@ -1348,7 +1331,7 @@
   <span class="md-ellipsis">
     
   
-    请求时序
+    请求时序与重叠执行
   
 
     
@@ -1434,7 +1417,7 @@
   <span class="md-ellipsis">
     
   
-    SGLang · 启动与缓存对象交接
+    启动与对象交接
   
 
     
@@ -1462,7 +1445,7 @@
   <span class="md-ellipsis">
     
   
-    模型容量与显存计算
+    容量与显存计算
   
 
     
@@ -1491,6 +1474,34 @@
     
   
     运行时分配与前缀复用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="unified-radix-cache/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unified Radix Cache
   
 
     
@@ -1540,7 +1551,7 @@
   <span class="md-ellipsis">
     
   
-    HiCache
+    缓存命中
   
 
     
@@ -1553,6 +1564,56 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    缓存命中
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4_1" id="__nav_3_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4_1">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1576,35 +1637,7 @@
   <span class="md-ellipsis">
     
   
-    HiCache
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="hicache/hf3fs.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    HiCache HF3FS Storage Notes
+    Host 命中与回载
   
 
     
@@ -1632,7 +1665,35 @@
   <span class="md-ellipsis">
     
   
-    HiCache 页缓冲区与地址计算
+    页缓冲区与地址计算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hicache/hf3fs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HF3FS 存储后端
   
 
     
@@ -1672,17 +1733,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_2" >
         
           
-          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_4_2" id="__nav_3_4_2_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Unified Radix Cache
+    Linker
   
 
     
@@ -1693,12 +1754,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_5">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Unified Radix Cache
+    Linker
   
 
           </label>
@@ -1711,14 +1772,42 @@
   
   
     <li class="md-nav__item">
-      <a href="unified-radix-cache/index.html" class="md-nav__link">
+      <a href="linker.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    SGLang Unified Radix Cache 集成
+    外部命中与逐层加载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="faq.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    设备池与传输 FAQ
   
 
     
@@ -1740,29 +1829,9 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="faq.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    SGLang FAQ
-  
-
-    
-  </span>
-  
-  
-
-      </a>
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -4372,10 +4441,21 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#缓存命中" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        缓存命中
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#本目录" class="md-nav__link">
     <span class="md-ellipsis">
       
-        本目录
+        对比与实验
       
     </span>
   </a>
@@ -4400,7 +4480,22 @@
 
 
 <h1 id="sglang-推理流程">SGLang 推理流程</h1>
-<p>先看 <a href="../comparison/index.html">vLLM V1 与 SGLang SRT 架构对比</a>，定位调度器和执行端的职责。跟踪单个请求时，按下列顺序阅读。</p>
+<p>先从<a href="scheduler/scheduler-flow.html">调度主流程</a>看一轮如何选批，再沿请求行与 KV 槽位找到实际数据。排查缓存命中时，先辨认数据位于设备、Host 还是外部存储。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
+<pre class="mermaid"><code>flowchart TD
+    A["Scheduler.ingest_requests()"] --&gt; B["Scheduler.get_next_batch_to_run()"]
+    B --&gt;|尝试预填充| C["Scheduler._scan_waiting_queue()"]
+    C --&gt; D["匹配前缀，PrefillAdder 检查预算与回载条件"]
+    D --&gt;|获准组批| E["ScheduleBatch.prepare_for_extend()"]
+    B --&gt;|本轮没有新批次且可解码| F["Scheduler.update_running_batch()"]
+    F --&gt;|资源允许| G["ScheduleBatch.prepare_for_decode()"]
+    E --&gt; H["Scheduler.run_batch()"]
+    G --&gt; H
+    H --&gt; I["TpModelWorker 调用 ModelRunner.forward()"]
+    I --&gt; J["Scheduler.process_batch_result() 分派结果"]
+    J --&gt;|下一轮| B</code></pre>
+</div>
+<p>图示跟踪普通生成循环。启用重叠执行时，当前提交的批次和正在回收的批次可能不同。</p>
 <h2 id="从请求到输出">从请求到输出</h2>
 <ol>
 <li><a href="scheduler/scheduler-flow.html">Scheduler 主流程</a> · 请求在哪里入队，调度器何时构造 batch？</li>
@@ -4428,18 +4523,33 @@
 <td>如何复用前缀？</td>
 <td><a href="unified-radix-cache/index.html">LMCache 与 Unified Radix Cache</a></td>
 </tr>
+</tbody>
+</table>
+<h2 id="缓存命中">缓存命中</h2>
+<p>先看设备前缀长度，再确认调度器通过哪条路径恢复后续页面。两种配置都可能报告 <code>host_hit_length</code>，实际数据来源要结合命中标记和回载组件判断。</p>
+<table>
+<thead>
 <tr>
-<td>如何接入外部存储？</td>
-<td><a href="../ucm/index.html">HiCache 与 External Linker</a> · <a href="hicache/hf3fs.html">HF3FS 存储笔记</a></td>
+<th>路径</th>
+<th>从哪里恢复</th>
+<th>跟踪入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="hicache/index.html">HiCache</a></td>
+<td>从 Host 缓冲区回载，存储后端可先预取到 Host</td>
+<td><a href="hicache/page-buffer.html">页地址</a> · <a href="hicache/hf3fs.html">HF3FS</a></td>
+</tr>
+<tr>
+<td><a href="linker.html">Linker</a></td>
+<td>外部后端向请求持有的设备槽位加载</td>
+<td><a href="faq.html">设备池与传输 FAQ</a> · <a href="../ucm/linker/v2-current.html">UCM Store Adapter</a></td>
 </tr>
 </tbody>
 </table>
-<p>排查具体问题可先查 <a href="faq.html">SGLang FAQ</a>。</p>
-<h2 id="本目录">本目录</h2>
-<ul>
-<li><a href="hicache/index.html">HiCache</a></li>
-<li><a href="scheduler/index.html">Scheduler</a></li>
-</ul>
+<h2 id="本目录">对比与实验</h2>
+<p><a href="../comparison/index.html#schedule">引擎调度对比</a> · <a href="../labs/engine-comparison.html?mode=schedule">逐轮调整预算</a> · <a href="../labs/prefetch.html">HiCache 预取实验</a></p>
 <p><a href="../index.html">返回上级目录</a></p>
 
 
@@ -4493,13 +4603,13 @@
         
         
           
-          <a href="scheduler/index.html" class="md-footer__link md-footer__link--next" aria-label="下一页: Scheduler">
+          <a href="scheduler/scheduler-flow.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 调度主流程">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                Scheduler
+                调度主流程
               </div>
             </div>
             <div class="md-footer__button md-icon">

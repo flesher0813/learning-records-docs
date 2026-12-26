@@ -25,7 +25,7 @@
     
     
       
-        <title>预填充准入 - Learning Records</title>
+        <title>预填充准入与预算 - Learning Records</title>
       
     
     
@@ -104,7 +104,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              预填充准入
+              预填充准入与预算
             
           </span>
         </div>
@@ -1106,7 +1106,7 @@
   <span class="md-ellipsis">
     
   
-    SGLang 推理流程
+    概览
   
 
     
@@ -1150,7 +1150,7 @@
   <span class="md-ellipsis">
     
   
-    Scheduler
+    请求调度
   
 
     
@@ -1166,39 +1166,11 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Scheduler
+    请求调度
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="index.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Scheduler
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -1251,7 +1223,7 @@
   <span class="md-ellipsis">
     
   
-    预填充准入
+    预填充准入与预算
   
 
     
@@ -1269,7 +1241,7 @@
   <span class="md-ellipsis">
     
   
-    预填充准入
+    预填充准入与预算
   
 
     
@@ -1295,10 +1267,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-prefilladder-是干什么的" class="md-nav__link">
+  <a href="#一次准入检查" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. PrefillAdder 是干什么的
+        一次准入检查
       
     </span>
   </a>
@@ -1306,77 +1278,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-它解决的核心问题" class="md-nav__link">
+  <a href="#三种预算分别限制什么" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. 它解决的核心问题
+        三种预算分别限制什么
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-它的输入是什么" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. 它的输入是什么
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-为什么它不只看输入-token-数" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. 为什么它不只看输入 token 数
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-三组重要预算变量" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. 三组重要预算变量
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="5. 三组重要预算变量">
+    <nav class="md-nav" aria-label="三种预算分别限制什么">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#51-rem_input_tokens" class="md-nav__link">
+  <a href="#长请求与未来解码" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.1 rem_input_tokens
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#52-rem_chunk_tokens" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.2 rem_chunk_tokens
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#53-rem_total_tokens" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.3 rem_total_tokens
+        长请求与未来解码
       
     </span>
   </a>
@@ -1389,10 +1306,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-new_token_ratio-是什么意思" class="md-nav__link">
+  <a href="#为什么请求已接收扫描却停止" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. new_token_ratio 是什么意思
+        为什么请求已接收，扫描却停止
       
     </span>
   </a>
@@ -1400,159 +1317,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#7-rem_total_token_offset-和-cur_rem_token_offset" class="md-nav__link">
+  <a href="#分块续算与优先级抢占" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7. rem_total_token_offset 和 cur_rem_token_offset
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="7. rem_total_token_offset 和 cur_rem_token_offset">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#71-rem_total_token_offset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.1 rem_total_token_offset
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#72-cur_rem_token_offset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.2 cur_rem_token_offset
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-为什么要-ceil_paged_tokens" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8. 为什么要 ceil_paged_tokens()
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#9-add_one_req-的判断逻辑" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9. add_one_req() 的判断逻辑
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#10-为什么要-lock-radix-node" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. 为什么要 lock radix node
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#11-host_hit_length-是什么" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        11. host_hit_length 是什么
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#12-为什么-total_tokens-里要加未来-decode-预算" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12. 为什么 total_tokens 里要加未来 decode 预算
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#13-add_chunked_req-是怎么工作的" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        13. add_chunked_req() 是怎么工作的
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#14-add_one_req_ignore_eos-为什么单独存在" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14. add_one_req_ignore_eos() 为什么单独存在
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#15-preemption-是如何发生的" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        15. preemption 是如何发生的
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#16-prefilladder-产出的结果" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16. PrefillAdder 产出的结果
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#17-它和-scheduler-的关系" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        17. 它和 scheduler 的关系
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#18-为什么-prefilladder-很关键" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        18. 为什么 PrefillAdder 很关键
+        分块续算与优先级抢占
       
     </span>
   </a>
@@ -1582,7 +1350,7 @@
   <span class="md-ellipsis">
     
   
-    请求时序
+    请求时序与重叠执行
   
 
     
@@ -1668,7 +1436,7 @@
   <span class="md-ellipsis">
     
   
-    SGLang · 启动与缓存对象交接
+    启动与对象交接
   
 
     
@@ -1696,7 +1464,7 @@
   <span class="md-ellipsis">
     
   
-    模型容量与显存计算
+    容量与显存计算
   
 
     
@@ -1725,6 +1493,34 @@
     
   
     运行时分配与前缀复用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unified-radix-cache/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unified Radix Cache
   
 
     
@@ -1774,7 +1570,7 @@
   <span class="md-ellipsis">
     
   
-    HiCache
+    缓存命中
   
 
     
@@ -1787,6 +1583,56 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    缓存命中
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4_1" id="__nav_3_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4_1">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1810,35 +1656,7 @@
   <span class="md-ellipsis">
     
   
-    HiCache
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../hicache/hf3fs.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    HiCache HF3FS Storage Notes
+    Host 命中与回载
   
 
     
@@ -1866,7 +1684,35 @@
   <span class="md-ellipsis">
     
   
-    HiCache 页缓冲区与地址计算
+    页缓冲区与地址计算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hicache/hf3fs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HF3FS 存储后端
   
 
     
@@ -1906,17 +1752,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_2" >
         
           
-          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_4_2" id="__nav_3_4_2_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Unified Radix Cache
+    Linker
   
 
     
@@ -1927,12 +1773,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_5">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Unified Radix Cache
+    Linker
   
 
           </label>
@@ -1945,14 +1791,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../unified-radix-cache/index.html" class="md-nav__link">
+      <a href="../linker.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    SGLang Unified Radix Cache 集成
+    外部命中与逐层加载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    设备池与传输 FAQ
   
 
     
@@ -1974,29 +1848,9 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../faq.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    SGLang FAQ
-  
-
-    
-  </span>
-  
-  
-
-      </a>
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -4584,10 +4438,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-prefilladder-是干什么的" class="md-nav__link">
+  <a href="#一次准入检查" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. PrefillAdder 是干什么的
+        一次准入检查
       
     </span>
   </a>
@@ -4595,77 +4449,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-它解决的核心问题" class="md-nav__link">
+  <a href="#三种预算分别限制什么" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. 它解决的核心问题
+        三种预算分别限制什么
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-它的输入是什么" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. 它的输入是什么
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-为什么它不只看输入-token-数" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. 为什么它不只看输入 token 数
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-三组重要预算变量" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. 三组重要预算变量
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="5. 三组重要预算变量">
+    <nav class="md-nav" aria-label="三种预算分别限制什么">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#51-rem_input_tokens" class="md-nav__link">
+  <a href="#长请求与未来解码" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.1 rem_input_tokens
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#52-rem_chunk_tokens" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.2 rem_chunk_tokens
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#53-rem_total_tokens" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.3 rem_total_tokens
+        长请求与未来解码
       
     </span>
   </a>
@@ -4678,10 +4477,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-new_token_ratio-是什么意思" class="md-nav__link">
+  <a href="#为什么请求已接收扫描却停止" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. new_token_ratio 是什么意思
+        为什么请求已接收，扫描却停止
       
     </span>
   </a>
@@ -4689,159 +4488,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#7-rem_total_token_offset-和-cur_rem_token_offset" class="md-nav__link">
+  <a href="#分块续算与优先级抢占" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7. rem_total_token_offset 和 cur_rem_token_offset
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="7. rem_total_token_offset 和 cur_rem_token_offset">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#71-rem_total_token_offset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.1 rem_total_token_offset
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#72-cur_rem_token_offset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.2 cur_rem_token_offset
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-为什么要-ceil_paged_tokens" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8. 为什么要 ceil_paged_tokens()
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#9-add_one_req-的判断逻辑" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9. add_one_req() 的判断逻辑
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#10-为什么要-lock-radix-node" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. 为什么要 lock radix node
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#11-host_hit_length-是什么" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        11. host_hit_length 是什么
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#12-为什么-total_tokens-里要加未来-decode-预算" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12. 为什么 total_tokens 里要加未来 decode 预算
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#13-add_chunked_req-是怎么工作的" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        13. add_chunked_req() 是怎么工作的
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#14-add_one_req_ignore_eos-为什么单独存在" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14. add_one_req_ignore_eos() 为什么单独存在
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#15-preemption-是如何发生的" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        15. preemption 是如何发生的
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#16-prefilladder-产出的结果" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16. PrefillAdder 产出的结果
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#17-它和-scheduler-的关系" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        17. 它和 scheduler 的关系
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#18-为什么-prefilladder-很关键" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        18. 为什么 PrefillAdder 很关键
+        分块续算与优先级抢占
       
     </span>
   </a>
@@ -4866,309 +4516,100 @@
 
 
 <h1 id="sglang-prefilladder-源码梳理">SGLang <code>PrefillAdder</code> 源码梳理</h1>
-<blockquote>
-<p><strong>源码导读</strong> · 从候选请求到可执行批次。 <a href="scheduler-flow.html">调度主流程</a></p>
-</blockquote>
-<h2 id="1-prefilladder-是干什么的">1. <code>PrefillAdder</code> 是干什么的</h2>
-<p><code>schedule_policy.py</code> 中的 <code>PrefillAdder</code> 在 Scheduler 构造 <code>ScheduleBatch</code> 前估算候选请求的开销。它根据前缀命中、页对齐、输入预算和后续解码预留决定本轮准入范围。实际张量分配见 <a href="../kv-cache/runtime.html">KV 分配流程</a>。</p>
-<h2 id="2-它解决的核心问题">2. 它解决的核心问题</h2>
-<p>如果 scheduler 只是简单从 <code>waiting_queue</code> 取前几个请求，很容易出问题：</p>
-<ol>
-<li>这轮 prefill 的输入 token 可能太多</li>
-<li>后续 decode 预留空间可能不够</li>
-<li>某些请求前缀命中 cache，可以更便宜地加入</li>
-<li>长请求可能需要 chunked prefill</li>
-<li>高优先级请求可能需要抢占低优先级运行请求</li>
-</ol>
-<p><code>PrefillAdder</code> 就是在解决这几个问题。</p>
-<h2 id="3-它的输入是什么">3. 它的输入是什么</h2>
-<p>构造参数在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/schedule_policy.py:306</code></li>
-</ul>
-<p>最关键的输入有：</p>
-<ul>
-<li><code>page_size</code></li>
-<li><code>tree_cache</code></li>
-<li><code>token_to_kv_pool_allocator</code></li>
-<li><code>running_batch</code></li>
-<li><code>new_token_ratio</code></li>
-<li><code>rem_input_tokens</code></li>
-<li><code>rem_chunk_tokens</code></li>
-<li><code>mixed_with_decode_tokens</code></li>
-<li><code>priority_scheduling_preemption_threshold</code></li>
-</ul>
-<p>这些参数决定了它对“本轮还能装下多少 prefill”的判断。</p>
-<h2 id="4-为什么它不只看输入-token-数">4. 为什么它不只看输入 token 数</h2>
-<p>这是理解 <code>PrefillAdder</code> 的关键。</p>
-<p>它不是只关心：</p>
-<ul>
-<li>这轮 prompt 要 prefill 多少 token</li>
-</ul>
-<p>它还关心：</p>
-<ul>
-<li>这些请求未来还会继续 decode 多久</li>
-</ul>
-<p>所以它估算的是两类预算：</p>
-<ol>
-<li>当前 prefill 输入预算</li>
-<li>未来 decode 增长预算</li>
-</ol>
-<p>这也是 <code>new_token_ratio</code> 出现的原因。</p>
-<h2 id="5-三组重要预算变量">5. 三组重要预算变量</h2>
-<h3 id="51-rem_input_tokens">5.1 <code>rem_input_tokens</code></h3>
-<p>表示这轮 prefill 输入还能塞多少 token。</p>
-<p>这个预算主要防止：</p>
-<ul>
-<li>单轮 prefill 太大</li>
-<li>首 token latency 过高</li>
-<li>GPU 单轮 forward 太重</li>
-</ul>
-<h3 id="52-rem_chunk_tokens">5.2 <code>rem_chunk_tokens</code></h3>
-<p>表示如果开启 chunked prefill，这一轮最多还能切多少 token 进来。</p>
-<p>这个预算主要服务于：</p>
-<ul>
-<li>超长 prompt 分块进入</li>
-</ul>
-<h3 id="53-rem_total_tokens">5.3 <code>rem_total_tokens</code></h3>
-<p>它不是单纯的“本轮输入 token 剩余额度”，而更接近：</p>
-<ul>
-<li>当前可用 KV + 可驱逐 KV</li>
-<li>减去 running batch 和本轮已选请求未来的保守 decode 预留</li>
-</ul>
-<p>对应属性在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/schedule_policy.py</code> 中 <code>rem_total_tokens</code></li>
-</ul>
-<p>它的核心表达式可以概括成：</p>
-<div class="highlight"><pre><span></span><code>available_and_evictable - rem_total_token_offset
+<p><strong>判断一个请求能否执行，先看 <code>outcome.admitted</code>。判断下一条请求是否还有机会，再看 <code>outcome.scan_verdict</code>。</strong> 这两个结果分别描述当前候选和后续扫描。</p>
+<p>2026-12-26 核对 SGLang <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L204">33c3d594c1</a>。普通生成路径由 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L5833"><code>Scheduler._scan_waiting_queue()</code></a> 在前缀匹配作用域内调用 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L974"><code>PrefillAdder.add_one_req()</code></a>。调用位置见 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L5910">scheduler.py</a>。</p>
+<p><a id="1-prefilladder-是干什么的"></a><a id="2-它解决的核心问题"></a><a id="3-它的输入是什么"></a><a id="8-为什么要-ceil_paged_tokens"></a><a id="9-add_one_req-的判断逻辑"></a><a id="17-它和-scheduler-的关系"></a></p>
+<h2 id="一次准入检查">一次准入检查</h2>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
+<pre class="mermaid"><code>flowchart TD
+    A["Scheduler._scan_waiting_queue()"] --&gt; B["匹配前缀，检查预取是否就绪"]
+    B --&gt; C["PrefillAdder.add_one_req()"]
+    C --&gt; I{"通过初筛且需要回载？"}
+    I --&gt;|需要| J["tree_cache.init_load_back()"]
+    I --&gt;|无需回载| D
+    J --&gt; D["评估容量与本轮可处理的长度"]
+    D --&gt; E{"能提交本次准入？"}
+    E --&gt;|能| F["PrefillAdder._commit_prefill_admission()&lt;br/&gt;设置 extend_end、锁定前缀、扣减预算"]
+    E --&gt;|暂缓或拒绝| G["返回 PrefillOutcome"]
+    F --&gt; G
+    G --&gt; H["Scheduler 分别检查 admitted 和 scan_verdict"]</code></pre>
+</div>
+<p><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L1197"><code>PrefillAdder._select_prefill_admission()</code></a> 选择本轮的输入区间；<a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L1341"><code>_commit_prefill_admission()</code></a> 写入 <code>req.extend_end = prefix_len + extend_len</code>，用 <code>tree_cache.lock(req.last_node)</code> 保护复用的前缀，记录准入并更新预算。<a href="../hicache/index.html">HiCache</a> 或 <a href="../linker.html">Linker</a> 回载可提前占用设备槽位。剩余输入的写入槽位申请发生在后续 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/schedule_batch.py#L917"><code>ScheduleBatch.prepare_for_extend()</code></a>。</p>
+<p><a id="4-为什么它不只看输入-token-数"></a><a id="5-三组重要预算变量"></a><a id="51-rem_input_tokens"></a><a id="52-rem_chunk_tokens"></a><a id="53-rem_total_tokens"></a><a id="72-cur_rem_token_offset"></a><a id="10-为什么要-lock-radix-node"></a></p>
+<h2 id="三种预算分别限制什么">三种预算分别限制什么</h2>
+<table>
+<thead>
+<tr>
+<th>约束</th>
+<th>观察位置</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计算量</td>
+<td><code>rem_input_tokens</code></td>
+<td>限制这一轮新增的预填充工作</td>
+</tr>
+<tr>
+<td>分块</td>
+<td><code>rem_chunk_tokens</code>、<code>rem_block_tokens</code></td>
+<td>限制本段长度，具体走哪项由模式决定</td>
+</tr>
+<tr>
+<td>存储与状态</td>
+<td><code>memory_budget</code>、<code>_prefill_charge()</code></td>
+<td>检查 KV 容量、请求行预留和额外状态槽</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L1179"><code>PrefillAdder._prefill_charge()</code></a> 返回两个量，分别是 token 容量与状态槽。该函数中的 token 计算为</p>
+<div class="highlight"><pre><span></span><code>total_tokens = input_tokens - req.prefix_len
+             + output_tokens
+             + per_req_token_overhead
+             + memory_budget.request_slot_reserve(req)
 </code></pre></div>
-<p>这里的 <code>rem_total_token_offset</code> 里，不只包含当前 prefill 输入，还包含未来 decode 的保守估计。</p>
-<h2 id="6-new_token_ratio-是什么意思">6. <code>new_token_ratio</code> 是什么意思</h2>
-<p><code>new_token_ratio</code> 是 scheduler 用来估算未来 decode 开销的一个折中因子。</p>
-<p>直觉上：</p>
+<p>前缀命中减少新算量。若命中位于 Host，恢复到设备仍要有目标空间。页对齐也会让物理消耗超过实际输入长度。例如每页 16 个位置，独立新申请的 17 个位置需两页。续写已有尾页时要结合前缀长度计算。参见 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L454"><code>ceil_paged_tokens()</code></a> 和 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L872"><code>_storage_tokens()</code></a>。</p>
+<p><a id="6-new_token_ratio-是什么意思"></a><a id="7-rem_total_token_offset-和-cur_rem_token_offset"></a><a id="71-rem_total_token_offset"></a><a id="11-host_hit_length-是什么"></a><a id="13-add_chunked_req-是怎么工作的"></a></p>
+<h3 id="长请求与未来解码">长请求与未来解码</h3>
+<p><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L826"><code>_decode_projection()</code></a> 和 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L839"><code>_decode_bound()</code></a> 提供解码需求的估计和边界。<code>new_token_ratio</code> 用于理解未来输出预留的保守程度，具体开销还取决于请求长度、缓存和预算实现。旧笔记中的 <code>rem_total_token_offset</code>、<code>cur_rem_token_offset</code> 分别用于解释长期预留和当前占用。此版本沿 <code>memory_budget</code> 与 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L539"><code>_update_prefill_budget()</code></a> 追踪扣减。</p>
+<p>对忽略 EOS 的请求，核对 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L887"><code>_exact_length()</code></a> 和剩余输出长度。旧调用链里的 <code>add_one_req_ignore_eos()</code> 属于早期接口。调试新版本从 <code>add_one_req()</code> 和长度估计分支进入。</p>
+<p><a id="15-preemption-是如何发生的"></a><a id="16-prefilladder-产出的结果"></a><a id="18-为什么-prefilladder-很关键"></a></p>
+<h2 id="为什么请求已接收扫描却停止">为什么请求已接收，扫描却停止</h2>
+<p>假定剩余输入预算为 8，内存和分块均充足。候选 A 的提示词长 24，设备已命中 16，本轮实际扣减 8。A 可被接收，同时 <code>rem_input_tokens</code> 降至 0。<a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L458"><code>budget_state()</code></a> 在没有更早命中容量限制时返回 <code>OTHER</code>，候选 B 留待以后。</p>
+<table>
+<thead>
+<tr>
+<th>扫描结果</th>
+<th><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L5916">Scheduler 的处理</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CONTINUE</code></td>
+<td>可以继续看下一条候选</td>
+</tr>
+<tr>
+<td><code>NO_TOKEN</code></td>
+<td>按 <code>batch_is_full_after_no_token(req)</code> 更新满批状态，检查当前请求是否已接收，并停止扫描</td>
+</tr>
+<tr>
+<td><code>OTHER</code></td>
+<td>输入或分块等限制触发，停止本轮扫描</td>
+</tr>
+<tr>
+<td><code>UNSCHEDULABLE</code></td>
+<td>把该请求单独记入不可调度集合，继续检查后续候选</td>
+</tr>
+</tbody>
+</table>
+<p><a id="12-为什么-total_tokens-里要加未来-decode-预算"></a><a id="14-add_one_req_ignore_eos-为什么单独存在"></a></p>
+<h2 id="分块续算与优先级抢占">分块续算与优先级抢占</h2>
 <ul>
-<li>如果每个请求都按 <code>max_new_tokens</code> 完整预留，会太保守</li>
-<li>如果完全不预留，又容易在 decode 阶段爆内存</li>
+<li><strong>分块续算</strong>。提交时若 <code>admission.is_chunked</code> 成立，记录 <code>new_chunked_req</code>。后续由 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L5665"><code>Scheduler._get_new_batch_prefill_raw()</code></a> 准备下一段，再调用 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L692"><code>PrefillAdder.add_chunked_req()</code></a>。<a href="scheduler-sequence.html#chunk">查看跨轮算例</a></li>
+<li><strong>优先级抢占</strong>。准入槽位紧张且启用优先级抢占时，<a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L5886">Scheduler 的候选扫描</a> 可以调用 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L1357"><code>PrefillAdder.preempt_to_schedule()</code></a>。若压力发生在已运行请求的解码阶段，查看<a href="scheduler-flow.html#decode-pressure">解码撤回</a>。</li>
 </ul>
-<p>所以 SGLang 采用：</p>
-<ul>
-<li><code>max_new_tokens * new_token_ratio</code></li>
-</ul>
-<p>来近似未来还会增长多少 token。</p>
-<p>这意味着 <code>PrefillAdder</code> 在 admission 时考虑的是：</p>
-<ul>
-<li>“这个请求不仅要占当前 prefill 输入，还要占未来一部分 decode 空间”</li>
-</ul>
-<h2 id="7-rem_total_token_offset-和-cur_rem_token_offset">7. <code>rem_total_token_offset</code> 和 <code>cur_rem_token_offset</code></h2>
-<p>这两个变量容易混。</p>
-<h3 id="71-rem_total_token_offset">7.1 <code>rem_total_token_offset</code></h3>
-<p>表示已经为：</p>
-<ul>
-<li>running batch</li>
-<li>本轮已接纳请求</li>
-</ul>
-<p>保守预留的总 token 偏移量。</p>
-<p>它主要包含：</p>
-<ul>
-<li>当前 extend input</li>
-<li>未来 decode 估计</li>
-</ul>
-<h3 id="72-cur_rem_token_offset">7.2 <code>cur_rem_token_offset</code></h3>
-<p>更偏向：</p>
-<ul>
-<li>当前这一轮 prefill 实际已经吃掉多少输入预算</li>
-</ul>
-<p>因此两者的差别是：</p>
-<ul>
-<li><code>rem_total_token_offset</code> 更偏“长期保守预算”</li>
-<li><code>cur_rem_token_offset</code> 更偏“当前批次即将马上发生的输入开销”</li>
-</ul>
-<h2 id="8-为什么要-ceil_paged_tokens">8. 为什么要 <code>ceil_paged_tokens()</code></h2>
-<p>函数在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/schedule_policy.py</code> 中 <code>ceil_paged_tokens</code></li>
-</ul>
-<p>作用是：</p>
-<ul>
-<li>如果系统启用了分页 KV</li>
-<li>某个请求真实需要 <code>n</code> 个 token</li>
-<li>admission 时要按 page 对齐后的 token 数计算预算</li>
-</ul>
-<p>这样估算会更保守，但更符合实际内存占用。</p>
-<p>所以对 paged allocator 而言，<code>PrefillAdder</code> 不是按原始 token 数，而是按：</p>
-<ul>
-<li>向上 page 对齐后的 token 数</li>
-</ul>
-<p>来做预算。</p>
-<h2 id="9-add_one_req-的判断逻辑">9. <code>add_one_req()</code> 的判断逻辑</h2>
-<p>核心入口在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/schedule_policy.py:544</code></li>
-</ul>
-<p>它可以概括成下面这段伪时序：</p>
-<div class="highlight"><pre><span></span><code>req.init_next_round_input(tree_cache) 之后
-  -&gt; 计算 total_tokens = extend_input_len + 未来decode保守估计
-  -&gt; 计算 real_input_tokens = extend_input_len - host_hit_length
-  -&gt; 看 total_tokens 是否超过 rem_total_tokens
-  -&gt; 看 input_tokens 是否超过 rem_input_tokens
-  -&gt; 对 req.last_node 加锁
-  -&gt; 若需要，从 host cache 回填前缀
-  -&gt; 重新计算 prefix / extend_input_len
-  -&gt; 决定：
-     - 正常加入
-     - 切 chunk
-     - 拒绝
-</code></pre></div>
-<p>这里同时把三件事揉在一起了：</p>
-<ol>
-<li>cache hit 带来的节省</li>
-<li>host cache 回填带来的 prefix 延长</li>
-<li>future decode 带来的预留</li>
-</ol>
-<h2 id="10-为什么要-lock-radix-node">10. 为什么要 lock radix node</h2>
-<p><code>add_one_req()</code> 里有 <code>_lock_node(req.last_node)</code>。</p>
-<p>这是因为在 admission 判断期间，<code>tree_cache.evictable_size()</code> 之类的信息可能变化。如果不临时锁住相关节点：</p>
-<ul>
-<li>这段 prefix 可能在预算判断期间被别人驱逐</li>
-<li>admission 的估算就不稳定</li>
-</ul>
-<p>因此这个锁的语义不是普通互斥锁，而更像：</p>
-<ul>
-<li>“在我决定是否接纳这个请求期间，先把这段前缀标记成保护态”</li>
-</ul>
-<h2 id="11-host_hit_length-是什么">11. <code>host_hit_length</code> 是什么</h2>
-<p><code>PrefillAdder</code> 里会区分：</p>
-<ul>
-<li>已经在 device 上命中的 prefix</li>
-<li>需要从 host/hicache 回填的 prefix</li>
-</ul>
-<p><code>host_hit_length</code> 表示：</p>
-<ul>
-<li>这段前缀逻辑上命中了层级缓存</li>
-<li>但还不完全在当前 GPU device cache 中</li>
-</ul>
-<p>如果 <code>host_hit_length &gt; 0</code>，<code>add_one_req()</code> 会先调用：</p>
-<ul>
-<li><code>tree_cache.init_load_back(...)</code></li>
-</ul>
-<p>把 host 侧缓存拉回，并延长 <code>prefix_indices</code>。</p>
-<p>这也是为什么 <code>PrefillAdder</code> 不只是“算预算”，还会牵涉层级缓存状态推进。</p>
-<h2 id="12-为什么-total_tokens-里要加未来-decode-预算">12. 为什么 <code>total_tokens</code> 里要加未来 decode 预算</h2>
-<p>这一点最能体现 <code>PrefillAdder</code> 和“普通 batching”不同。</p>
-<p>代码里的：</p>
-<div class="highlight"><pre><span></span><code>total_tokens = req.extend_input_len + min(max_new_tokens, CLIP_MAX_NEW_TOKENS)
-</code></pre></div>
-<p>本质想表达的是：</p>
-<ul>
-<li>scheduler 接纳一个请求，不只是接纳它当前 prompt</li>
-<li>还在承诺“之后它会继续生成”</li>
-</ul>
-<p>所以 admission 时要预估未来 decode 成本。</p>
-<p>不然会发生：</p>
-<ol>
-<li>prefill 都能进</li>
-<li>结果 running_batch 很快把 KV 顶满</li>
-<li>decode 阶段频繁 retract</li>
-</ol>
-<p><code>PrefillAdder</code> 的作用就是尽量把这种风险前移。</p>
-<h2 id="13-add_chunked_req-是怎么工作的">13. <code>add_chunked_req()</code> 是怎么工作的</h2>
-<p>入口在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/schedule_policy.py:428</code></li>
-</ul>
-<p>它用于处理已经处于 chunked 状态的请求。</p>
-<p>逻辑是：</p>
-<ol>
-<li>看本轮还能切多少 chunk token</li>
-<li>把 <code>req.extend_input_len</code> 截断到该长度</li>
-<li>更新 <code>req.fill_ids</code></li>
-<li>将请求放进 <code>can_run_list</code></li>
-<li>更新预算</li>
-<li>如果还没跑完，返回该请求作为下一轮的 <code>chunked_req</code></li>
-</ol>
-<p>这说明 chunked prefill 本质上是：</p>
-<ul>
-<li>同一个逻辑请求</li>
-<li>被拆成多次 prefill admission</li>
-</ul>
-<h2 id="14-add_one_req_ignore_eos-为什么单独存在">14. <code>add_one_req_ignore_eos()</code> 为什么单独存在</h2>
-<p>这是一个特殊路径。</p>
-<p>当：</p>
-<ul>
-<li><code>ignore_eos=True</code></li>
-<li>且 tree cache 被禁用</li>
-</ul>
-<p>时，scheduler 要额外保守地考虑长期生成风险。</p>
-<p>因为这类请求可能持续生成很久，不容易自然停止。</p>
-<p>所以 <code>add_one_req_ignore_eos()</code> 会更细致地估算：</p>
-<ul>
-<li>如果 batch 中多个请求都持续生成</li>
-<li>在后续 decode 阶段是否可能没有足够的 free tokens</li>
-</ul>
-<p>这一段本质是在防止：</p>
-<ul>
-<li>ignore-eos 请求把系统拖入长期高压状态</li>
-</ul>
-<h2 id="15-preemption-是如何发生的">15. preemption 是如何发生的</h2>
-<p>入口在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/schedule_policy.py:618</code></li>
-</ul>
-<p><code>preempt_to_schedule()</code> 的流程是：</p>
-<ol>
-<li>从 <code>running_batch</code> 中挑选可抢占请求</li>
-<li>判断优先级差是否达到阈值</li>
-<li>累积被抢占请求可以释放的 token 预算</li>
-<li>如果足够，就调用 <code>running_batch.release_req(...)</code></li>
-<li>被抢占请求进入 <code>preempt_list</code></li>
-<li>后续被丢回 waiting queue</li>
-</ol>
-<p>所以这里不是细粒度抢占 GPU kernel，而是：</p>
-<ul>
-<li>在 scheduler 层面撤销部分 running request 的继续 decode 权利</li>
-</ul>
-<h2 id="16-prefilladder-产出的结果">16. <code>PrefillAdder</code> 产出的结果</h2>
-<p><code>PrefillAdder</code> 最终主要产出三类结果：</p>
-<ul>
-<li><code>can_run_list</code></li>
-<li><code>preempt_list</code></li>
-<li><code>new_chunked_req</code></li>
-</ul>
-<p>它们分别表示：</p>
-<ul>
-<li>本轮可以进入 prefill 的请求</li>
-<li>本轮为了让高优先级请求进来而被抢占的旧请求</li>
-<li>本轮没跑完、需要下轮继续 prefill 的长请求</li>
-</ul>
-<p>scheduler 后续就是围绕这三个结果做队列更新。</p>
-<h2 id="17-它和-scheduler-的关系">17. 它和 scheduler 的关系</h2>
-<p>在调度主线里，<code>PrefillAdder</code> 的位置可以概括成：</p>
-<div class="highlight"><pre><span></span><code>waiting_queue(sorted)
-  -&gt; PrefillAdder
-  -&gt; can_run_list
-  -&gt; ScheduleBatch.init_new()
-  -&gt; prepare_for_extend()
-</code></pre></div>
-<p>所以：</p>
-<ul>
-<li><code>Scheduler</code> 决定什么时候做 prefill</li>
-<li><code>SchedulePolicy</code> 决定 waiting_queue 顺序</li>
-<li><code>PrefillAdder</code> 决定当前这一轮究竟能接纳谁</li>
-</ul>
-<p>三者分工很清楚。</p>
-<h2 id="18-为什么-prefilladder-很关键">18. 为什么 <code>PrefillAdder</code> 很关键</h2>
-<p>如果没有 <code>PrefillAdder</code>，系统会很容易落入两种极端：</p>
-<ol>
-<li>太激进
-   把很多请求都塞进 prefill，结果 decode 很快爆内存。</li>
-<li>太保守
-   只敢接很少请求，吞吐上不去。</li>
-</ol>
-<p><code>PrefillAdder</code> 的本质就是：</p>
-<ul>
-<li>在“首 token 延迟、decode 安全、cache 命中、长请求兼容、优先级抢占”之间做一次折中。</li>
-</ul>
+<p><a href="scheduler-flow.html">调度主流程</a> · <a href="../kv-cache/runtime.html">运行时 KV 分配</a></p>
 
 
 
@@ -5221,13 +4662,13 @@
         
         
           
-          <a href="scheduler-sequence.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 请求时序">
+          <a href="scheduler-sequence.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 请求时序与重叠执行">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                请求时序
+                请求时序与重叠执行
               </div>
             </div>
             <div class="md-footer__button md-icon">

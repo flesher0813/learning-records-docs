@@ -25,7 +25,7 @@
     
     
       
-        <title>请求时序 - Learning Records</title>
+        <title>请求时序与重叠执行 - Learning Records</title>
       
     
     
@@ -104,7 +104,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              请求时序
+              请求时序与重叠执行
             
           </span>
         </div>
@@ -1106,7 +1106,7 @@
   <span class="md-ellipsis">
     
   
-    SGLang 推理流程
+    概览
   
 
     
@@ -1150,7 +1150,7 @@
   <span class="md-ellipsis">
     
   
-    Scheduler
+    请求调度
   
 
     
@@ -1166,39 +1166,11 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Scheduler
+    请求调度
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="index.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Scheduler
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -1242,7 +1214,7 @@
   <span class="md-ellipsis">
     
   
-    预填充准入
+    预填充准入与预算
   
 
     
@@ -1279,7 +1251,7 @@
   <span class="md-ellipsis">
     
   
-    请求时序
+    请求时序与重叠执行
   
 
     
@@ -1297,7 +1269,7 @@
   <span class="md-ellipsis">
     
   
-    请求时序
+    请求时序与重叠执行
   
 
     
@@ -1323,10 +1295,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-参与者" class="md-nav__link">
+  <a href="#普通循环从首轮预填充到解码" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. 参与者
+        普通循环：从首轮预填充到解码
       
     </span>
   </a>
@@ -1334,49 +1306,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-一次普通请求的完整生命周期" class="md-nav__link">
+  <a href="#重叠循环为什么先发下一批再处理上一批" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. 一次普通请求的完整生命周期
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2. 一次普通请求的完整生命周期">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#21-请求进入系统" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1 请求进入系统
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#22-scheduler-每轮开始" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.2 scheduler 每轮开始
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-get_next_batch_to_run-的主时序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. get_next_batch_to_run() 的主时序
+        重叠循环：为什么先发下一批再处理上一批
       
     </span>
   </a>
@@ -1384,10 +1317,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-上一轮-prefill-是怎么并入-running_batch-的" class="md-nav__link">
+  <a href="#chunk" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. 上一轮 prefill 是怎么并入 running_batch 的
+        分块预填充：同一请求跨三轮
       
     </span>
   </a>
@@ -1395,160 +1328,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-新-prefill-batch-的时序" class="md-nav__link">
+  <a href="#内存压力按触发位置回查" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. 新 prefill batch 的时序
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="5. 新 prefill batch 的时序">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#51-高层流程" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.1 高层流程
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#52-更细的时序图" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.2 更细的时序图
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-prepare_for_extend-时序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. prepare_for_extend() 时序
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-prefill-batch-执行与回收" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. prefill batch 执行与回收
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="7. prefill batch 执行与回收">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#71-执行" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.1 执行
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#72-回收" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.2 回收
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-decode-loop-的时序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8. decode loop 的时序
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="8. decode loop 的时序">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#81-高层时序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.1 高层时序
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#82-prepare_for_decode-时序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.2 prepare_for_decode() 时序
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#9-decode-结果回收时序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9. decode 结果回收时序
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#10-内存不够时的时序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. 内存不够时的时序
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#11-chunked-prefill-的特殊时序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        11. chunked prefill 的特殊时序
+        内存压力：按触发位置回查
       
     </span>
   </a>
@@ -1636,7 +1419,7 @@
   <span class="md-ellipsis">
     
   
-    SGLang · 启动与缓存对象交接
+    启动与对象交接
   
 
     
@@ -1664,7 +1447,7 @@
   <span class="md-ellipsis">
     
   
-    模型容量与显存计算
+    容量与显存计算
   
 
     
@@ -1693,6 +1476,34 @@
     
   
     运行时分配与前缀复用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unified-radix-cache/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unified Radix Cache
   
 
     
@@ -1742,7 +1553,7 @@
   <span class="md-ellipsis">
     
   
-    HiCache
+    缓存命中
   
 
     
@@ -1755,6 +1566,56 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    缓存命中
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4_1" id="__nav_3_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4_1">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1778,35 +1639,7 @@
   <span class="md-ellipsis">
     
   
-    HiCache
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../hicache/hf3fs.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    HiCache HF3FS Storage Notes
+    Host 命中与回载
   
 
     
@@ -1834,7 +1667,35 @@
   <span class="md-ellipsis">
     
   
-    HiCache 页缓冲区与地址计算
+    页缓冲区与地址计算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hicache/hf3fs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HF3FS 存储后端
   
 
     
@@ -1874,17 +1735,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_2" >
         
           
-          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_4_2" id="__nav_3_4_2_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Unified Radix Cache
+    Linker
   
 
     
@@ -1895,12 +1756,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_5">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Unified Radix Cache
+    Linker
   
 
           </label>
@@ -1913,14 +1774,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../unified-radix-cache/index.html" class="md-nav__link">
+      <a href="../linker.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    SGLang Unified Radix Cache 集成
+    外部命中与逐层加载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    设备池与传输 FAQ
   
 
     
@@ -1942,29 +1831,9 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../faq.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    SGLang FAQ
-  
-
-    
-  </span>
-  
-  
-
-      </a>
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -4552,10 +4421,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-参与者" class="md-nav__link">
+  <a href="#普通循环从首轮预填充到解码" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. 参与者
+        普通循环：从首轮预填充到解码
       
     </span>
   </a>
@@ -4563,49 +4432,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-一次普通请求的完整生命周期" class="md-nav__link">
+  <a href="#重叠循环为什么先发下一批再处理上一批" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. 一次普通请求的完整生命周期
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2. 一次普通请求的完整生命周期">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#21-请求进入系统" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1 请求进入系统
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#22-scheduler-每轮开始" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.2 scheduler 每轮开始
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-get_next_batch_to_run-的主时序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. get_next_batch_to_run() 的主时序
+        重叠循环：为什么先发下一批再处理上一批
       
     </span>
   </a>
@@ -4613,10 +4443,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-上一轮-prefill-是怎么并入-running_batch-的" class="md-nav__link">
+  <a href="#chunk" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. 上一轮 prefill 是怎么并入 running_batch 的
+        分块预填充：同一请求跨三轮
       
     </span>
   </a>
@@ -4624,160 +4454,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-新-prefill-batch-的时序" class="md-nav__link">
+  <a href="#内存压力按触发位置回查" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. 新 prefill batch 的时序
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="5. 新 prefill batch 的时序">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#51-高层流程" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.1 高层流程
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#52-更细的时序图" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.2 更细的时序图
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-prepare_for_extend-时序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. prepare_for_extend() 时序
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-prefill-batch-执行与回收" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. prefill batch 执行与回收
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="7. prefill batch 执行与回收">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#71-执行" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.1 执行
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#72-回收" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.2 回收
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-decode-loop-的时序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8. decode loop 的时序
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="8. decode loop 的时序">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#81-高层时序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.1 高层时序
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#82-prepare_for_decode-时序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.2 prepare_for_decode() 时序
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#9-decode-结果回收时序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9. decode 结果回收时序
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#10-内存不够时的时序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. 内存不够时的时序
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#11-chunked-prefill-的特殊时序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        11. chunked prefill 的特殊时序
+        内存压力：按触发位置回查
       
     </span>
   </a>
@@ -4801,266 +4481,126 @@
 
 
 
-<h1 id="sglang-scheduler-文字时序图">SGLang Scheduler 文字时序图</h1>
-<blockquote>
-<p><strong>调用时序</strong> · 按请求状态查调用顺序，特殊路径单独列出。 <a href="prefill-adder.html">准入预算</a></p>
-</blockquote>
-<h2 id="1-参与者">1. 参与者</h2>
-<p><a href="scheduler-flow.html">调度器架构与源码入口</a>列出组件职责。下图跟踪普通生成请求，省略重叠调度、特殊采样与分块细节。图中的回边表示后续调度轮次。</p>
-<p><img alt="从入队、预算检查到解码和释放的请求流程" src="request-flow.svg" /></p>
-<h2 id="2-一次普通请求的完整生命周期">2. 一次普通请求的完整生命周期</h2>
-<p>下面是一个普通生成请求的大致时序。</p>
-<h3 id="21-请求进入系统">2.1 请求进入系统</h3>
-<div class="highlight"><pre><span></span><code>Client
-  -&gt; TokenizerManager
-  -&gt; Scheduler.recv_requests()
-  -&gt; Scheduler.process_input_requests()
-  -&gt; Scheduler.handle_generate_request()
-  -&gt; Scheduler._add_request_to_queue()
-  -&gt; waiting_queue
-</code></pre></div>
-<p>这一步主要做：</p>
-<ol>
-<li>构造 <code>Req</code></li>
-<li>校验输入长度</li>
-<li>处理 multimodal / grammar / logprob 等附加逻辑</li>
-<li>把请求放入 <code>waiting_queue</code></li>
-</ol>
-<p>对应源码：</p>
-<ul>
-<li><code>scheduler.py:1064</code></li>
-<li><code>scheduler.py:1171</code></li>
-<li><code>scheduler.py:1223</code></li>
-<li><code>scheduler.py:1391</code></li>
-</ul>
-<h3 id="22-scheduler-每轮开始">2.2 scheduler 每轮开始</h3>
-<p>普通调度循环：</p>
-<div class="highlight"><pre><span></span><code>Scheduler.event_loop_normal():
-  recv_requests
-  process_input_requests
-  get_next_batch_to_run
-  run_batch
-  process_batch_result
-  last_batch = batch
-</code></pre></div>
-<p>对应源码：</p>
-<ul>
-<li><code>scheduler.py:862</code></li>
-</ul>
-<h2 id="3-get_next_batch_to_run-的主时序">3. <code>get_next_batch_to_run()</code> 的主时序</h2>
-<p>这是最关键的一段。</p>
-<div class="highlight"><pre><span></span><code>Scheduler.get_next_batch_to_run()
-  -&gt; 处理上一轮 last_batch
-  -&gt; 把上一轮 prefill 剩余请求并入 running_batch
-  -&gt; 尝试 get_new_batch_prefill()
-  -&gt; 如果有新 prefill，优先返回 prefill batch
-  -&gt; 否则更新 running_batch，继续 decode
-</code></pre></div>
-<p>对应源码：</p>
-<ul>
-<li><code>scheduler.py:1689</code></li>
-</ul>
-<p>可以把它理解成一句话：</p>
-<ul>
-<li>先尝试接纳新请求</li>
-<li>不行再让旧请求继续 decode</li>
-</ul>
-<h2 id="4-上一轮-prefill-是怎么并入-running_batch-的">4. 上一轮 prefill 是怎么并入 <code>running_batch</code> 的</h2>
-<p>如果 <code>last_batch</code> 是 extend/prefill batch，那么 scheduler 会先做一次状态迁移：</p>
-<div class="highlight"><pre><span></span><code>last_batch
-  -&gt; filter_batch()
-  -&gt; 去掉 finished / chunked 特殊请求
-  -&gt; merge_batch()
-  -&gt; running_batch
-</code></pre></div>
-<p>这一段的意义是：</p>
-<ul>
-<li>prefill 只是“把请求送进生成态”</li>
-<li>真正持续生成靠的是 <code>running_batch</code></li>
-</ul>
-<p>请求状态迁移可以记成：</p>
-<div class="highlight"><pre><span></span><code>waiting_queue
-  -&gt; prefill batch
-  -&gt; running_batch
-  -&gt; decode loop
-  -&gt; finished
-</code></pre></div>
-<h2 id="5-新-prefill-batch-的时序">5. 新 prefill batch 的时序</h2>
-<h3 id="51-高层流程">5.1 高层流程</h3>
-<div class="highlight"><pre><span></span><code>Scheduler.get_new_batch_prefill()
-  -&gt; move_ready_grammar_requests()
-  -&gt; SchedulePolicy.calc_priority(waiting_queue)
-  -&gt; 构造 PrefillAdder
-  -&gt; 依次尝试 waiting_queue 中的请求
-  -&gt; 生成 can_run_list
-  -&gt; ScheduleBatch.init_new(...)
-  -&gt; new_batch.prepare_for_extend()
-  -&gt; 返回 prefill batch
-</code></pre></div>
-<p>对应源码：</p>
-<ul>
-<li><code>scheduler.py:1761</code></li>
-<li><code>schedule_policy.py:103</code></li>
-<li><code>schedule_policy.py:306</code></li>
-<li><code>scheduler.py:1891</code></li>
-<li><code>scheduler.py:1907</code></li>
-</ul>
-<h3 id="52-更细的时序图">5.2 更细的时序图</h3>
-<div class="highlight"><pre><span></span><code>waiting_queue[sorted]
-  -&gt; req.init_next_round_input(tree_cache)
-  -&gt; PrefillAdder.add_one_req(req)
-     -&gt; 看 prefix hit
-     -&gt; 看 extend_input_len
-     -&gt; 看 max_new_tokens 预算
-     -&gt; 看 KV 可用量 + evictable 量
-     -&gt; 看 chunk budget
-     -&gt; 必要时 lock 对应 radix node
-  -&gt; can_run_list
-  -&gt; ScheduleBatch.init_new(can_run_list, ...)
-  -&gt; prepare_for_extend()
-</code></pre></div>
-<p>这里最关键的是：</p>
-<ul>
-<li>prefill 不是简单把 waiting_queue 前 N 个请求拿出来</li>
-<li>而是经过 prefix cache、token budget、chunk budget、KV 容量联合筛选</li>
-</ul>
-<h2 id="6-prepare_for_extend-时序">6. <code>prepare_for_extend()</code> 时序</h2>
-<p>一旦选中了 <code>can_run_list</code>，就进入 batch 物化阶段：</p>
-<div class="highlight"><pre><span></span><code>ScheduleBatch.prepare_for_extend()
-  -&gt; alloc req_pool_idx
-  -&gt; 将 prefix_indices 写入 req_to_token
-  -&gt; 分配新的 out_cache_loc
-  -&gt; 把 out_cache_loc 写回 req_to_token
-  -&gt; 形成真正可执行的 extend batch
-</code></pre></div>
-<p>对应源码：</p>
-<ul>
-<li><code>schedule_batch.py:1188</code></li>
-</ul>
-<p>从时序角度看，就是：</p>
-<div class="highlight"><pre><span></span><code>逻辑请求状态
-  -&gt; 转成 req_to_token / seq_lens / input_ids / out_cache_loc
-  -&gt; 送给 worker
-</code></pre></div>
-<h2 id="7-prefill-batch-执行与回收">7. prefill batch 执行与回收</h2>
-<h3 id="71-执行">7.1 执行</h3>
-<div class="highlight"><pre><span></span><code>Scheduler.run_batch(batch)
-  -&gt; batch.get_model_worker_batch()
-  -&gt; TpWorker.forward_batch_generation()
-  -&gt; 返回 result
-</code></pre></div>
-<p>对应源码：</p>
-<ul>
-<li><code>scheduler.py:1970</code></li>
-</ul>
-<h3 id="72-回收">7.2 回收</h3>
-<div class="highlight"><pre><span></span><code>Scheduler.process_batch_result(batch, result)
-  -&gt; process_batch_result_prefill()
-     -&gt; 读取 next_token_ids
-     -&gt; req.output_ids.append(next_token)
-     -&gt; req.check_finished()
-     -&gt; finished: tree_cache.cache_finished_req(req)
-     -&gt; unfinished: tree_cache.cache_unfinished_req(req)
-     -&gt; stream_output()
-</code></pre></div>
-<p>对应源码：</p>
-<ul>
-<li><code>scheduler.py:2046</code></li>
-<li><code>scheduler_output_processor_mixin.py:28</code></li>
-</ul>
-<p>prefill 阶段有两个并行推进：</p>
-<ol>
-<li>请求拿到了首 token</li>
-<li>radix cache 状态也被更新了</li>
-</ol>
-<p>这就是为什么下一轮调度时，其他请求可能立刻命中新产生的 prefix cache。</p>
-<h2 id="8-decode-loop-的时序">8. decode loop 的时序</h2>
-<p>当没有新 prefill 要跑时，scheduler 会继续跑 decode。</p>
-<h3 id="81-高层时序">8.1 高层时序</h3>
-<div class="highlight"><pre><span></span><code>running_batch
-  -&gt; Scheduler.update_running_batch()
-     -&gt; filter_batch()
-     -&gt; check_decode_mem()
-     -&gt; 如有必要 retract_decode()
-     -&gt; prepare_for_decode()
-  -&gt; Scheduler.run_batch()
-  -&gt; Scheduler.process_batch_result_decode()
-</code></pre></div>
-<p>对应源码：</p>
-<ul>
-<li><code>scheduler.py:1929</code></li>
-<li><code>schedule_batch.py:1479</code></li>
-<li><code>schedule_batch.py:1602</code></li>
-<li><code>scheduler_output_processor_mixin.py:200</code></li>
-</ul>
-<h3 id="82-prepare_for_decode-时序">8.2 <code>prepare_for_decode()</code> 时序</h3>
-<div class="highlight"><pre><span></span><code>running_batch.prepare_for_decode()
-  -&gt; seq_lens += 1
-  -&gt; 为每个 req 分配一个新的 out_cache_loc
-  -&gt; 把该位置写入 req_to_token 末尾
-  -&gt; 形成 decode batch
-</code></pre></div>
-<p>这一步的含义是：</p>
-<ul>
-<li>每个活跃请求向前生成 1 个 token</li>
-<li>同时为这个新 token 预留 KV 槽位</li>
-</ul>
-<h2 id="9-decode-结果回收时序">9. decode 结果回收时序</h2>
-<div class="highlight"><pre><span></span><code>process_batch_result_decode()
-  -&gt; req.output_ids.append(next_token)
-  -&gt; req.check_finished()
-  -&gt; finished: tree_cache.cache_finished_req(req)
-  -&gt; 记录 logprobs / hidden states
-  -&gt; 更新 grammar 状态
-  -&gt; stream_output()
-</code></pre></div>
-<p>对应源码：</p>
-<ul>
-<li><code>scheduler_output_processor_mixin.py:200</code></li>
-</ul>
-<p>与 prefill 的差别在于：</p>
-<ul>
-<li>prefill 是“请求首次进入生成”</li>
-<li>decode 是“请求持续往后推进”</li>
-</ul>
-<h2 id="10-内存不够时的时序">10. 内存不够时的时序</h2>
-<p>当 decode 再往前走可能 OOM 时，会触发 retract：</p>
-<div class="highlight"><pre><span></span><code>update_running_batch()
-  -&gt; check_decode_mem() 失败
-  -&gt; batch.retract_decode()
-     -&gt; 选出部分请求撤出 running_batch
-     -&gt; 释放这些请求当前不再保留的 KV
-     -&gt; 将请求放回 waiting_queue
-  -&gt; 剩余请求继续 prepare_for_decode()
-</code></pre></div>
-<p>对应源码：</p>
-<ul>
-<li><code>scheduler.py:1937</code></li>
-<li><code>schedule_batch.py:1479</code></li>
-</ul>
-<p>可以理解成：</p>
-<ul>
-<li>decode 优先保障系统活性</li>
-<li>一旦内存不够，部分请求被“打回等待队列”</li>
-<li>剩余请求先继续往前走</li>
-</ul>
-<p>这是一种很典型的 continuous batching 背压策略。</p>
-<h2 id="11-chunked-prefill-的特殊时序">11. chunked prefill 的特殊时序</h2>
-<p>长请求可能不会一次性 prefill 完，而是被拆成多段：</p>
-<div class="highlight"><pre><span></span><code>长请求
-  -&gt; PrefillAdder.add_one_req()
-  -&gt; 超过 chunk budget
-  -&gt; 截断 extend_input_len
-  -&gt; 作为本轮 chunk 跑掉
-  -&gt; req 标记为 chunked_req
-  -&gt; 下一轮再继续 init_next_round_input()
-  -&gt; 再进一轮 prefill
-</code></pre></div>
-<p>这个机制的意义是：</p>
-<ul>
-<li>防止超长 prompt 一次性吃掉所有 prefill 预算</li>
-<li>让长请求与系统其余请求共存</li>
-</ul>
+<h1 id="sglang-scheduler-文字时序图">SGLang 请求时序与重叠执行</h1>
+<p>跟踪同一个请求，分别记录 <strong>选中了哪一批、提交了哪一批、正在处理哪一批的结果</strong>。2026-12-26 核对 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L2584">SGLang 33c3d594c1</a>。<a href="scheduler-flow.html">组件与函数归属</a> · <a href="prefill-adder.html">准入预算</a></p>
+<p><a id="1-参与者"></a><a id="2-一次普通请求的完整生命周期"></a><a id="21-请求进入系统"></a><a id="22-scheduler-每轮开始"></a><a id="3-get_next_batch_to_run-的主时序"></a><a id="4-上一轮-prefill-是怎么并入-running_batch-的"></a><a id="5-新-prefill-batch-的时序"></a><a id="51-高层流程"></a><a id="52-更细的时序图"></a></p>
+<h2 id="普通循环从首轮预填充到解码">普通循环：从首轮预填充到解码</h2>
+<p><a href="request-flow.svg"><img alt="请求从入队到退出的阶段" src="request-flow.svg" /></a></p>
+<p><a id="6-prepare_for_extend-时序"></a><a id="7-prefill-batch-执行与回收"></a><a id="71-执行"></a><a id="72-回收"></a><a id="8-decode-loop-的时序"></a><a id="81-高层时序"></a><a id="82-prepare_for_decode-时序"></a><a id="9-decode-结果回收时序"></a></p>
+<p>假设请求 A 的提示词一次可算完，首个 token 没有触发停止条件，下一轮也没有新请求抢占计算机会。</p>
+<table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>选批与分配</th>
+<th>执行与结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 轮</td>
+<td><code>Scheduler.ingest_requests()</code> 接收 A。准入后 <code>ScheduleBatch.prepare_for_extend()</code> 准备新增输入</td>
+<td><code>Scheduler.run_batch()</code> 提交预填充，<code>SchedulerBatchResultProcessor.process_batch_result_prefill()</code> 处理首 token</td>
+</tr>
+<tr>
+<td>第 2 轮</td>
+<td><code>Scheduler.get_next_batch_to_run()</code> 过滤上批并合并 A。<code>ScheduleBatch.prepare_for_decode()</code> 为下一位置准备写入槽</td>
+<td><code>Scheduler.run_batch()</code> 提交解码，<code>SchedulerBatchResultProcessor.process_batch_result_decode()</code> 处理生成结果和停止条件</td>
+</tr>
+<tr>
+<td>后续轮次</td>
+<td>仍需生成的请求参与后续选批，已结束请求从活动集合中过滤</td>
+<td>输出发送经过 <code>SchedulerOutputStreamer.stream_output()</code>，完成请求的缓存进入回收或复用路径</td>
+</tr>
+</tbody>
+</table>
+<p>核对 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L2584">普通循环</a>、<a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L5323">上一批过滤与合并</a>、<a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/schedule_batch.py#L917">预填充分配</a>和<a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/schedule_batch.py#L1366">单步解码分配</a>。</p>
+<h2 id="重叠循环为什么先发下一批再处理上一批">重叠循环：为什么先发下一批再处理上一批</h2>
+<p><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L2621"><code>Scheduler.event_loop_overlap()</code></a> 用 <code>inflight_steps</code> 保存批次快照和结果。图中 A、B 表示相邻的两个批次，可能包含同一个请求。假设两轮都能提交，且没有触发提前回收。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
+<pre class="mermaid"><code>sequenceDiagram
+    participant S as Scheduler
+    participant W as TpModelWorker
+    participant Q as inflight_steps
+    participant O as SchedulerBatchResultProcessor
+    S-&gt;&gt;W: forward_batch_generation(A)
+    W--&gt;&gt;S: A 的结果对象
+    S-&gt;&gt;Q: push(InflightStep(A 快照, A 结果))
+    Note over S,Q: 下一轮进入选批
+    S-&gt;&gt;W: forward_batch_generation(B)
+    W--&gt;&gt;S: B 的结果对象
+    S-&gt;&gt;Q: push(InflightStep(B 快照, B 结果))
+    S-&gt;&gt;Q: popleft()
+    Q--&gt;&gt;S: A 快照与 A 结果
+    S-&gt;&gt;S: process_batch_result(A, A 结果)
+    S-&gt;&gt;O: 按 A 的模式处理结果</code></pre>
+</div>
+<p><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L2642"><code>should_process_last_batch_early()</code></a> 为真时，局部函数 <code>pop_and_process()</code> 会先取回上一批，再做本轮选批。常规路径在提交后调用 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L2667"><code>_apply_war_barrier()</code></a>，然后把 <code>batch.copy()</code> 和结果成对保存。排查时应使用出队的 <code>step.batch</code> 解释 <code>step.result</code>，避免拿当前批次的请求顺序对齐上一批的输出。</p>
+<p><a id="11-chunked-prefill-的特殊时序"></a></p>
+<h2 id="chunk">分块预填充：同一请求跨三轮</h2>
+<p>假设 A 有 20 个输入位置，设备已复用 8 个，每轮最多处理 8 个新位置，页对齐允许最后一段处理 4 个。忽略其他请求和额外预算限制。</p>
+<table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>本轮处理的位置</th>
+<th>本轮新增输入</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>入队</td>
+<td>0–7 已复用</td>
+<td>0</td>
+<td>前缀长度 8</td>
+</tr>
+<tr>
+<td>第一轮</td>
+<td>8–15</td>
+<td>8</td>
+<td><code>extend_end = 16</code>，还有 4 个位置</td>
+</tr>
+<tr>
+<td>第二轮</td>
+<td>16–19</td>
+<td>4</td>
+<td><code>extend_end = 20</code>，可产生首 token</td>
+</tr>
+<tr>
+<td>第三轮</td>
+<td>继续生成时处理上一轮输出</td>
+<td>1</td>
+<td>进入普通解码</td>
+</tr>
+</tbody>
+</table>
+<p>第一轮 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L1341"><code>PrefillAdder._commit_prefill_admission()</code></a> 记录未完成的分块请求。第二轮 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L692"><code>PrefillAdder.add_chunked_req()</code></a> 续算最后 4 个位置。核对首 token 延迟时，应计入两轮之间等待再次调度的时间。</p>
+<p><a id="10-内存不够时的时序"></a></p>
+<h2 id="内存压力按触发位置回查">内存压力：按触发位置回查</h2>
+<table>
+<thead>
+<tr>
+<th>观察到的现象</th>
+<th>调用点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 仍在排队，B 已准入</td>
+<td><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L5833"><code>Scheduler._scan_waiting_queue()</code></a> 的前缀匹配、预取状态及扫描结果</td>
+</tr>
+<tr>
+<td>高优先级请求进入时已有请求退出运行集合</td>
+<td><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L1357"><code>PrefillAdder.preempt_to_schedule()</code></a></td>
+</tr>
+<tr>
+<td>解码无法继续分配</td>
+<td><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L6371"><code>Scheduler._resolve_decode_pressure()</code></a> 与 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/schedule_batch.py#L305"><code>schedule_batch.retract_decode()</code></a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="../kv-cache/runtime.html">查看槽位释放与前缀复用</a> · <a href="../../labs/engine-comparison.html?mode=schedule">逐轮比较 vLLM 与 SGLang</a></p>
 
 
 
@@ -5096,7 +4636,7 @@
       <nav class="md-footer__inner md-grid" aria-label="页脚" >
         
           
-          <a href="prefill-adder.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 预填充准入">
+          <a href="prefill-adder.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 预填充准入与预算">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -5106,20 +4646,20 @@
                 上一页
               </span>
               <div class="md-ellipsis">
-                预填充准入
+                预填充准入与预算
               </div>
             </div>
           </a>
         
         
           
-          <a href="../kv-cache/index.html" class="md-footer__link md-footer__link--next" aria-label="下一页: SGLang · 启动与缓存对象交接">
+          <a href="../kv-cache/index.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 启动与对象交接">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                SGLang · 启动与缓存对象交接
+                启动与对象交接
               </div>
             </div>
             <div class="md-footer__button md-icon">

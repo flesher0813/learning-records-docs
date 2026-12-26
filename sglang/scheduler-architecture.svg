@@ -4,8 +4,8 @@
 <rect x="32" y="70" width="346" height="78" rx="10" fill="#e0f5ef"/><text x="48" y="101" font-size="20" font-weight="600">TokenizerManager</text><text x="48" y="129" font-size="17">提交分词后的请求</text>
 <rect x="462" y="70" width="346" height="78" rx="10" fill="#e4eefc"/><text x="478" y="101" font-size="20" font-weight="600">Scheduler</text><text x="478" y="129" font-size="17">维护等待队列与运行批次</text>
 <rect x="32" y="182" width="346" height="78" rx="10" fill="#e0f5ef"/><text x="48" y="213" font-size="20" font-weight="600">ScheduleBatch</text><text x="48" y="241" font-size="17">记录本轮请求和槽位映射</text>
-<rect x="462" y="182" width="346" height="78" rx="10" fill="#e4eefc"/><text x="478" y="213" font-size="20" font-weight="600">Policy + PrefillAdder</text><text x="478" y="241" font-size="17">候选排序与预填充准入</text>
-<rect x="32" y="294" width="346" height="78" rx="10" fill="#e0f5ef"/><text x="48" y="325" font-size="20" font-weight="600">TpWorker</text><text x="48" y="353" font-size="17">执行模型前向</text>
+<rect x="462" y="182" width="346" height="78" rx="10" fill="#e4eefc"/><text x="478" y="213" font-size="20" font-weight="600">SchedulePlanner + PrefillAdder</text><text x="478" y="241" font-size="17">候选排序与预填充准入</text>
+<rect x="32" y="294" width="346" height="78" rx="10" fill="#e0f5ef"/><text x="48" y="325" font-size="20" font-weight="600">TpModelWorker</text><text x="48" y="353" font-size="17">调用 ModelRunner.forward()</text>
 <rect x="462" y="294" width="346" height="78" rx="10" fill="#e4eefc"/><text x="478" y="325" font-size="20" font-weight="600">结果处理</text><text x="478" y="353" font-size="17">更新输出、前缀缓存和请求状态</text>
 <path d="M378 109H459" fill="none" stroke="#47847f" stroke-width="2.5" marker-end="url(#arrow)"/>
 <path d="M635 148V180" fill="none" stroke="#47847f" stroke-width="2.5" marker-end="url(#arrow)"/>

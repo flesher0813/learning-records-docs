@@ -11,7 +11,7 @@
         <link rel="canonical" href="https://flesher0813.github.io/learning-records-docs/sglang/scheduler/scheduler-flow.html">
       
       
-        <link rel="prev" href="index.html">
+        <link rel="prev" href="../index.html">
       
       
         <link rel="next" href="prefill-adder.html">
@@ -1106,7 +1106,7 @@
   <span class="md-ellipsis">
     
   
-    SGLang 推理流程
+    概览
   
 
     
@@ -1150,7 +1150,7 @@
   <span class="md-ellipsis">
     
   
-    Scheduler
+    请求调度
   
 
     
@@ -1166,39 +1166,11 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Scheduler
+    请求调度
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="index.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Scheduler
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -1430,100 +1402,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="8. 新的 prefill batch 如何构造">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#81-先处理-grammar-queue" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.1 先处理 grammar queue
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#82-判断当前是否允许继续接-prefill" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.2 判断当前是否允许继续接 prefill
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#83-对-waiting-queue-排序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.3 对 waiting queue 排序
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#84-使用-prefilladder-逐个试探加入请求" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.4 使用 PrefillAdder 逐个试探加入请求
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#85-add_one_req-如何决定一个请求能不能进-batch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.5 add_one_req() 如何决定一个请求能不能进 batch
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#86-chunked-prefill-如何接入" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.6 chunked prefill 如何接入
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#87-preemption-如何发生" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.7 preemption 如何发生
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#88-生成真正的-prefill-batch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.8 生成真正的 prefill batch
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1682,7 +1560,7 @@
   <span class="md-ellipsis">
     
   
-    预填充准入
+    预填充准入与预算
   
 
     
@@ -1710,7 +1588,7 @@
   <span class="md-ellipsis">
     
   
-    请求时序
+    请求时序与重叠执行
   
 
     
@@ -1796,7 +1674,7 @@
   <span class="md-ellipsis">
     
   
-    SGLang · 启动与缓存对象交接
+    启动与对象交接
   
 
     
@@ -1824,7 +1702,7 @@
   <span class="md-ellipsis">
     
   
-    模型容量与显存计算
+    容量与显存计算
   
 
     
@@ -1853,6 +1731,34 @@
     
   
     运行时分配与前缀复用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unified-radix-cache/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unified Radix Cache
   
 
     
@@ -1902,7 +1808,7 @@
   <span class="md-ellipsis">
     
   
-    HiCache
+    缓存命中
   
 
     
@@ -1915,6 +1821,56 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    缓存命中
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4_1" id="__nav_3_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HiCache
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4_1">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1938,35 +1894,7 @@
   <span class="md-ellipsis">
     
   
-    HiCache
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../hicache/hf3fs.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    HiCache HF3FS Storage Notes
+    Host 命中与回载
   
 
     
@@ -1994,7 +1922,35 @@
   <span class="md-ellipsis">
     
   
-    HiCache 页缓冲区与地址计算
+    页缓冲区与地址计算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hicache/hf3fs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HF3FS 存储后端
   
 
     
@@ -2034,17 +1990,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_2" >
         
           
-          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_4_2" id="__nav_3_4_2_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Unified Radix Cache
+    Linker
   
 
     
@@ -2055,12 +2011,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_5">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Unified Radix Cache
+    Linker
   
 
           </label>
@@ -2073,14 +2029,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../unified-radix-cache/index.html" class="md-nav__link">
+      <a href="../linker.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    SGLang Unified Radix Cache 集成
+    外部命中与逐层加载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    设备池与传输 FAQ
   
 
     
@@ -2102,29 +2086,9 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../faq.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    SGLang FAQ
-  
-
-    
-  </span>
-  
-  
-
-      </a>
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -4875,100 +4839,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="8. 新的 prefill batch 如何构造">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#81-先处理-grammar-queue" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.1 先处理 grammar queue
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#82-判断当前是否允许继续接-prefill" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.2 判断当前是否允许继续接 prefill
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#83-对-waiting-queue-排序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.3 对 waiting queue 排序
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#84-使用-prefilladder-逐个试探加入请求" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.4 使用 PrefillAdder 逐个试探加入请求
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#85-add_one_req-如何决定一个请求能不能进-batch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.5 add_one_req() 如何决定一个请求能不能进 batch
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#86-chunked-prefill-如何接入" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.6 chunked prefill 如何接入
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#87-preemption-如何发生" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.7 preemption 如何发生
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#88-生成真正的-prefill-batch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.8 生成真正的 prefill batch
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -5122,517 +4992,182 @@
 
 
 <h1 id="sglang-scheduler-调度流程源码梳理">SGLang Scheduler 调度流程源码梳理</h1>
-<blockquote>
-<p><strong>源码导读</strong> · 普通生成路径，行号随版本变化。按函数名定位调度决策。 <a href="scheduler-sequence.html">请求时序</a></p>
-</blockquote>
-<p><img alt="调度器、候选队列、执行端与缓存的职责" src="scheduler-architecture.svg" /></p>
-<p>本文重点关注普通生成路径，主线以这几个文件为核心：</p>
-<ul>
-<li><code>python/sglang/srt/managers/scheduler.py</code></li>
-<li><code>python/sglang/srt/managers/schedule_batch.py</code></li>
-<li><code>python/sglang/srt/managers/schedule_policy.py</code></li>
-<li><code>python/sglang/srt/managers/scheduler_output_processor_mixin.py</code></li>
-</ul>
+<p><strong>先看本轮的 <code>NextBatchPlan</code>。</strong> <code>batch_to_run</code> 指向这次要提交的工作，<code>running_batch</code> 保存后续仍要调度的请求。两者可能不同。追踪请求时，记下请求 ID、批次模式和轮次，再核对输出属于哪一批。</p>
+<p>2026-12-26 用 CodeGraph 定位调用点，对照 SGLang <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L2512">33c3d594c1</a> 核对。本文跟踪单机、非分离、非推测的 GPU 文本生成。普通循环用于说明最短路径，实际执行顺序见<a href="scheduler-sequence.html">重叠调度时序</a>。</p>
 <h2 id="1-调度器在系统里的位置">1. 调度器在系统里的位置</h2>
-<p>SGLang 调度主循环在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/scheduler.py:215</code></li>
-</ul>
-<p><code>Scheduler</code> 的职责不是直接做模型计算，而是做下面几件事：</p>
-<ol>
-<li>从 tokenizer / RPC 接收请求</li>
-<li>把请求组织到 <code>waiting_queue</code></li>
-<li>根据 cache、内存、优先级和 batch 限制选择下一批要跑的请求</li>
-<li>把批次交给 <code>tp_worker</code></li>
-<li>处理模型输出，更新请求状态</li>
-<li>维护 <code>running_batch</code>、<code>tree_cache</code>、KV pool 和各种统计信息</li>
-</ol>
-<p>从抽象上看，它是 CPU 侧的“控制平面”。</p>
+<p>Scheduler 负责选批、派发和处理返回结果。下面的实线表示调用，虚线返回数据。接收请求与生成批次可以发生在不同轮次。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
+<pre class="mermaid"><code>sequenceDiagram
+    participant S as Scheduler
+    participant R as SchedulerRequestReceiver
+    participant B as ScheduleBatch
+    participant W as TpModelWorker
+    participant M as ModelRunner
+    participant O as SchedulerBatchResultProcessor
+    S-&gt;&gt;R: recv_requests(local_reqs)
+    R--&gt;&gt;S: 收到的消息
+    S-&gt;&gt;S: process_input_requests()
+    S-&gt;&gt;S: get_next_batch_to_run()
+    alt 新的预填充批次
+        S-&gt;&gt;B: prepare_for_extend()
+    else 继续解码
+        S-&gt;&gt;B: prepare_for_decode()
+    end
+    S-&gt;&gt;S: run_batch(batch)
+    S-&gt;&gt;W: forward_batch_generation(...)
+    W-&gt;&gt;M: forward(...)
+    M--&gt;&gt;W: 前向结果
+    W--&gt;&gt;S: 批次结果
+    S-&gt;&gt;S: process_batch_result(batch, result)
+    S-&gt;&gt;O: process_batch_result_prefill() 或 process_batch_result_decode()</code></pre>
+</div>
+<p><a href="scheduler-architecture.svg">查看组件与缓存数据流（箭头表示数据流向）</a> · <a href="../../vllm/scheduling.html">对照 vLLM 的派发路径</a></p>
 <h2 id="2-scheduler-的几个核心状态">2. Scheduler 的几个核心状态</h2>
-<p>初始化阶段可以看到几个最重要的状态变量：</p>
-<ul>
-<li><code>waiting_queue</code></li>
-<li><code>running_batch</code></li>
-<li><code>cur_batch</code></li>
-<li><code>last_batch</code></li>
-<li><code>grammar_queue</code></li>
-</ul>
-<p>定义位置在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/scheduler.py:460</code></li>
-</ul>
-<p>它们分别表示：</p>
-<ul>
-<li><code>waiting_queue</code>：等待进入 prefill 的请求</li>
-<li><code>running_batch</code>：已经完成 prefill、进入持续 decode 的请求集合</li>
-<li><code>cur_batch</code>：当前准备送去 GPU 执行的 batch</li>
-<li><code>last_batch</code>：上一轮已经提交执行的 batch</li>
-<li><code>grammar_queue</code>：需要等待 grammar backend 准备好的请求</li>
-</ul>
-<p>理解调度流程时，可以把系统想成在不停维护这两个主队列：</p>
-<ul>
-<li><code>waiting_queue</code></li>
-<li><code>running_batch</code></li>
-</ul>
-<p>调度器的核心工作，就是不断在这两者之间搬运请求。</p>
-<h2 id="3-调度主循环长什么样">3. 调度主循环长什么样</h2>
-<p>普通非 overlap 路径在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/scheduler.py:862</code></li>
-</ul>
-<p>主循环非常清晰：</p>
-<div class="highlight"><pre><span></span><code><span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-    <span class="n">recv_reqs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">recv_requests</span><span class="p">()</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">process_input_requests</span><span class="p">(</span><span class="n">recv_reqs</span><span class="p">)</span>
-
-    <span class="n">batch</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_next_batch_to_run</span><span class="p">()</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">cur_batch</span> <span class="o">=</span> <span class="n">batch</span>
-
-    <span class="k">if</span> <span class="n">batch</span><span class="p">:</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_batch</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">process_batch_result</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">self_check_during_idle</span><span class="p">()</span>
-
-    <span class="bp">self</span><span class="o">.</span><span class="n">last_batch</span> <span class="o">=</span> <span class="n">batch</span>
-</code></pre></div>
-<p>也就是说每一轮调度做四步：</p>
-<ol>
-<li>收请求</li>
-<li>决定下一批跑什么</li>
-<li>执行 batch</li>
-<li>处理结果并更新状态</li>
-</ol>
-<p>如果没有 batch，就进入 idle 自检。</p>
-<h2 id="4-请求是如何进入等待队列的">4. 请求是如何进入等待队列的</h2>
-<h3 id="41-接收请求">4.1 接收请求</h3>
-<p>请求接收逻辑在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/scheduler.py:1064</code></li>
-</ul>
-<p><code>recv_requests()</code> 负责：</p>
-<ul>
-<li>从 tokenizer manager 的 IPC 管道收请求</li>
-<li>从 RPC 管道收控制消息</li>
-<li>在 TP / DP 场景下把请求广播给其他 rank</li>
-</ul>
-<p>这一层只是把外部请求转成 scheduler 本地可处理的 Python 对象列表。</p>
-<h3 id="42-分发输入请求">4.2 分发输入请求</h3>
-<p>入口在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/scheduler.py:1171</code></li>
-</ul>
-<p><code>process_input_requests()</code> 会把不同类型的输入交给对应 handler，例如：</p>
-<ul>
-<li><code>handle_generate_request()</code></li>
-<li><code>handle_embedding_request()</code></li>
-<li><code>abort_request()</code></li>
-<li><code>flush_cache()</code></li>
-</ul>
-<p>所以这一步本质是“协议层分发”。</p>
-<h3 id="43-生成请求进入队列">4.3 生成请求进入队列</h3>
-<p>普通生成请求主入口在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/scheduler.py:1223</code></li>
-</ul>
-<p><code>handle_generate_request()</code> 主要做这些事：</p>
-<ol>
-<li>构造 <code>Req</code></li>
-<li>做输入长度校验</li>
-<li>初始化 <code>max_new_tokens</code></li>
-<li>处理多模态输入扩展</li>
-<li>初始化 <code>logprob_start_len</code></li>
-<li>如果有 grammar 约束，则先进入 <code>grammar_queue</code></li>
-<li>否则调用 <code>_add_request_to_queue()</code></li>
-</ol>
-<p>真正放进 scheduler 队列的是：</p>
-<ul>
-<li><code>python/sglang/srt/managers/scheduler.py:1391</code></li>
-</ul>
-<p>这里会根据模式不同做不同事情：</p>
-<ul>
-<li>disaggregation prefill 模式：进 prealloc/bootstrap 队列</li>
-<li>disaggregation decode 模式：进 decode prealloc 队列</li>
-<li>普通模式：进 <code>waiting_queue</code></li>
-</ul>
-<p>普通模式下会执行：</p>
-<ol>
-<li>设置或校验优先级</li>
-<li>检查 queued limit，必要时拒绝/抢占</li>
-<li>触发层级缓存预取</li>
-<li><code>self.waiting_queue.append(req)</code></li>
-</ol>
-<p>所以对普通生成服务来说，请求正式进入调度域的标志就是：</p>
-<ul>
-<li>被 append 到 <code>waiting_queue</code></li>
-</ul>
-<h2 id="5-waiting_queue-里的请求如何排序">5. <code>waiting_queue</code> 里的请求如何排序</h2>
-<p>排序逻辑在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/schedule_policy.py</code></li>
-</ul>
-<p>调度策略入口是：</p>
-<ul>
-<li><code>python/sglang/srt/managers/schedule_policy.py:103</code></li>
-</ul>
-<p><code>SchedulePolicy.calc_priority(waiting_queue)</code> 会根据配置做不同排序，主要有两类：</p>
-<h3 id="51-cache-aware-策略">5.1 Cache-aware 策略</h3>
-<ul>
-<li><code>lpm</code></li>
-<li><code>dfs-weight</code></li>
-</ul>
-<p>这类策略会先做 prefix match，再根据 cache 命中情况排序。</p>
-<p>其中：</p>
-<ul>
-<li><code>lpm</code>：更偏向最长前缀命中</li>
-<li><code>dfs-weight</code>：更偏向树上热点路径</li>
-</ul>
-<h3 id="52-cache-agnostic-策略">5.2 Cache-agnostic 策略</h3>
-<ul>
-<li><code>fcfs</code></li>
-<li><code>lof</code></li>
-<li><code>random</code></li>
-</ul>
-<p>这类策略不依赖 radix cache 前缀命中。</p>
-<h3 id="53-为什么排序很重要">5.3 为什么排序很重要</h3>
-<p>排序不是单纯为了“公平”，而是影响：</p>
-<ul>
-<li>prefix cache 命中率</li>
-<li>本轮 prefill 能否更省 KV</li>
-<li>长短请求混跑的效果</li>
-<li>优先级请求能否插队</li>
-</ul>
-<p>所以调度策略本质上是在优化：</p>
-<ul>
-<li>cache reuse</li>
-<li>吞吐</li>
-<li>延迟</li>
-</ul>
-<h2 id="6-下一批-batch-是怎么选出来的">6. 下一批 batch 是怎么选出来的</h2>
-<p>主入口在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/scheduler.py:1689</code></li>
-</ul>
-<p><code>get_next_batch_to_run()</code> 是整个调度流程的核心。</p>
-<p>它大致做三件事：</p>
-<ol>
-<li>把上一轮 prefill 产生的新请求并入 <code>running_batch</code></li>
-<li>尝试从 <code>waiting_queue</code> 里构造一个新的 prefill batch</li>
-<li>如果没有新的 prefill 可跑，就继续跑 decode batch</li>
-</ol>
-<p>源码里的优先级是：</p>
-<ul>
-<li>能跑 prefill 就优先跑 prefill</li>
-<li>否则跑 decode</li>
-</ul>
-<p>这说明 SGLang 的调度是“prefill 优先插入式”的，而不是把 decode 完全跑空再接新请求。</p>
-<h2 id="7-为什么上一轮-prefill-结束后要并入-running_batch">7. 为什么上一轮 prefill 结束后要并入 <code>running_batch</code></h2>
-<p>在 <code>get_next_batch_to_run()</code> 开头，有一段很关键的逻辑：</p>
-<ul>
-<li><code>python/sglang/srt/managers/scheduler.py:1690</code> 附近</li>
-</ul>
-<p>它会处理 <code>last_batch</code>：</p>
-<ol>
-<li>先过滤已经 finished 或 chunk 状态特殊的请求</li>
-<li>再把剩余请求 merge 到 <code>running_batch</code></li>
-</ol>
-<p>这一步的意义是：</p>
-<ul>
-<li>prefill 只是把请求“送进系统”</li>
-<li>真正的持续生成阶段是在 <code>running_batch</code> 上进行 decode</li>
-</ul>
-<p>所以请求状态迁移是：</p>
-<p><code>waiting_queue -&gt; prefill batch -&gt; running_batch -&gt; decode 循环 -&gt; finished</code></p>
-<h2 id="8-新的-prefill-batch-如何构造">8. 新的 prefill batch 如何构造</h2>
-<p>入口在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/scheduler.py:1761</code></li>
-</ul>
-<p><code>get_new_batch_prefill()</code> 是调度最复杂的一段。</p>
-<p>它的主要流程如下。</p>
-<h3 id="81-先处理-grammar-queue">8.1 先处理 grammar queue</h3>
-<p>如果 <code>grammar_queue</code> 里有请求，会先调用：</p>
-<ul>
-<li><code>move_ready_grammar_requests()</code></li>
-</ul>
-<p>把已经准备好的 grammar request 挪回 <code>waiting_queue</code>。</p>
-<h3 id="82-判断当前是否允许继续接-prefill">8.2 判断当前是否允许继续接 prefill</h3>
-<p>这一步会检查：</p>
-<ul>
-<li><code>running_batch.batch_is_full</code></li>
-<li><code>waiting_queue</code> 是否为空</li>
-<li>当前还能不能再分配 req slot</li>
-</ul>
-<p>如果条件不满足，直接返回 <code>None</code>，表示这轮不再新开 prefill。</p>
-<h3 id="83-对-waiting-queue-排序">8.3 对 waiting queue 排序</h3>
-<p>调用：</p>
-<ul>
-<li><code>self.policy.calc_priority(self.waiting_queue)</code></li>
-</ul>
-<p>也就是上一节提到的调度策略。</p>
-<h3 id="84-使用-prefilladder-逐个试探加入请求">8.4 使用 <code>PrefillAdder</code> 逐个试探加入请求</h3>
-<p>构造器在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/schedule_policy.py:306</code></li>
-</ul>
-<p><code>PrefillAdder</code> 是 prefill 预算控制器。它不是执行 batch 的类，而是一个“模拟器”，负责回答：</p>
-<ul>
-<li>当前还剩多少 token 预算</li>
-<li>当前 cache 命中会节省多少</li>
-<li>再加一个请求会不会爆掉 KV 或 prefill token budget</li>
-<li>是否需要 chunked prefill</li>
-<li>是否需要 preemption</li>
-</ul>
-<p>它维护几个重要概念：</p>
-<ul>
-<li><code>rem_total_tokens</code></li>
-<li><code>cur_rem_tokens</code></li>
-<li><code>rem_input_tokens</code></li>
-<li><code>rem_chunk_tokens</code></li>
-<li><code>can_run_list</code></li>
-<li><code>preempt_list</code></li>
-</ul>
-<h3 id="85-add_one_req-如何决定一个请求能不能进-batch">8.5 <code>add_one_req()</code> 如何决定一个请求能不能进 batch</h3>
-<p>入口在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/schedule_policy.py:544</code></li>
-</ul>
-<p>它会综合考虑：</p>
-<ol>
-<li><code>req.extend_input_len</code></li>
-<li><code>req.prefix_indices</code> 带来的 cache 命中</li>
-<li><code>max_new_tokens</code> 带来的未来 decode 预算</li>
-<li>当前可用 KV + evictable KV</li>
-<li>chunked prefill 限制</li>
-<li>hybrid / SWA 模式下的锁引用</li>
-</ol>
-<p>如果请求能加入，它会被 append 到：</p>
-<ul>
-<li><code>adder.can_run_list</code></li>
-</ul>
-<p>否则返回：</p>
-<ul>
-<li><code>NO_TOKEN</code></li>
-<li><code>OTHER</code></li>
-</ul>
-<p>用于停止继续往 batch 里加请求。</p>
-<h3 id="86-chunked-prefill-如何接入">8.6 chunked prefill 如何接入</h3>
-<p>如果一个请求太长，超过本轮 chunk budget，<code>PrefillAdder</code> 不会直接丢弃它，而是会：</p>
-<ul>
-<li>截断 <code>extend_input_len</code></li>
-<li>保留前一段做本轮 prefill</li>
-<li>把它标记成 <code>new_chunked_req</code></li>
-</ul>
-<p>这样长请求可以被拆成多轮进入。</p>
-<h3 id="87-preemption-如何发生">8.7 preemption 如何发生</h3>
-<p>在优先级调度下，如果 <code>running_batch</code> 占满了资源，而新请求优先级更高，<code>PrefillAdder.preempt_to_schedule()</code> 会尝试：</p>
-<ul>
-<li>选择可抢占的 running request</li>
-<li>立即释放它们占用的资源</li>
-<li>把它们丢回 waiting queue</li>
-</ul>
-<p>入口在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/schedule_policy.py:618</code></li>
-</ul>
-<p>这说明 SGLang 的调度不只是“排队”，而是支持有限的抢占式调度。</p>
-<h3 id="88-生成真正的-prefill-batch">8.8 生成真正的 prefill batch</h3>
-<p>当 <code>can_run_list</code> 非空时，scheduler 会创建：</p>
-<ul>
-<li><code>ScheduleBatch.init_new(...)</code></li>
-</ul>
-<p>位置在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/scheduler.py:1891</code></li>
-</ul>
-<p>随后调用：</p>
-<ul>
-<li><code>new_batch.prepare_for_extend()</code></li>
-</ul>
-<p>位置在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/scheduler.py:1907</code></li>
-</ul>
-<p>到这里，一个真正可以送去 GPU 的 prefill batch 才算构造完成。</p>
-<h2 id="9-为什么-prefill-优先于-decode">9. 为什么 prefill 优先于 decode</h2>
-<p>在 <code>get_next_batch_to_run()</code> 末尾的逻辑里：</p>
-<ul>
-<li>如果 <code>new_batch is not None</code>，优先返回它</li>
-<li>否则才更新并返回 <code>running_batch</code> 的 decode batch</li>
-</ul>
-<p>这意味着调度器有一个明确倾向：</p>
-<ul>
-<li>尽量让 waiting queue 中的新请求先获得一次 prefill 机会</li>
-</ul>
-<p>这样做的目的通常是：</p>
-<ul>
-<li>降低排队请求的首 token 延迟</li>
-<li>让系统保持持续接纳新请求的能力</li>
-<li>配合 continuous batching，把新请求尽快并入 running set</li>
-</ul>
-<h2 id="10-running-batch-的-decode-是怎么更新的">10. running batch 的 decode 是怎么更新的</h2>
-<p>入口在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/scheduler.py:1929</code></li>
-</ul>
-<p><code>update_running_batch()</code> 的逻辑可以概括成：</p>
-<ol>
-<li>先 <code>filter_batch()</code>，去掉已完成请求</li>
-<li>如果空了，直接返回</li>
-<li>检查 decode 阶段是否还够内存</li>
-<li>如果内存紧张，执行 <code>retract_decode()</code></li>
-<li>更新 <code>new_token_ratio</code></li>
-<li>最后调用 <code>prepare_for_decode()</code></li>
-</ol>
-<h3 id="101-为什么-decode-前还要检查内存">10.1 为什么 decode 前还要检查内存</h3>
-<p>因为 decode 是持续增长 KV 的。即便 prefill 时够内存，运行过程中也可能因为：</p>
-<ul>
-<li>新 token 累积</li>
-<li>prefix cache 占用</li>
-<li>活跃请求过多</li>
-</ul>
-<p>导致 decode 再往前走会 OOM。</p>
-<p>所以 scheduler 会在每轮 decode 前检查：</p>
-<ul>
-<li>当前 batch 再 decode 一步是否安全</li>
-</ul>
-<h3 id="102-retract_decode-是什么">10.2 <code>retract_decode()</code> 是什么</h3>
-<p>位置在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/schedule_batch.py:1479</code></li>
-</ul>
-<p>它本质上是一种“主动回退部分请求”的机制：</p>
-<ul>
-<li>从 running batch 中挑一些请求撤出</li>
-<li>释放它们当前占用的 decode 资源</li>
-<li>把这些请求放回 waiting queue</li>
-</ul>
-<p>这样剩下的请求就能继续安全 decode。</p>
-<p>这也是 continuous batching 系统里一个很典型的内存保护动作。</p>
-<h3 id="103-prepare_for_decode-做什么">10.3 <code>prepare_for_decode()</code> 做什么</h3>
-<p>位置在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/schedule_batch.py:1602</code></li>
-</ul>
-<p>它会：</p>
-<ol>
-<li>为每个 running request 的下一 token 分配 KV 位置</li>
-<li>把位置写回 <code>req_to_token</code></li>
-<li>更新 batch tensor</li>
-</ol>
-<p>到这里，running batch 才真正变成一个 GPU 可执行的 decode batch。</p>
-<h2 id="11-batch-真正如何送去-gpu">11. batch 真正如何送去 GPU</h2>
-<p>执行入口在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/scheduler.py:1970</code></li>
-</ul>
-<p><code>run_batch()</code> 做的主要是：</p>
-<ol>
-<li>统计和 profiling</li>
-<li>把 <code>ScheduleBatch</code> 转成 <code>ModelWorkerBatch</code></li>
-<li>交给 <code>tp_worker</code></li>
-<li>拿回 <code>GenerationBatchResult</code> 或 <code>EmbeddingBatchResult</code></li>
-</ol>
-<p>也就是说：</p>
-<ul>
-<li><code>Scheduler</code> 决定“跑什么”</li>
-<li><code>tp_worker</code> 决定“怎么跑”</li>
-</ul>
-<h2 id="12-batch-结果回来后如何处理">12. batch 结果回来后如何处理</h2>
-<p>统一入口在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/scheduler.py:2046</code></li>
-</ul>
-<p>根据 forward mode 分成：</p>
-<ul>
-<li><code>process_batch_result_prefill()</code></li>
-<li><code>process_batch_result_decode()</code></li>
-</ul>
-<p>真正细节在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/scheduler_output_processor_mixin.py</code></li>
-</ul>
-<h3 id="121-prefill-结果处理">12.1 prefill 结果处理</h3>
-<p>入口在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/scheduler_output_processor_mixin.py:28</code></li>
-</ul>
-<p>它会：</p>
-<ol>
-<li>取出 <code>next_token_ids</code> 和 logprob 等结果</li>
-<li>把 prefill 后的首个输出 token 记到请求里</li>
-<li>检查请求是否 finished</li>
-<li>finished 的请求调用 <code>tree_cache.cache_finished_req(req)</code></li>
-<li>未 finished 的请求调用 <code>tree_cache.cache_unfinished_req(req)</code></li>
-<li>处理 logprob、hidden states、grammar 状态</li>
-<li>把可流式输出的结果发给 detokenizer</li>
-</ol>
-<p>这里非常关键的一点是：</p>
-<ul>
-<li>prefill 结束后，请求不一定 finished</li>
-<li>但它的 prefix cache 状态已经会被更新</li>
-</ul>
-<p>也就是说 prefill 的结果处理不仅是“产出首 token”，也是“把 prefix cache 和请求状态推进到可持续 decode 的下一阶段”。</p>
-<h3 id="122-decode-结果处理">12.2 decode 结果处理</h3>
-<p>入口在：</p>
-<ul>
-<li><code>python/sglang/srt/managers/scheduler_output_processor_mixin.py:200</code></li>
-</ul>
-<p>decode 结果处理会：</p>
-<ol>
-<li>把新 token append 到 <code>req.output_ids</code></li>
-<li>检查是否 finished</li>
-<li>对 finished 请求调用 <code>tree_cache.cache_finished_req(req)</code></li>
-<li>记录 output logprobs / hidden states</li>
-<li>更新 grammar 状态</li>
-<li>流式把生成结果发出去</li>
-</ol>
-<p>同时它还会用：</p>
-<ul>
-<li><code>token_to_kv_pool_allocator.free_group_begin()</code></li>
-</ul>
-<p>把本轮需要释放的 KV 回收操作聚合起来，减少碎片化和释放时机不一致的问题。</p>
-<h2 id="13-调度流程的完整生命周期">13. 调度流程的完整生命周期</h2>
-<p>完整函数顺序见 <a href="scheduler-sequence.html">请求时序</a>。排查停顿时，先按请求所在位置缩小范围。</p>
 <table>
 <thead>
 <tr>
-<th>现象</th>
-<th>先检查</th>
-<th>继续阅读</th>
+<th>观察对象</th>
+<th>何时看</th>
+<th>能回答的问题</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>请求入队后一直没有首 token</td>
-<td>前缀命中、输入预算和剩余槽位</td>
-<td><a href="prefill-adder.html">PrefillAdder 准入</a></td>
+<td><code>waiting_queue</code></td>
+<td>请求入队后</td>
+<td>哪些请求正在等待准入？</td>
 </tr>
 <tr>
-<td>预取已完成却尚未执行</td>
-<td>Host 命中部分能否装入设备</td>
-<td><a href="../../ucm/hicache/optimization.html">HiCache 等待与恢复</a></td>
+<td><code>grammar_manager</code></td>
+<td>预填充准备阶段</td>
+<td>有哪些约束请求已就绪？</td>
 </tr>
 <tr>
-<td>Decode 中途重新排队</td>
-<td>KV 分配失败、回收与撤回</td>
-<td><a href="../kv-cache/runtime.html">KV 管理</a></td>
+<td><code>plan.running_batch</code></td>
+<td>选批后</td>
+<td>哪些请求仍需持续调度？</td>
+</tr>
+<tr>
+<td><code>plan.batch_to_run</code></td>
+<td>提交前</td>
+<td>本轮真正执行哪一批？为空时是否空闲？</td>
+</tr>
+<tr>
+<td><code>last_batch</code></td>
+<td>下一轮选批时</td>
+<td>上次提交的哪些请求需要合并或排除？</td>
+</tr>
+<tr>
+<td><code>inflight_steps</code></td>
+<td>重叠执行期间</td>
+<td>哪些批次已提交，结果尚待处理？</td>
 </tr>
 </tbody>
 </table>
+<h2 id="3-调度主循环长什么样">3. 调度主循环长什么样</h2>
+<p><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L2512"><code>Scheduler.run_event_loop()</code></a> 选择循环。以 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L2584"><code>Scheduler.event_loop_normal()</code></a> 为例，下面保留普通生成的关键调用，省略暂停、弹性扩缩和统计。</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># self 是 Scheduler，以下为单轮简化代码</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">ingest_requests</span><span class="p">()</span>
+<span class="n">plan</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_next_batch_to_run</span><span class="p">(</span>
+    <span class="n">running_batch</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">running_batch</span><span class="p">,</span> <span class="n">last_batch</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">last_batch</span>
+<span class="p">)</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">running_batch</span> <span class="o">=</span> <span class="n">plan</span><span class="o">.</span><span class="n">running_batch</span>
+<span class="n">batch</span> <span class="o">=</span> <span class="n">plan</span><span class="o">.</span><span class="n">batch_to_run</span>
+<span class="k">if</span> <span class="n">batch</span><span class="p">:</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_batch</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">process_batch_result</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">on_idle</span><span class="p">()</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">last_batch</span> <span class="o">=</span> <span class="n">batch</span>
+</code></pre></div>
+<h2 id="4-请求是如何进入等待队列的">4. 请求是如何进入等待队列的</h2>
+<h3 id="41-接收请求">4.1 接收请求</h3>
+<p><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L2770"><code>Scheduler.ingest_requests()</code></a> 调用 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/request_receiver.py#L144"><code>SchedulerRequestReceiver.recv_requests()</code></a>。接收器返回一批消息，其中还可能包含取消和控制消息。</p>
+<h3 id="42-分发输入请求">4.2 分发输入请求</h3>
+<p><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L2855"><code>Scheduler.process_input_requests()</code></a> 逐条交给 <code>Scheduler._process_input_request()</code>。后者通过 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L2842"><code>self._request_dispatcher(recv_req)</code></a> 按消息类型分派。映射注册在 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L2334"><code>Scheduler.init_request_dispatcher()</code></a>。</p>
+<h3 id="43-生成请求进入队列">4.3 生成请求进入队列</h3>
+<p><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L3989"><code>Scheduler.handle_generate_request()</code></a> 构造或恢复 <code>Req</code>，处理输入约束。普通请求准备好后经 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L4807"><code>Scheduler._add_request_to_queue()</code></a> 入队。若已经收到消息却找不到请求，先查输入校验和 grammar 等待状态。</p>
+<h2 id="5-waiting_queue-里的请求如何排序">5. <code>waiting_queue</code> 里的请求如何排序</h2>
+<p><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L5630"><code>Scheduler._get_new_batch_prefill_raw()</code></a> 调用 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/schedule_policies/planner.py#L215"><code>SchedulePlanner.calc_priority()</code></a> 安排候选顺序。最终能进入本轮的集合由后续扫描决定。</p>
+<h3 id="51-cache-aware-策略">5.1 Cache-aware 策略</h3>
+<p>以最长前缀匹配为例，共享长前缀的候选可以少算一段输入。比较两个请求时要同时记录命中长度和剩余输入长度。</p>
+<h3 id="52-cache-agnostic-策略">5.2 Cache-agnostic 策略</h3>
+<p>以 FCFS 为例，优先考虑到达顺序。启用优先级等配置时，还要检查策略对候选次序的调整。</p>
+<h3 id="53-为什么排序很重要">5.3 为什么排序很重要</h3>
+<p>首批候选会消耗输入和页预算。某个请求排在前面，也可能因预取未完成或缺少可用槽位而被跳过。</p>
+<h2 id="6-下一批-batch-是怎么选出来的">6. 下一批 batch 是怎么选出来的</h2>
+<p><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L5266"><code>Scheduler.get_next_batch_to_run()</code></a> 在处理上一批后，沿下面的常规分支产生计划。图中省略混合批次、分离部署和 DP 同步。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
+<pre class="mermaid"><code>flowchart TD
+    A["过滤并合并上一批"] --&gt; B{"Scheduler._should_defer_prefill()"}
+    B --&gt;|允许尝试| C["Scheduler.get_new_batch_prefill()"]
+    C --&gt; D{"有可提交的预填充批次？"}
+    D --&gt;|有| E["提交 Extend 批次"]
+    B --&gt;|延后| F{"有可解码的运行请求？"}
+    D --&gt;|无| F
+    F --&gt;|有| G["Scheduler.update_running_batch()"]
+    G --&gt; H["返回可执行批次或空计划"]
+    F --&gt;|无| I["本轮空闲"]</code></pre>
+</div>
+<h2 id="7-为什么上一轮-prefill-结束后要并入-running_batch">7. 为什么上一轮 prefill 结束后要并入 <code>running_batch</code></h2>
+<p>上一轮被选中只代表提交过计算。调度器先调用 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L5323"><code>ScheduleBatch.filter_batch()</code></a> 排除不应继续的请求，再按条件用 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L5341"><code>ScheduleBatch.merge_batch()</code></a> 并入运行集合。如果提示词仍在分块处理，剩余输入会在后续轮次续算。</p>
+<p><a id="81-先处理-grammar-queue"></a><a id="82-判断当前是否允许继续接-prefill"></a><a id="83-对-waiting-queue-排序"></a><a id="84-使用-prefilladder-逐个试探加入请求"></a><a id="85-add_one_req-如何决定一个请求能不能进-batch"></a><a id="86-chunked-prefill-如何接入"></a><a id="87-preemption-如何发生"></a><a id="88-生成真正的-prefill-batch"></a></p>
+<h2 id="8-新的-prefill-batch-如何构造">8. 新的 prefill batch 如何构造</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>实际调用与可观察结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>约束准备</td>
+<td><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L5614"><code>Scheduler._get_new_batch_prefill_raw()</code></a> 从 <code>grammar_manager.get_ready_grammar_requests()</code> 取已就绪请求</td>
+</tr>
+<tr>
+<td>建立预算</td>
+<td><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L5766"><code>Scheduler._create_prefill_adder()</code></a> 创建本轮的 <code>PrefillAdder</code></td>
+</tr>
+<tr>
+<td>续算长请求</td>
+<td><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L5676"><code>PrefillAdder.add_chunked_req()</code></a> 处理上一轮留下的输入</td>
+</tr>
+<tr>
+<td>扫描候选</td>
+<td><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L5833"><code>Scheduler._scan_waiting_queue()</code></a> 在匹配作用域内调用 <code>PrefillAdder.add_one_req()</code>，检查 <code>outcome.scan_verdict</code></td>
+</tr>
+<tr>
+<td>生成批次</td>
+<td><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L6073"><code>Scheduler._build_prefill_batch()</code></a> 调用 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/schedule_batch.py#L865"><code>ScheduleBatch.prepare_for_extend()</code></a>，后者使用 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/mem_cache/allocation.py#L456"><code>alloc_for_extend()</code></a> 取得请求行和写入槽位</td>
+</tr>
+</tbody>
+</table>
+<p><a href="prefill-adder.html">查看准入、分块和优先级抢占的预算推导</a> · <a href="../kv-cache/runtime.html">查看运行时槽位映射</a></p>
+<p><strong>命中后何时能读？</strong> 对统一树的普通回载路径，<code>PrefillAdder.add_one_req()</code> 按需调用 <code>tree_cache.init_load_back()</code>。<code>Scheduler._build_prefill_batch()</code> 在批次准备前通过 <code>ready_to_load_host_cache()</code> 启动传输。两条路径的同步方式见 <a href="../hicache/index.html">HiCache 的分层就绪通知</a> 和 <a href="../linker.html">Linker 的逐层加载</a>。非流水线并行的 Linker 路径由 <code>Scheduler.run_batch()</code> 在前向后调用 <code>tree_cache.finish_external_linker_loads(batch.reqs)</code> 收尾。</p>
+<h2 id="9-为什么-prefill-优先于-decode">9. 为什么 prefill 优先于 decode</h2>
+<p>普通路径优先尝试准入，让新请求尽早获得首个输出。若 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L1768"><code>Scheduler._should_defer_prefill()</code></a> 要求推迟，或本轮没有可执行的预填充批次，则检查已有请求能否解码。开启混合批次时，<a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L6124"><code>Scheduler._mix_prefill_with_running()</code></a> 还可以合并两类工作。</p>
+<h2 id="10-running-batch-的-decode-是怎么更新的">10. running batch 的 decode 是怎么更新的</h2>
+<p><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L6333"><code>Scheduler.update_running_batch()</code></a> 通过 <code>_try_update_running_batch()</code> 过滤结束请求，并评估剩余批次的容量。</p>
+<h3 id="101-为什么-decode-前还要检查内存">10.1 为什么 decode 前还要检查内存</h3>
+<p>生成一个新 token 可能跨越页边界。遇到压力时，跟踪 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L6371"><code>Scheduler._resolve_decode_pressure()</code></a> 对回收进度和 <code>ScheduleBatch.check_decode_mem()</code> 的检查。</p>
+<p><a id="decode-pressure"></a></p>
+<h3 id="102-retract_decode-是什么">10.2 <code>retract_decode()</code> 是什么</h3>
+<p><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L6417"><code>Scheduler._finish_running_batch()</code></a> 在需要时调用模块函数 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/schedule_batch.py#L305"><code>schedule_batch.retract_decode()</code></a>。返回值分别包含撤回请求、更新后的 <code>new_token_ratio</code> 和需要中止的请求。撤回与预填充阶段为高优先级请求腾位发生在不同调用点。</p>
+<h3 id="103-prepare_for_decode-做什么">10.3 <code>prepare_for_decode()</code> 做什么</h3>
+<p><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/schedule_batch.py#L1334"><code>ScheduleBatch.prepare_for_decode()</code></a> 为普通单步解码准备输入，调用 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/schedule_batch.py#L1366"><code>alloc_for_decode(self, token_per_req=1)</code></a> 设置 <code>out_cache_loc</code>。推测解码的分配方式需沿对应分支核对。</p>
+<h2 id="11-batch-真正如何送去-gpu">11. batch 真正如何送去 GPU</h2>
+<p><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L6575"><code>Scheduler.run_batch()</code></a> 在生成分支调用 <code>self.model_worker.forward_batch_generation(...)</code>。普通非推测配置下，<a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L1525"><code>self.model_worker</code> 绑定到 <code>self.tp_worker</code></a>。<a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/tp_worker.py#L720"><code>TpModelWorker.forward_batch_generation()</code></a> 将前向工作交给 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/model_executor/model_runner.py#L2314"><code>ModelRunner.forward()</code></a>，具体调用见 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/tp_worker.py#L785">tp_worker.py</a>。开启推测解码后要重新核对 Worker 绑定。</p>
+<h2 id="12-batch-结果回来后如何处理">12. batch 结果回来后如何处理</h2>
+<p><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L7069"><code>Scheduler.process_batch_result()</code></a> 根据批次模式调用 <code>self.batch_result_processor</code>。该对象由 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L3606">Scheduler 初始化</a>。</p>
+<h3 id="121-prefill-结果处理">12.1 prefill 结果处理</h3>
+<p><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/batch_result_processor.py#L520"><code>SchedulerBatchResultProcessor.process_batch_result_prefill()</code></a> 处理预填充结果。排查首 token 时要确认提示词是否已完成，分块中的中间结果不能当成完整提示词的输出。</p>
+<h3 id="122-decode-结果处理">12.2 decode 结果处理</h3>
+<p><a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/batch_result_processor.py#L1440"><code>SchedulerBatchResultProcessor.process_batch_result_decode()</code></a> 更新请求并处理结束条件。沿 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/batch_result_processor.py#L1625"><code>SchedulerOutputStreamer.stream_output()</code></a> 检查输出发送，沿 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler_components/batch_result_processor.py#L1885"><code>_release_finished_req()</code></a> 检查完成后的 KV 处理。</p>
+<h2 id="13-调度流程的完整生命周期">13. 调度流程的完整生命周期</h2>
+<p><a href="scheduler-sequence.html">按请求 ID 跟踪两轮执行</a> · <a href="../../labs/engine-comparison.html?mode=schedule">交互比较两种引擎</a></p>
 <h2 id="14-调度器真正优化的是什么">14. 调度器真正优化的是什么</h2>
-<p>从源码上看，scheduler 不是只在做“谁先跑”，它同时在平衡四件事：</p>
-<ol>
-<li>吞吐
-   通过 continuous batching、prefill/decode 混合和 running batch 维护来实现。</li>
-<li>首 token 延迟
-   通过优先插入 prefill batch 来降低 waiting queue 延迟。</li>
-<li>KV 内存安全
-   通过 prefill budget、decode 内存检查、retract 和 eviction 控制。</li>
-<li>cache 命中率
-   通过 cache-aware schedule policy 和 radix cache 复用实现。</li>
-</ol>
-<p>所以 Scheduler 本质上是一个多目标平衡器，而不是单纯的 FIFO 队列。</p>
+<p>首 token 延迟高时，先看入队到准入的等待和实际新算长度。生成间隔抖动时，看预填充插入、解码撤回与结果回收。吞吐降低时，将每轮有效 token 数与可用 KV 页、命中长度一起记录。</p>
 
 
 
@@ -5668,7 +5203,7 @@
       <nav class="md-footer__inner md-grid" aria-label="页脚" >
         
           
-          <a href="index.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: Scheduler">
+          <a href="../index.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 概览">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -5678,20 +5213,20 @@
                 上一页
               </span>
               <div class="md-ellipsis">
-                Scheduler
+                概览
               </div>
             </div>
           </a>
         
         
           
-          <a href="prefill-adder.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 预填充准入">
+          <a href="prefill-adder.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 预填充准入与预算">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                预填充准入
+                预填充准入与预算
               </div>
             </div>
             <div class="md-footer__button md-icon">
