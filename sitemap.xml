@@ -217,6 +217,34 @@
          <lastmod>2026-12-26</lastmod>
     </url>
     <url>
+         <loc>https://flesher0813.github.io/learning-records-docs/ucm/cache.html</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
+         <loc>https://flesher0813.github.io/learning-records-docs/ucm/issues.html</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
+         <loc>https://flesher0813.github.io/learning-records-docs/ucm/posix.html</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
+         <loc>https://flesher0813.github.io/learning-records-docs/ucm/store-init.html</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
+         <loc>https://flesher0813.github.io/learning-records-docs/ucm/store-interfaces.html</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
+         <loc>https://flesher0813.github.io/learning-records-docs/ucm/store-io.html</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
+         <loc>https://flesher0813.github.io/learning-records-docs/ucm/store-tiers.html</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
          <loc>https://flesher0813.github.io/learning-records-docs/ucm/store-v2-upgrade.html</loc>
          <lastmod>2026-12-26</lastmod>
     </url>
@@ -269,6 +297,10 @@
          <lastmod>2026-12-26</lastmod>
     </url>
     <url>
+         <loc>https://flesher0813.github.io/learning-records-docs/ucm/linker/v1.html</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
          <loc>https://flesher0813.github.io/learning-records-docs/ucm/linker/v2-block-size-alternatives.html</loc>
          <lastmod>2026-12-26</lastmod>
     </url>
@@ -286,6 +318,10 @@
     </url>
     <url>
          <loc>https://flesher0813.github.io/learning-records-docs/ucm/vllm-connector/compatibility-matrix.html</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
+         <loc>https://flesher0813.github.io/learning-records-docs/ucm/vllm-connector/v1.html</loc>
          <lastmod>2026-12-26</lastmod>
     </url>
     <url>
