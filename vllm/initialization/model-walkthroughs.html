@@ -14,7 +14,7 @@
         <link rel="prev" href="step-products.html">
       
       
-        <link rel="next" href="../models/index.html">
+        <link rel="next" href="../models/glm/glm-5-2/vllm-cuda-main.html">
       
       
         
@@ -25,7 +25,7 @@
     
     
       
-        <title>Qwen3.5 与 GLM-5.3-Flash：KV Cache 初始化逐步产物 - Learning Records</title>
+        <title>Qwen3.5 与 GLM-5.3-Flash 初始化算例 - Learning Records</title>
       
     
     
@@ -104,7 +104,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Qwen3.5 与 GLM-5.3-Flash：KV Cache 初始化逐步产物
+              Qwen3.5 与 GLM-5.3-Flash 初始化算例
             
           </span>
         </div>
@@ -481,7 +481,35 @@
   <span class="md-ellipsis">
     
   
-    vLLM · KV Cache 与模型适配
+    概览
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scheduling.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    调度流程
   
 
     
@@ -513,17 +541,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
         
           
-          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    KV Cache 原理与布局
+    KV Cache 基础
   
 
     
@@ -534,44 +562,16 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
             <span class="md-nav__icon md-icon"></span>
             
   
-    KV Cache 原理与布局
+    KV Cache 基础
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../concepts/index.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    KV Cache 概念与标准化
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -587,7 +587,7 @@
   <span class="md-ellipsis">
     
   
-    KV Cache 核心术语与地址口径
+    核心术语与地址计算
   
 
     
@@ -615,7 +615,121 @@
   <span class="md-ellipsis">
     
   
-    vLLM RFC #42082：KV Cache 布局标准化、实现链路及 UCM 影响
+    布局标准化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache 初始化
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    KV Cache 初始化
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="call-chain.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    调用链与分组规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="step-products.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    分配与绑定产物
   
 
     
@@ -657,17 +771,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    初始化与分配
+    模型适配
   
 
     
@@ -678,100 +792,16 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_5">
             <span class="md-nav__icon md-icon"></span>
             
   
-    初始化与分配
+    模型适配
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="index.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    vLLM 初始化 · 从配置到绑定
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="call-chain.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    vLLM V1 KV Cache Initialization Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="step-products.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    vLLM KV Cache 初始化：每一步的产物与模型实例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -796,7 +826,7 @@
   <span class="md-ellipsis">
     
   
-    Qwen3.5 与 GLM-5.3-Flash：KV Cache 初始化逐步产物
+    Qwen3.5 与 GLM-5.3-Flash 初始化算例
   
 
     
@@ -814,7 +844,7 @@
   <span class="md-ellipsis">
     
   
-    Qwen3.5 与 GLM-5.3-Flash：KV Cache 初始化逐步产物
+    Qwen3.5 与 GLM-5.3-Flash 初始化算例
   
 
     
@@ -1147,248 +1177,6 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    模型实例
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    模型实例
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../models/index.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    KV Cache 模型专题
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_4_2" id="__nav_2_4_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GLM KV Cache 模型索引
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_4_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    GLM KV Cache 模型索引
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../models/glm/index.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GLM KV Cache 模型索引
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_4_2_2" id="__nav_2_4_2_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GLM-5.2 KV Cache
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_4_2_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_4_2_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    GLM-5.2 KV Cache
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../models/glm/glm-5-2/index.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GLM-5.2 KV Cache
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
               
                 
   
@@ -1403,93 +1191,7 @@
   <span class="md-ellipsis">
     
   
-    GLM-5.2 在 vLLM 中的 KV Cache 结构
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_4_2_3" id="__nav_2_4_2_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GLM-5.3 KV Cache
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_4_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_4_2_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    GLM-5.3 KV Cache
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../models/glm/glm-5-3/index.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GLM-5.3 KV Cache
+    GLM-5.2 · CUDA
   
 
     
@@ -1517,171 +1219,7 @@
   <span class="md-ellipsis">
     
   
-    GLM-5.3 KV Cache Layout 标准化
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_4_2_4" id="__nav_2_4_2_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GLM-5.3-Flash KV Cache
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_4_2_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_4_2_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    GLM-5.3-Flash KV Cache
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../models/glm/glm-5-3-flash/index.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GLM-5.3-Flash KV Cache
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2_4_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_4_2_4_2" id="__nav_2_4_2_4_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GLM-5.3-Flash：vLLM CUDA
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_4_2_4_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_4_2_4_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    GLM-5.3-Flash：vLLM CUDA
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../models/glm/glm-5-3-flash/vllm-cuda/index.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GLM-5.3-Flash：vLLM CUDA
+    GLM-5.3 · 布局标准化
   
 
     
@@ -1709,287 +1247,7 @@
   <span class="md-ellipsis">
     
   
-    GLM-5.3-Flash 在 vLLM 中的 KV Cache 结构及 UCM 适配分析
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_4_3" id="__nav_2_4_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Qwen
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_4_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Qwen
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../models/qwen/index.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Qwen
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../models/qwen/qwen3-5.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Qwen3.5 KV Cache 索引
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    vLLM-Ascend
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    vLLM-Ascend
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ascend/index.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    vLLM-Ascend
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ascend/glm-5-2-ascend-0-23-0rc1.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GLM-5.2 在 vLLM Ascend 0.23.0rc1 中的 KV Cache 结构
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ascend/glm-5-2-ascend-main.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GLM-5.2 在 vLLM Ascend main 中的 KV Cache 结构
+    GLM-5.3-Flash · 镜像与 PR 对比
   
 
     
@@ -2039,7 +1297,7 @@
   <span class="md-ellipsis">
     
   
-    KV Cache 图片与动图索引
+    vLLM-Ascend
   
 
     
@@ -2055,7 +1313,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    KV Cache 图片与动图索引
+    vLLM-Ascend
   
 
           </label>
@@ -2068,14 +1326,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../images/index.html" class="md-nav__link">
+      <a href="../ascend/glm-5-2-ascend-main.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    KV Cache 图片与动图索引
+    GLM-5.2 · main
   
 
     
@@ -2089,64 +1347,6 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    KV Cache 动图生成脚本
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    KV Cache 动图生成脚本
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
               
                 
   
@@ -2154,14 +1354,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../scripts/index.html" class="md-nav__link">
+      <a href="../ascend/glm-5-2-ascend-0-23-0rc1.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    KV Cache 动图生成脚本
+    GLM-5.2 · v0.23.0rc1
   
 
     
@@ -5735,19 +4935,15 @@
 
 <h1 id="qwen35-与-glm-53-flashkv-cache-初始化逐步产物">Qwen3.5 与 GLM-5.3-Flash：KV Cache 初始化逐步产物</h1>
 <p>GitHub Markdown 动态总览：</p>
-<p><img alt="KV Cache Layout 标准化前后的初始化布局变化" src="../images/kv-cache-layout-before-after.gif" /></p>
+<p><a href="../images/kv-cache-layout-before-after.gif"><img alt="KV Cache Layout 标准化前后的初始化布局变化" src="../images/kv-cache-layout-before-after.gif" /></a></p>
 <blockquote>
 <p>动图表达的是两种初始化结果的概念对比，不表示运行时会把旧版 tensor 搬运到新版 backing。</p>
 </blockquote>
 <p>GitHub Markdown 静态总览：</p>
-<p><img alt="Qwen3.5、GLM-5.3 与 GLM-5.3-Flash 的 KV Cache 初始化版本导航" src="../images/qwen35-glm53-kv-cache-initialization-md.svg" /></p>
+<p><a href="../images/qwen35-glm53-kv-cache-initialization-md.svg"><img alt="Qwen3.5、GLM-5.3 与 GLM-5.3-Flash 的 KV Cache 初始化版本导航" src="../images/qwen35-glm53-kv-cache-initialization-md.svg" /></a></p>
 <p>普通 GLM-5.3 的 78 MLA + 21 full-indexer 布局已独立到<a href="../models/glm/glm-5-3/kv-cache-layout.html">模型专题</a>，不在本文重复。</p>
 <h2 id="1-范围与版本口径">1. 范围与版本口径</h2>
-<p>本文只回答两个问题：</p>
-<ol>
-<li>初始化调用链的每一步具体产生了什么对象或运行时状态；</li>
-<li><code>backing</code>、<code>physical row/segment</code>、<code>logical view</code> 的数量为什么不同。</li>
-</ol>
+<p>本文按模型核算各阶段产物。通用对象与新旧字段见<a href="step-products.html">分配与绑定产物</a>，存储、物理区间和逻辑视图的定义见<a href="../concepts/terminology.html">核心术语</a>。</p>
 <p>版本口径：</p>
 <ul>
 <li>当前标准化 Qwen3.5：vLLM <code>origin/main@c92b29a1d4</code>；本地工作树停在 <code>v0.28.1rc0@79651d6085</code>，相关 grouping/descriptor 数量经差异审计未变化；</li>
@@ -5780,16 +4976,11 @@ i   = physical row/slot 编号
 <p><a id="qwen35-current-meaning"></a></p>
 <h2 id="2-先解释1-backing-10-physical-rows-40-logical-views">2. 先解释：<code>1 backing / 10 physical rows / 40 logical views</code></h2>
 <h3 id="21-backing-是什么">2.1 <code>backing</code> 是什么</h3>
-<p><code>backing</code> 是一次真正的设备内存分配，对应一个 storage base：</p>
-<div class="highlight"><pre><span></span><code><span class="n">buf</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">backing_size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">int8</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
-</code></pre></div>
-<p>对当前标准化 Qwen3.5：</p>
+<p>Qwen3.5 的十条物理行共享一次分配，容量按下式计算。</p>
 <div class="highlight"><pre><span></span><code>backing_size = 10 × NB × P
 allocation 数 = 1
 </code></pre></div>
-<p>这里的“一块”不是说模型只有一个 cache page，而是所有 page 都来自同一个连续 allocation。</p>
 <h3 id="22-physical-row-是什么">2.2 <code>physical row</code> 是什么</h3>
-<p><code>physical row</code> 是本文用于解释地址的物理区域，不是新的 vLLM Python 类，也不等于 scheduler group。</p>
 <p>Qwen3.5 每个 group 都有 10 个 layer slots。默认 <code>LBNHC</code> 下，同一个 slot 的全部 <code>NB</code> 个 pages 连续放置，因此一条 row 是：</p>
 <div class="highlight"><pre><span></span><code>row i = [第 i 个 slot 的 block 0 page]
         [第 i 个 slot 的 block 1 page]
@@ -5875,12 +5066,26 @@ allocation         = 1
 <h3 id="24-四个-group-alias-同一-row为什么不会覆盖彼此">2.4 四个 group alias 同一 row，为什么不会覆盖彼此</h3>
 <p>每个 view 覆盖整条 row，但 forward 不会直接把“模型第几层”当物理 block id。它先从当前 group 的 block table 取得 manager block id。</p>
 <p>例如 row 0 在一次运行中可能使用：</p>
-<div class="highlight"><pre><span></span><code>G0 / GDN L0  → block id 13 → row0 的 page 13
-G1 / GDN L1  → block id 27 → row0 的 page 27
-G2 / GDN L2  → block id 39 → row0 的 page 39
-G3 / FA  L3  → block id 52 → row0 的 page 52
-</code></pre></div>
-<p>它们共享 row 0 的地址空间，但使用不同 page。BlockPool 保证一个物理 block id 在同一时刻只归一个 group/request 所有。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
+<pre class="mermaid"><code>flowchart LR
+    subgraph T["各组块表查询结果"]
+        A["G0 · GDN L0"]
+        B["G1 · GDN L1"]
+        C["G2 · GDN L2"]
+        D["G3 · FA L3"]
+    end
+    subgraph R["共享物理行 row 0"]
+        P["page 13"]
+        Q["page 27"]
+        U["page 39"]
+        V["page 52"]
+    end
+    A --&gt;|13| P
+    B --&gt;|27| Q
+    C --&gt;|39| U
+    D --&gt;|52| V</code></pre>
+</div>
+<p>本例中，四个视图共享 row 0 的起点，四张块表给出的物理页号各不相同，因此写入区间互不重叠。图中的页号只代表这一次分配。</p>
 <p>默认 <code>LBNHC</code> 下：</p>
 <div class="highlight"><pre><span></span><code>row_base(i) = backing_base + i × NB × P
 
@@ -5906,6 +5111,7 @@ addr(i,b)   = backing_base
 <p>这仍然没有增加 backing，也没有增加 UCM 应注册的物理 page 数。<code>40</code> 是标准 cache entry/raw-view 口径；<code>70</code> 是 bind 后 kernel component-view 口径。</p>
 <hr />
 <h2 id="3-当前-mainqwen35-完整初始化流程与每步产物">3. 当前 main：Qwen3.5 完整初始化流程与每步产物</h2>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TD
     A[0 模型与 cache 参数准备] --&gt; B[1 get_kv_cache_specs]
     B --&gt; B1[Runner 遍历 40 个 cache layers]
@@ -5919,6 +5125,7 @@ addr(i,b)   = backing_base
     G --&gt; H[7 model_runner.initialize_kv_cache]
     H --&gt; I[8 allocate_kv_cache + create_kv_cache_views]
     I -. Runner 内串行 .-&gt; J[9 bind_kv_cache + UCM HLA layout]</code></pre>
+</div>
 <h3 id="31-每一步的直接产物和累计状态">3.1 每一步的直接产物和累计状态</h3>
 <table>
 <thead>
@@ -6041,7 +5248,7 @@ D0.size = D1.size = D2.size = D3.size = 10 × NB × P
 <hr />
 <p><a id="glm53-products"></a></p>
 <h2 id="4-glm-53-flash同一套逐步产物说明">4. GLM-5.3-Flash：同一套逐步产物说明</h2>
-<p><img alt="GLM-5.3-Flash CUDA 镜像版与当前 PR 的 KV Cache 布局对比" src="../images/glm53-flash-image-pr-layout.gif" /></p>
+<p><a href="../images/glm53-flash-image-pr-layout.gif"><img alt="GLM-5.3-Flash CUDA 镜像版与当前 PR 的 KV Cache 布局对比" src="../images/glm53-flash-image-pr-layout.gif" /></a></p>
 <blockquote>
 <p>动图中的“当前 PR”已重新核对 PR #53906 于 2026-09-01 的 head <code>ffbcee25f</code>。镜像版使用 22 个 legacy <code>shared_by</code> descriptors 对应 22 次独立 allocation；当前 PR 使用 67 个标准 descriptors 在一个 backing 上创建 67 个 logical views，并通过重叠 offset 得到 22 个唯一物理 segments。</p>
 </blockquote>
@@ -6070,6 +5277,7 @@ D0.size = D1.size = D2.size = D3.size = 10 × NB × P
 </code></pre></div>
 <p>这里的 UCM row 是两个可能不相邻的 segment 的逻辑配对，不表示 backing 中存在 11 段连续的 <code>[MLA|Indexer]</code> row。</p>
 <h3 id="42-调用流程">4.2 调用流程</h3>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TD
     A[0 GLM-5.3-Flash 模型与 block/page 参数准备] --&gt; B[1 get_kv_cache_specs]
     B --&gt; B1[Runner 收集 67 个 cache entries]
@@ -6083,6 +5291,7 @@ D0.size = D1.size = D2.size = D3.size = 10 × NB × P
     G --&gt; H[7 model_runner.initialize_kv_cache]
     H --&gt; I[8 allocate_kv_cache + create_kv_cache_views]
     I -. Runner 内串行 .-&gt; J[9 bind_kv_cache + UCM HybridLinearAttentionLayout]</code></pre>
+</div>
 <h3 id="43-每一步的直接产物和累计状态">4.3 每一步的直接产物和累计状态</h3>
 <table>
 <thead>
@@ -6254,6 +5463,7 @@ Indexer_addr(i,b)
 <h2 id="5-v0230-legacyqwen35-完整流程与每步产物">5. v0.23.0 legacy：Qwen3.5 完整流程与每步产物</h2>
 <h3 id="51-调用流程">5.1 调用流程</h3>
 <p>v0.23.0 没有全模型 <code>resolve_kv_cache_layout()</code>。Core 只规划 <code>size + shared_by</code>，实际 shape/stride 由 Worker/backend 在 reshape 阶段决定。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TD
     A[0 模型与 page-size 参数准备] --&gt; B[1 get_kv_cache_specs]
     B -. EngineCore 内串行 .-&gt; C[2 legacy 没有 resolve_kv_cache_layout]
@@ -6266,6 +5476,7 @@ Indexer_addr(i,b)
     G --&gt; H[7 model_runner.initialize_kv_cache]
     H --&gt; I[8 _allocate_kv_cache_tensors]
     I -. Runner 内串行 .-&gt; J[9 _reshape_kv_cache_tensors + bind_kv_cache]</code></pre>
+</div>
 <h3 id="52-每一步的直接产物和累计状态">5.2 每一步的直接产物和累计状态</h3>
 <table>
 <thead>
@@ -6515,7 +5726,7 @@ scheduler group 数不能推出 backing 数。
       <nav class="md-footer__inner md-grid" aria-label="页脚" >
         
           
-          <a href="step-products.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: vLLM KV Cache 初始化：每一步的产物与模型实例">
+          <a href="step-products.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 分配与绑定产物">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -6525,20 +5736,20 @@ scheduler group 数不能推出 backing 数。
                 上一页
               </span>
               <div class="md-ellipsis">
-                vLLM KV Cache 初始化：每一步的产物与模型实例
+                分配与绑定产物
               </div>
             </div>
           </a>
         
         
           
-          <a href="../models/index.html" class="md-footer__link md-footer__link--next" aria-label="下一页: KV Cache 模型专题">
+          <a href="../models/glm/glm-5-2/vllm-cuda-main.html" class="md-footer__link md-footer__link--next" aria-label="下一页: GLM-5.2 · CUDA">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                KV Cache 模型专题
+                GLM-5.2 · CUDA
               </div>
             </div>
             <div class="md-footer__button md-icon">

@@ -41,3 +41,8 @@ body:has(.expanded) {overflow:hidden}
 .md-search .md-search__form:hover {background:#e4eef2}
 
 .md-typeset a[id]:empty {display:block;scroll-margin-top:6rem}
+
+.diagram-scroll {overflow-x:auto;max-width:100%;margin:1em 0}
+.diagram-scroll.flow > .mermaid {min-width:30rem}
+.diagram-scroll.sequence > .mermaid {min-width:56rem}
+.md-typeset a > img {cursor:zoom-in}
