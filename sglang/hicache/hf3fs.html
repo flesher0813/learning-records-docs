@@ -1550,7 +1550,7 @@
   <span class="md-ellipsis">
     
   
-    Host 命中与回载
+    分层读写与容量不足
   
 
     
@@ -1662,7 +1662,7 @@
   <a href="#overall-responsibility" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Overall Responsibility
+        后端职责
       
     </span>
   </a>
@@ -1673,12 +1673,12 @@
   <a href="#important-objects" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Important Objects
+        关键对象
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Important Objects">
+    <nav class="md-nav" aria-label="关键对象">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1723,12 +1723,12 @@
   <a href="#main-write-path" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Main Write Path
+        写入流程
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Main Write Path">
+    <nav class="md-nav" aria-label="写入流程">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1762,12 +1762,12 @@
   <a href="#main-read-path" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Main Read Path
+        读取流程
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Main Read Path">
+    <nav class="md-nav" aria-label="读取流程">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1812,12 +1812,12 @@
   <a href="#zero-copy-versus-flat-buffer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Zero-Copy Versus Flat Buffer
+        零拷贝与连续缓冲区
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Zero-Copy Versus Flat Buffer">
+    <nav class="md-nav" aria-label="零拷贝与连续缓冲区">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1851,7 +1851,7 @@
   <a href="#tensor-pointer-lifetime" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tensor Pointer Lifetime
+        张量指针生命周期
       
     </span>
   </a>
@@ -1862,7 +1862,7 @@
   <a href="#hybrid-pool-v2-path" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Hybrid Pool V2 Path
+        混合池 V2 路径
       
     </span>
   </a>
@@ -1873,7 +1873,7 @@
   <a href="#practical-takeaways" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Practical Takeaways
+        实现要点
       
     </span>
   </a>
@@ -4916,7 +4916,7 @@
   <a href="#overall-responsibility" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Overall Responsibility
+        后端职责
       
     </span>
   </a>
@@ -4927,12 +4927,12 @@
   <a href="#important-objects" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Important Objects
+        关键对象
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Important Objects">
+    <nav class="md-nav" aria-label="关键对象">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4977,12 +4977,12 @@
   <a href="#main-write-path" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Main Write Path
+        写入流程
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Main Write Path">
+    <nav class="md-nav" aria-label="写入流程">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -5016,12 +5016,12 @@
   <a href="#main-read-path" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Main Read Path
+        读取流程
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Main Read Path">
+    <nav class="md-nav" aria-label="读取流程">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -5066,12 +5066,12 @@
   <a href="#zero-copy-versus-flat-buffer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Zero-Copy Versus Flat Buffer
+        零拷贝与连续缓冲区
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Zero-Copy Versus Flat Buffer">
+    <nav class="md-nav" aria-label="零拷贝与连续缓冲区">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -5105,7 +5105,7 @@
   <a href="#tensor-pointer-lifetime" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tensor Pointer Lifetime
+        张量指针生命周期
       
     </span>
   </a>
@@ -5116,7 +5116,7 @@
   <a href="#hybrid-pool-v2-path" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Hybrid Pool V2 Path
+        混合池 V2 路径
       
     </span>
   </a>
@@ -5127,7 +5127,7 @@
   <a href="#practical-takeaways" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Practical Takeaways
+        实现要点
       
     </span>
   </a>
@@ -5153,11 +5153,11 @@
 
 <h1 id="hicache-hf3fs-storage-notes">HiCache · HF3FS 存储后端</h1>
 <blockquote>
-<p><strong>后端笔记</strong> · HF3FS 的缓冲区、指针生命周期与读写路径。 <a href="page-buffer.html">页地址计算</a></p>
+<p><strong>后端笔记</strong> · HF3FS 的缓冲区、指针生命周期与读写路径。 <a href="index.html">HiCache 分层读写</a> · <a href="page-buffer.html">页地址计算</a></p>
 </blockquote>
 <p>This note summarizes how <code>storage_hf3fs.py</code> works, with emphasis on page IO,
 <code>values</code> lifetimes, flat buffers, and zero-copy behavior.</p>
-<h2 id="overall-responsibility">Overall Responsibility</h2>
+<h2 id="overall-responsibility">后端职责</h2>
 <div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TD
     A["HiCacheHF3FS"] --&gt; B["metadata_client · 查询或分配页号"]
@@ -5175,7 +5175,7 @@ HF3FS files and uses a metadata service to maintain the mapping:</p>
   metadata.</li>
 <li><code>Hf3fsClient</code>: performs the actual batch file reads and writes.</li>
 </ul>
-<h2 id="important-objects">Important Objects</h2>
+<h2 id="important-objects">关键对象</h2>
 <h3 id="metadata_client"><code>metadata_client</code></h3>
 <p>The metadata client implements <code>Hf3fsMetadataInterface</code>.</p>
 <p>It is responsible for:</p>
@@ -5199,7 +5199,7 @@ client selection is round-robin through <code>AtomicCounter</code>.</p>
 </code></pre></div>
 <p>For the main KV pool, this is computed from the cache page size and KV bytes per
 token. For hybrid pools, each pool can have its own <code>bytes_per_page</code>.</p>
-<h2 id="main-write-path">Main Write Path</h2>
+<h2 id="main-write-path">写入流程</h2>
 <p>The main write entry is:</p>
 <div class="highlight"><pre><span></span><code><span class="n">batch_set_v1</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">host_indices</span><span class="p">)</span>
 </code></pre></div>
@@ -5254,7 +5254,7 @@ pointer is safe during the synchronous write.</p>
     <span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span> <span class="n">written_keys_to_confirm</span><span class="p">,</span> <span class="n">pages_to_release</span>
 <span class="p">)</span>
 </code></pre></div>
-<h2 id="main-read-path">Main Read Path</h2>
+<h2 id="main-read-path">读取流程</h2>
 <p>The main read entry is:</p>
 <div class="highlight"><pre><span></span><code><span class="n">batch_get_v1</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">host_indices</span><span class="p">)</span>
 </code></pre></div>
@@ -5290,7 +5290,7 @@ return immediately.</p>
 unpacks each flat page back into the host pool:</p>
 <div class="highlight"><pre><span></span><code><span class="bp">self</span><span class="o">.</span><span class="n">mem_pool_host</span><span class="o">.</span><span class="n">set_from_flat_data_page</span><span class="p">(</span><span class="n">host_idx</span><span class="p">,</span> <span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
 </code></pre></div>
-<h2 id="zero-copy-versus-flat-buffer">Zero-Copy Versus Flat Buffer</h2>
+<h2 id="zero-copy-versus-flat-buffer">零拷贝与连续缓冲区</h2>
 <p><code>is_zero_copy</code> is set when the host memory layout is page-addressable:</p>
 <div class="highlight"><pre><span></span><code><span class="bp">self</span><span class="o">.</span><span class="n">is_zero_copy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mem_pool_host</span><span class="o">.</span><span class="n">layout</span> <span class="ow">in</span> <span class="p">[</span>
     <span class="s2">"page_first"</span><span class="p">,</span>
@@ -5313,7 +5313,7 @@ tensor. That is convenient for storage backends that require a single continuous
 buffer, but it is not zero-copy if packing occurs.</p>
 <p>When <code>flat=False</code>, it may return direct host buffer views or structured tensors,
 depending on the host pool implementation.</p>
-<h2 id="tensor-pointer-lifetime">Tensor Pointer Lifetime</h2>
+<h2 id="tensor-pointer-lifetime">张量指针生命周期</h2>
 <p>Calling <code>data_ptr()</code> returns an integer pointer to a tensor's current storage:</p>
 <div class="highlight"><pre><span></span><code><span class="n">data</span> <span class="o">=</span> <span class="n">host_pool</span><span class="o">.</span><span class="n">get_data_page</span><span class="p">(</span><span class="n">host_idx</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">ptr</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">data_ptr</span><span class="p">()</span>
@@ -5354,7 +5354,7 @@ completion callback.</p>
 <p>After all futures complete:</p>
 <div class="highlight"><pre><span></span><code><span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">pending_writes</span><span class="p">[</span><span class="n">op_id</span><span class="p">]</span>
 </code></pre></div>
-<h2 id="hybrid-pool-v2-path">Hybrid Pool V2 Path</h2>
+<h2 id="hybrid-pool-v2-path">混合池 V2 路径</h2>
 <p><code>batch_get_v2</code> and <code>batch_set_v2</code> are used for additional host pools beyond the
 main KV pool.</p>
 <p>Each pool gets a separate file and metadata namespace:</p>
@@ -5368,7 +5368,7 @@ main KV pool.</p>
 <p>So hybrid pool storage uses a flat contiguous page tensor. This is friendly to
 storage backends that require one continuous buffer, but it may introduce a
 pack-copy if the host pool is internally split across multiple buffers.</p>
-<h2 id="practical-takeaways">Practical Takeaways</h2>
+<h2 id="practical-takeaways">实现要点</h2>
 <ul>
 <li><code>values</code> is the list of tensors passed to HF3FS clients for read/write.</li>
 <li>A tensor reference must stay alive while its <code>data_ptr()</code> is being used.</li>

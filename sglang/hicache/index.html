@@ -25,7 +25,7 @@
     
     
       
-        <title>Host 命中与回载 - Learning Records</title>
+        <title>分层读写与容量不足 - Learning Records</title>
       
     
     
@@ -70,7 +70,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#hicache" class="md-skip">
+        <a href="#hicache-分层读写" class="md-skip">
           跳转至
         </a>
       
@@ -104,7 +104,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Host 命中与回载
+              分层读写与容量不足
             
           </span>
         </div>
@@ -1559,7 +1559,7 @@
   <span class="md-ellipsis">
     
   
-    Host 命中与回载
+    分层读写与容量不足
   
 
     
@@ -1577,7 +1577,7 @@
   <span class="md-ellipsis">
     
   
-    Host 命中与回载
+    分层读写与容量不足
   
 
     
@@ -1603,10 +1603,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#从命中到可读" class="md-nav__link">
+  <a href="#dump从-l1-写入-l2再备份到-l3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        从命中到可读
+        Dump：从 L1 写入 L2，再备份到 L3
       
     </span>
   </a>
@@ -1614,10 +1614,38 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#load区分-l2-命中l3-命中和容量不足" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load：区分 L2 命中、L3 命中和容量不足
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Load：区分 L2 命中、L3 命中和容量不足">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#从命中到可读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L2 回载的组件调用
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#同一个请求的三段输入" class="md-nav__link">
     <span class="md-ellipsis">
       
-        同一个请求的三段输入
+        算例：64 个 token 需要重算多少
       
     </span>
   </a>
@@ -4724,10 +4752,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#从命中到可读" class="md-nav__link">
+  <a href="#dump从-l1-写入-l2再备份到-l3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        从命中到可读
+        Dump：从 L1 写入 L2，再备份到 L3
       
     </span>
   </a>
@@ -4735,10 +4763,38 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#load区分-l2-命中l3-命中和容量不足" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load：区分 L2 命中、L3 命中和容量不足
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Load：区分 L2 命中、L3 命中和容量不足">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#从命中到可读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L2 回载的组件调用
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#同一个请求的三段输入" class="md-nav__link">
     <span class="md-ellipsis">
       
-        同一个请求的三段输入
+        算例：64 个 token 需要重算多少
       
     </span>
   </a>
@@ -4773,10 +4829,88 @@
 
 
 
-<h1 id="hicache">HiCache</h1>
-<p><strong>Host 命中要经过设备回载才能参与前向计算。</strong> 在 <code>UnifiedRadixCache</code> 的普通 HiCache 路径中，先查树上已有的设备前缀，再为可恢复的 Host 段准备目标槽位。后端存储预取是更早的一步。</p>
+<h1 id="hicache-分层读写">HiCache 分层读写</h1>
+<p>L1 是前向计算使用的设备 KV，L2 是 Host 页池，L3 是可选的外部存储。写出时先把设备页备份到 Host，再按配置写入 L3。后续请求读取 L3 时，需要先取得 L2 暂存槽位，再为 H2D 回载取得 L1 目标槽位。</p>
 <p>本文按 SGLang <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/mem_cache/unified_radix_cache.py#L5600">33c3d594c1</a> 的统一树路径核对，省略 buffer pipeline、分离部署和特殊状态池。其他缓存类可能覆盖同名方法。</p>
-<h2 id="从命中到可读">从命中到可读</h2>
+<h2 id="dump从-l1-写入-l2再备份到-l3">Dump：从 L1 写入 L2，再备份到 L3</h2>
+<p>这里的 Dump 指缓存写出。SGLang 的对应入口叫 backup/write。write-through 按策略安排 Host 副本，write-back 在设备淘汰时尝试备份。</p>
+<div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
+<pre class="mermaid"><code>sequenceDiagram
+    participant T as UnifiedRadixCache
+    participant C as HybridCacheController
+    participant H as L2 Host
+    participant L as L3 后端
+    T-&gt;&gt;T: _execute_kv_backup()
+    opt L2 空位不足，普通非共享分配
+        T-&gt;&gt;T: evict_host(needed)
+    end
+    alt L2 分配成功
+        T-&gt;&gt;C: write(..., flush=False)
+        C-&gt;&gt;H: start_writing() 提交 D2H
+        H--&gt;&gt;T: writing_check() 消费 D2H 回执
+        T-&gt;&gt;T: _finish_write_through_ack() 发布 Host 副本
+        opt 启用 L3 且能构造备份计划
+            T-&gt;&gt;C: write_backup_storage() → write_storage()
+            C-&gt;&gt;L: 后端写入
+            L--&gt;&gt;T: _finish_backup_ack() 结算已写前缀
+        end
+    else L2 无法腾出足够空间或分配失败
+        T-&gt;&gt;T: 本次备份无法建立
+    end</code></pre>
+</div>
+<ul>
+<li><strong>L2 满</strong>。普通分配路径先按缺口淘汰可回收的 Host 页。淘汰不足时，<code>_execute_kv_backup()</code> 返回 <code>None</code>。共享分配域走各自的分配和淘汰规则。</li>
+<li><strong>L3 短写</strong>。<code>write_backup_storage()</code> 登记作业并持有 Host 引用。<code>_finish_backup_ack()</code> 按确认写入的前缀结算，普通模式释放引用，短写记录告警和指标，未写尾部留待后续写入周期。</li>
+</ul>
+<h2 id="load区分-l2-命中l3-命中和容量不足">Load：区分 L2 命中、L3 命中和容量不足</h2>
+<div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
+<pre class="mermaid"><code>flowchart TD
+    A[匹配 L1 和 L2 前缀] --&gt; B{是否从 L3 预取后续页}
+    B --&gt;|是| C[查询 L3 连续命中长度]
+    B --&gt;|否| H[按已能恢复的前缀准入]
+    C --&gt;|未命中或低于阈值| H
+    C --&gt;|命中| D[申请 L2 暂存槽位]
+    D --&gt;|分配成功| E[L3 到 L2 读回]
+    D --&gt;|L2 满| F[按分配模式尝试淘汰或缩短]
+    F --&gt;|仍无法分配 普通模式撤销| H
+    F --&gt;|分配成功| E
+    E --&gt; G[发布实际完成的连续 Host 前缀]
+    G --&gt; H
+    H --&gt; I{L2 段能否回载到 L1}
+    I --&gt;|获准| J[逐层 H2D 后供前向使用]
+    I --&gt;|拒绝| K[已有设备锚点上重算或等待准入重试]</code></pre>
+</div>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>实际调用与结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已有 L2 副本</td>
+<td><code>init_load_back()</code> → <code>load_back()</code> → <code>HybridCacheController.load()</code>。申请 <strong>L1</strong> 目标槽位，沿用已有的 Host 来源页。</td>
+</tr>
+<tr>
+<td>L3 命中</td>
+<td><code>prefetch_from_storage()</code> → <code>submit_prefetch()</code> → <code>_storage_hit_query()</code>。<code>allocate_storage_hit()</code> 按命中长度为 <strong>L2</strong> 申请暂存，再读出数据。<code>_handle_prefetch_result()</code> 处理实际完成的连续前缀，发布到 Host 树或释放未采用的槽位，之后才走常规 H2D。</td>
+</tr>
+<tr>
+<td>L3 命中但 L2 暂存满</td>
+<td><code>allocate_storage_hit()</code> 在非共享布局下尝试淘汰并重分配。允许部分分配时可缩到满足最低长度的整页范围。仍失败时普通 cache 模式撤销该次预取。buffer 模式属于另一条路径，可能暂挂已有命中并重试。</td>
+</tr>
+<tr>
+<td>L3 未命中、低于阈值或未读完</td>
+<td>仅采用已经发布且可恢复的连续前缀。余下范围按设备与 Host 前缀重新准入。具体等待或截止行为受预取策略控制。</td>
+</tr>
+<tr>
+<td>有 L2 副本但 L1 回载被拒</td>
+<td><code>_load_back_transfers()</code> 检查回载阈值、配额和目标容量。<code>load()</code> 也可能分配失败。<code>init_load_back()</code> 可退回设备锚点并从那里重算。锚点所需状态缺失时返回 <code>None</code>，交由准入重试。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="从命中到可读">L2 回载的组件调用</h3>
 <div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant A as PrefillAdder
@@ -4806,35 +4940,40 @@
 <li><strong>启动</strong>。<a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L6097"><code>Scheduler._build_prefill_batch()</code></a> 调用 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/mem_cache/unified_radix_cache.py#L5951"><code>UnifiedRadixCache.ready_to_load_host_cache()</code></a>，把返回值写入批次的 <code>hicache_consumer_index</code>，随后调用 <code>ScheduleBatch.prepare_for_extend()</code>。</li>
 <li><strong>完成</strong>。<code>HybridCacheController</code> 继承的 <a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/cache_controller.py#L1331"><code>HiCacheController.start_loading()</code></a> 合并队列并向 L2 引擎提交 H2D。空队列返回 <code>-1</code>。非空时用事件跟踪逐层完成，排查读写顺序应核对消费批次和对应事件。</li>
 </ol>
-<h2 id="同一个请求的三段输入">同一个请求的三段输入</h2>
-<p>假设输入有 48 个 token，设备上已有前 16 个，Host 可恢复接下来 16 个。若恢复获准并完成，后续只需预填充最后 16 个。</p>
+<h2 id="同一个请求的三段输入">算例：64 个 token 需要重算多少</h2>
+<p>假设每页 8 个 token。请求的前 16 个已在 L1，接下来 16 个在 L2，再接下来 16 个仅在 L3，最后 16 个没有副本。下表假设请求最终获准从可用的设备前缀继续计算。</p>
 <table>
 <thead>
 <tr>
-<th>位置</th>
-<th>来源</th>
-<th>本轮工作</th>
+<th>本次回载结果</th>
+<th style="text-align: right;">前向可复用的连续前缀</th>
+<th style="text-align: right;">需要重算</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–15</td>
-<td>设备前缀</td>
-<td>复用槽位</td>
+<td>L3 两页均落入 L2，全部 Host 页完成 H2D</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">16</td>
 </tr>
 <tr>
-<td>16–31</td>
-<td>Host 命中</td>
-<td>准备设备槽位并执行 H2D</td>
+<td>L3 只接收一页，该页与原 L2 段完成 H2D</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">24</td>
 </tr>
 <tr>
-<td>32–47</td>
-<td>未命中</td>
-<td>执行 Extend，写入新 KV</td>
+<td>L3 预取撤销，仅原 L2 段完成 H2D</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr>
+<td>H2D 被拒，从原设备锚点继续</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">48</td>
 </tr>
 </tbody>
 </table>
-<p>若回载被拒绝，<a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/mem_cache/unified_radix_cache.py#L5643"><code>init_load_back()</code> 的返回分支</a> 可能退回设备锚点，或返回 <code>None</code> 让准入重试。排查时要比较匹配长度和实际获准的长度。</p>
+<p>若设备锚点缺少必需状态，准入会重试，此时还不能确定重算长度。<a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/mem_cache/unified_radix_cache.py#L5643">回载拒绝后的返回分支</a></p>
 <h2 id="本目录">本目录</h2>
 <ul>
 <li><a href="page-buffer.html">页缓冲区与地址计算</a>解释一页需要几个连续区间。</li>
