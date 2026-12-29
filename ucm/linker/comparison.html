@@ -1483,6 +1483,62 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../sglang/mooncake.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mooncake 接入详解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/lmcache.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LMCache 接入详解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -1495,10 +1551,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_3" >
         
           
-          <label class="md-nav__link" for="__nav_3_4_1" id="__nav_3_4_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_4_3" id="__nav_3_4_3_label" tabindex="0">
             
   
   
@@ -1516,8 +1572,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4_1">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1665,10 +1721,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_4" >
         
           
-          <label class="md-nav__link" for="__nav_3_4_2" id="__nav_3_4_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_4_4" id="__nav_3_4_4_label" tabindex="0">
             
   
   
@@ -1686,8 +1742,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4_2">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1740,6 +1796,34 @@
     
   
     Linker 后端对比
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/umbp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UMBP 实现详解
   
 
     
@@ -4910,6 +4994,7 @@
 <h1 id="linker-v1v2-调用对比">Linker v1/v2 调用对比</h1>
 <p><strong>v1 以传输队列跟踪节点任务，v2 增加由 owner 管理的读写窗口。</strong> 窗口从 Prepare 获准开始，到 Finish 结算结束。v2 可以按组决定写入结果，还可以把节点写回与后台下沉分开追踪。代价是各 rank 必须对批次和通信顺序达成一致。</p>
 <p>源码基线为 UCM <code>70990b22</code>。v1 跟踪普通 UcmDirectLinker，v2 跟踪单机 TP=2、共享分片、无 CP 的路径，rank 0 为 owner。图中 Wrapper 表示 SGLang 接口调用方。</p>
+<p><a href="v1.html">v1 设备池与队列</a> · <a href="v2-current.html">v2 读写窗口与组级完成</a></p>
 <h2 id="谁负责查询搬运和结算">谁负责查询、搬运和结算</h2>
 <div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">
 <pre class="mermaid"><code>flowchart TD

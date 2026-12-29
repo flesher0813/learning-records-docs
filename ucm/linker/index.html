@@ -1483,6 +1483,62 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../sglang/mooncake.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mooncake 接入详解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/lmcache.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LMCache 接入详解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -1495,10 +1551,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_3" >
         
           
-          <label class="md-nav__link" for="__nav_3_4_1" id="__nav_3_4_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_4_3" id="__nav_3_4_3_label" tabindex="0">
             
   
   
@@ -1516,8 +1572,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4_1">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1665,10 +1721,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_4" >
         
           
-          <label class="md-nav__link" for="__nav_3_4_2" id="__nav_3_4_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_4_4" id="__nav_3_4_4_label" tabindex="0">
             
   
   
@@ -1686,8 +1742,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4_2">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1740,6 +1796,34 @@
     
   
     Linker 后端对比
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sglang/umbp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UMBP 实现详解
   
 
     
@@ -4888,30 +4972,35 @@
 <table>
 <thead>
 <tr>
-<th>实现</th>
-<th>适合什么需求</th>
-<th>代价与当前限制</th>
+<th>调用阶段</th>
+<th><a href="v1.html">Linker v1</a></th>
+<th><a href="v2-current.html">Linker v2</a></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="../hicache/index.html">HiCache</a></td>
-<td>已有 Host 池，希望复用 SGLang 的 Host 缓存和外部预取机制</td>
-<td>需预留 Host 容量，外部命中后还要回载设备。<a href="../issues.html#hicache">PP 读回待验</a></td>
+<td>查询</td>
+<td>Adapter 查询外部页，Linker 按池的命中策略返回候选边界</td>
+<td>组内 owner 查 Store，其余 rank 返回候选边界，由 SGLang 汇总</td>
 </tr>
 <tr>
-<td><a href="v1.html">Linker v1</a></td>
-<td>需要将外部页直接加载到设备槽位，或提前预取到私有槽位</td>
-<td>需管理队列、Future 和槽位保活。<a href="../issues.html#linker-v1">在途取消待真机验证</a></td>
+<td>读入</td>
+<td>加载线程按层提交并等待 task，更新层计数器</td>
+<td>owner 开读窗，各 rank 的 Worker 将本地分片读入设备；归约结果后关窗</td>
 </tr>
 <tr>
-<td><a href="v2-current.html">Linker v2</a></td>
-<td>使用 Store v2 的分层存储、组级开窗与独立下沉回执</td>
-<td>多 rank 要保持批次一致。设备预取入口仍未实现。<a href="../issues.html#linker-v2">查看 U03、U04 与 U09</a></td>
+<td>写回与完成</td>
+<td>offload 按节点排队，完成队列返回节点结果</td>
+<td>共享分片路径在轮询时推进组写准备，汇总结果后关写窗；Cache 向 Posix 下沉另有回执</td>
+</tr>
+<tr>
+<td>设备预取</td>
+<td>prefetch 将任务放入加载队列并返回 Future</td>
+<td>当前设备预取入口尚未实现。<a href="../issues.html#linker-v2">当前实现问题</a></td>
 </tr>
 </tbody>
 </table>
-<p><strong>同样是预取，目标位置会影响选择。</strong> 如果要在执行前把 KV 放到设备，先看 Linker v1。如果要把 Posix 对象提前搬到 Cache，检查 <a href="../issues.html#u09-store">Store 预取联动</a>。HiCache 的 <code>batch_get_v2()</code> 表示批量接口版本，不能据此判断已启用 Linker v2。</p>
+<p><a href="../hicache/index.html">HiCache</a> 走 Host 页池与 H2D 回载路径。其 <code>batch_get_v2()</code> 中的 v2 表示批量存储接口版本。Linker 的版本由加载的 UCM 模块决定。</p>
 <h2 id="架构与读写流程">架构与读写流程</h2>
 <p>下图展示 HiCache、Linker v2 和 Connector v2 的数据落点。<strong>HiCache 先经 Host，Linker v2 写入 SGLang 设备槽位，vLLM Connector 按 Worker 注册的 KV 布局传输。</strong> 图中实线表示数据读取方向，虚线表示查询或计划交接。</p>
 <div aria-label="图示，可横向滚动" class="diagram-scroll flow" tabindex="0">

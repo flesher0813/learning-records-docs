@@ -1488,6 +1488,62 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../mooncake.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mooncake 接入详解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lmcache.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LMCache 接入详解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -1504,10 +1560,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_1" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_3" checked>
         
           
-          <label class="md-nav__link" for="__nav_3_4_1" id="__nav_3_4_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_4_3" id="__nav_3_4_3_label" tabindex="0">
             
   
   
@@ -1525,8 +1581,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_1_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3_4_1">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_4_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1787,10 +1843,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_4" >
         
           
-          <label class="md-nav__link" for="__nav_3_4_2" id="__nav_3_4_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_4_4" id="__nav_3_4_4_label" tabindex="0">
             
   
   
@@ -1808,8 +1864,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4_2">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1862,6 +1918,34 @@
     
   
     Linker 后端对比
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../umbp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UMBP 实现详解
   
 
     
@@ -5038,6 +5122,7 @@
 <h2 id="注册入口与特殊用途">注册入口与特殊用途</h2>
 <p><code>StorageBackendFactory</code> 还注册了 <code>nixl</code>、<code>kvcr</code>、<code>npu_memcache</code>、<code>aibrix</code>、<code>eic</code>、<code>simm</code>、<code>mori</code> 和 <code>tensorcast</code>。外部实现可通过 <code>dynamic</code> 指定模块和类。另有两个特殊入口：<code>shm</code> 为共享内存分配器提供占位后端，<code>sim</code> 只记录 key 并模拟带宽和延迟，适合观察流水线行为。验证真实 KV 读回时，应使用实际存储页字节的后端。<a href="https://github.com/sgl-project/sglang/blob/33c3d594c1/python/sglang/srt/mem_cache/storage/backend_factory.py">工厂注册表</a></p>
 <p><a href="../linker-backends.html">对照 External Linker 的读写与并行分片</a></p>
+<p><a href="../mooncake.html">Mooncake 在 HiCache 和 Linker 中的读写时序</a></p>
 
 
 
