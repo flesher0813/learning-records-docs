@@ -2482,65 +2482,15 @@
   
   
   
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_3_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_3_3_4" id="__nav_4_3_3_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    实现专题
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_3_3_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_3_3_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    实现专题
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
     <li class="md-nav__item">
-      <a href="page-keys.html" class="md-nav__link">
+      <a href="topics.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Page Key 与存储身份
+    实现专题 · Keys/文件放大/跨机/并行
   
 
     
@@ -2549,98 +2499,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="tp-blocks.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    单机 TP 与对象副本
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="tp-topology.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    TP 路由与写入准入
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="v2-block-size-alternatives.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    FA 与 SWA 的槽位放大
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
     </li>
   
 
@@ -5087,7 +4945,7 @@
     O--&gt;&gt;S: 组结果与关窗结果
     P--&gt;&gt;S: 本地结果</code></pre>
 </div>
-<p>若 rank 0 成功、rank 1 失败，owner 以失败状态关闭已打开的窗口。若两个 rank 都有请求，但一个登记 C、D，另一个登记 C、E，<code>_start_group_load()</code> 广播的 active 仍可能都为真。这里需要单独验证批次一致性。<a href="../issues.html#u03">U03 多卡一致性</a></p>
+<p>若 rank 0 成功、rank 1 失败，owner 以失败状态关闭已打开的窗口。若两个 rank 都有请求，但一个登记 C、D，另一个登记 C、E，<code>_start_group_load()</code> 广播的 active 仍可能都为真。这里需要单独验证批次一致性（<a href="topics.html#parallelism">实现专题 · 多卡一致性</a>）。</p>
 <p>单 Worker 在 <code>load()</code> 中直接开窗，加载任务收尾时关窗。没有任务时逐层入口返回 -1。完整分支见 <a href="v2-current.html#逐层加载与读窗口">读窗口实现</a>。</p>
 <h2 id="写同一节点的两份分片">写：同一节点的两份分片</h2>
 <p>假设新算出的 E 至 H 已具备写回条件，以下跟踪其中一个待写节点。v1 使用普通节点写回路径，v2 使用组级 Dump。两个版本均需区分接口受理和任务最终成功。</p>
@@ -5153,7 +5011,7 @@
 </tr>
 </tbody>
 </table>
-<p><a href="../issues.html#linker-v1">Linker v1 问题</a> · <a href="../issues.html#linker-v2">Linker v2 问题</a> · <a href="../issues.html#u12">Store 下沉与重启</a> · <a href="../vllm-connector/comparison.html">同一算例下的 Connector</a></p>
+<p><a href="topics.html">实现专题：Keys、文件放大、跨机与并行</a> · <a href="../issues.html#u12">Store 下沉与重启</a> · <a href="../vllm-connector/comparison.html">同一算例下的 Connector</a></p>
 
 
 
