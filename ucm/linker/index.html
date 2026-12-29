@@ -4848,7 +4848,7 @@
 
 
 <h1 id="external-linker">引擎接入对比</h1>
-<p>同一需求在两套引擎里有不同入口。以下按 UCM <code>70990b22</code> 的调用路径比较能力与代价。性能取决于模型、拓扑和后端，下表按功能选型。</p>
+<p>同一需求在两套引擎里有不同入口。以下按 UCM <code>70990b22</code> 的调用路径比较能力与代价。</p>
 <h2 id="vllm">vLLM · Connector v1 与 v2</h2>
 <p><a href="../vllm-connector/comparison.html">跟踪同一个请求：Direct 策略与 v2 作业如何读写</a></p>
 <table>
@@ -4861,9 +4861,9 @@
 </thead>
 <tbody>
 <tr>
-<td>适用场景</td>
-<td>已经使用 Direct、LayerWise 或 CP 策略，需沿现有模型布局定位问题</td>
-<td>要接入 Store v2，跟踪预取、分片和读写窗口</td>
+<td>调用入口</td>
+<td>UCMConnector 将回调分发给 Direct、LayerWise 或 CP 等策略</td>
+<td>调度端生成 Store 作业计划，执行端按元数据提交传输</td>
 </tr>
 <tr>
 <td>优势</td>

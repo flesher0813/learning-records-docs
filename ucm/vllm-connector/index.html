@@ -70,7 +70,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#vllm-connector-接入契约与验收" class="md-skip">
+        <a href="#connector-v2-调度与执行" class="md-skip">
           跳转至
         </a>
       
@@ -2142,17 +2142,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#适用版本" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        适用版本
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#调用流程与数据位置" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2164,10 +2153,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#失败处理与验收" class="md-nav__link">
+  <a href="#store-作业如何完成" class="md-nav__link">
     <span class="md-ellipsis">
       
-        失败处理与验收
+        Store 作业如何完成
       
     </span>
   </a>
@@ -2175,288 +2164,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#14-ucm-适配建议" class="md-nav__link">
+  <a href="#实现边界" class="md-nav__link">
     <span class="md-ellipsis">
       
-        14. UCM 适配建议
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="14. UCM 适配建议">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#p0正确性" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        P0：正确性
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="P0：正确性">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#141-统一使用标准-descriptor" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14.1 统一使用标准 descriptor
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#142-删除-shape1-2-的-kv-判定" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14.2 删除 shape[1] == 2 的 K/V 判定
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#143-统一压缩语义" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14.3 统一压缩语义
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#144-使用-transfer-groups" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14.4 使用 transfer groups
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#p1格式兼容与去重" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        P1：格式兼容与去重
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="P1：格式兼容与去重">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#145-增加-cache-format-identity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14.5 增加 cache format identity
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#146-backing-registration-去重语义-view-不去重" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14.6 backing registration 去重、语义 view 不去重
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#p2异构拓扑" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        P2：异构拓扑
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="P2：异构拓扑">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#147-将异构-tp-作为独立能力矩阵" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14.7 将异构 TP 作为独立能力矩阵
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#15-三个-connector-是否可以统一" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        15. 三个 connector 是否可以统一
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="15. 三个 connector 是否可以统一">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#151-结论可以统一数据面不能只靠-grouplayout-统一全部语义" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        15.1 结论：可以统一数据面，不能只靠 group/layout 统一全部语义
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#152-grouplayout-之外仍需的最小元数据" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        15.2 group/layout 之外仍需的最小元数据
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#153-推荐迁移顺序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        15.3 推荐迁移顺序
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#16-建议测试矩阵" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16. 建议测试矩阵
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="16. 建议测试矩阵">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#161-通用-layout" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16.1 通用 layout
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#162-gqa" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16.2 GQA
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#163-mlaglm-52" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16.3 MLA/GLM-5.2
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#164-qwen35" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16.4 Qwen3.5
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#165-glm-53-flash" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16.5 GLM-5.3-Flash
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#166-deepseek-v4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16.6 DeepSeek-V4
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#17-建议的-ucm-实施顺序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        17. 建议的 UCM 实施顺序
+        实现边界
       
     </span>
   </a>
@@ -5069,17 +4780,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#适用版本" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        适用版本
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#调用流程与数据位置" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5091,10 +4791,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#失败处理与验收" class="md-nav__link">
+  <a href="#store-作业如何完成" class="md-nav__link">
     <span class="md-ellipsis">
       
-        失败处理与验收
+        Store 作业如何完成
       
     </span>
   </a>
@@ -5102,288 +4802,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#14-ucm-适配建议" class="md-nav__link">
+  <a href="#实现边界" class="md-nav__link">
     <span class="md-ellipsis">
       
-        14. UCM 适配建议
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="14. UCM 适配建议">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#p0正确性" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        P0：正确性
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="P0：正确性">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#141-统一使用标准-descriptor" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14.1 统一使用标准 descriptor
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#142-删除-shape1-2-的-kv-判定" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14.2 删除 shape[1] == 2 的 K/V 判定
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#143-统一压缩语义" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14.3 统一压缩语义
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#144-使用-transfer-groups" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14.4 使用 transfer groups
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#p1格式兼容与去重" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        P1：格式兼容与去重
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="P1：格式兼容与去重">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#145-增加-cache-format-identity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14.5 增加 cache format identity
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#146-backing-registration-去重语义-view-不去重" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14.6 backing registration 去重、语义 view 不去重
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#p2异构拓扑" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        P2：异构拓扑
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="P2：异构拓扑">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#147-将异构-tp-作为独立能力矩阵" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14.7 将异构 TP 作为独立能力矩阵
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#15-三个-connector-是否可以统一" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        15. 三个 connector 是否可以统一
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="15. 三个 connector 是否可以统一">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#151-结论可以统一数据面不能只靠-grouplayout-统一全部语义" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        15.1 结论：可以统一数据面，不能只靠 group/layout 统一全部语义
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#152-grouplayout-之外仍需的最小元数据" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        15.2 group/layout 之外仍需的最小元数据
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#153-推荐迁移顺序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        15.3 推荐迁移顺序
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#16-建议测试矩阵" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16. 建议测试矩阵
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="16. 建议测试矩阵">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#161-通用-layout" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16.1 通用 layout
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#162-gqa" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16.2 GQA
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#163-mlaglm-52" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16.3 MLA/GLM-5.2
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#164-qwen35" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16.4 Qwen3.5
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#165-glm-53-flash" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16.5 GLM-5.3-Flash
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#166-deepseek-v4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16.6 DeepSeek-V4
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#17-建议的-ucm-实施顺序" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        17. 建议的 UCM 实施顺序
+        实现边界
       
     </span>
   </a>
@@ -5407,35 +4829,9 @@
 
 
 
-<h1 id="vllm-connector-接入契约与验收">vLLM Connector · 接入契约与验收</h1>
-<p><strong>vLLM Connector v2</strong> · <a href="comparison.html">v1 与 v2 读写时序</a> · <a href="../linker/index.html#vllm">实现对比与取舍</a> · <a href="../issues.html#connector-v2">本实现的验收状态</a></p>
-<p>先用<a href="compatibility-matrix.html">模型兼容矩阵</a>选择路径，再按下表核对布局、恢复语义和验证范围。</p>
-<table>
-<thead>
-<tr>
-<th>任务</th>
-<th>入口</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>判断字段来自哪个版本</td>
-<td><a href="../../vllm/concepts/layout-standardization.html">RFC 与代码基线</a> · <a href="../../vllm/initialization/step-products.html">初始化产物</a></td>
-</tr>
-<tr>
-<td>计算实际搬运地址</td>
-<td><a href="../../vllm/initialization/model-walkthroughs.html">Qwen 与 GLM 实例</a></td>
-</tr>
-<tr>
-<td>对照另一条引擎接入路径</td>
-<td><a href="../index.html">SGLang HiCache 与 External Linker</a></td>
-</tr>
-</tbody>
-</table>
-<p>以下是基于 RFC 分析的接入建议，保留原章节号以便核对。测试矩阵列出验收目标，实际支持以各版本的验证记录为准。</p>
-<h2 id="适用版本">适用版本</h2>
-<p>调用图按 UCM <code>70990b22</code> 的 <code>ucm/integration/vllm/v2/ucm_connector.py</code> 核对。兼容性和下文的 RFC 设计建议分别以各自证据为准。</p>
-<p>与 <a href="v1.html">v1 策略分发</a> 对照，v2 调度端将匹配、元数据生成和回报处理委托给 <code>connector_scheduler</code>。执行端绑定本步元数据后，再由 <code>connector_worker</code> 发起传输。只有存在层加载任务且已绑定元数据，<code>wait_for_layer_load()</code> 才进入 Worker 等待。<a href="../issues.html#connector-v2">当前实现问题</a></p>
+<h1 id="connector-v2-调度与执行">Connector v2 · 调度与执行</h1>
+<p>UCM <code>70990b22</code> 的 v2 入口是 <code>ucm.integration.vllm.v2.ucm_connector</code>。它与 v1 都实现 vLLM 的 <code>KVConnectorBase_V1</code>。v1 将回调分发给 Direct、LayerWise 或 CP 等策略；v2 将一次传输拆成调度端的 Store 作业计划、执行端的设备搬运和调度端的结果结算。<a href="comparison.html">同一请求的 v1/v2 读写时序</a></p>
+<p><a id="contract"></a></p>
 <h2 id="调用流程与数据位置">调用流程与数据位置</h2>
 <div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
@@ -5455,302 +4851,37 @@
     W-&gt;&gt;U: wait_for_save()</code></pre>
 </div>
 <p>Scheduler 侧负责前缀匹配和批次元数据，Worker 侧通过 <code>register_kv_caches()</code> 建立本地 KV 视图，并在绑定元数据后提交加载或保存。<a href="../../vllm/scheduling.html">vLLM 调度与执行边界</a></p>
-<h2 id="失败处理与验收">失败处理与验收</h2>
-<p>记录加载失败的 block ID 和 Worker 完成状态。核对每个 group 的片段顺序、stride、可恢复范围及释放时机，再按下文矩阵分模型进行字节与输出对拍。对照 <a href="compatibility-matrix.html">兼容矩阵</a> 和 <a href="../store-v2-upgrade.html#2-设计约束">Store 完成契约</a>。</p>
-<p><a id="contract"></a></p>
-<h2 id="14-ucm-适配建议">14. UCM 适配建议</h2>
-<p>传输时可将片段表示为 <code>KVCacheSegment(ptr, copy_size, block_stride, buffer_size)</code>。其中 <code>ptr</code> 是第 0 块起点，<code>copy_size</code> 是每块实际搬运字节数，<code>buffer_size</code> 是注册范围。第 b 块起点为 <code>ptr + b × block_stride</code>，应检查整个搬运区间都在注册范围内。</p>
-<h3 id="p0正确性">P0：正确性</h3>
-<h4 id="141-统一使用标准-descriptor">14.1 统一使用标准 descriptor</h4>
-<p>generic UCM layout 应优先构建：</p>
-<div class="highlight"><pre><span></span><code>NormalizedCacheSegment {
-  descriptor_id,
-  group_id,
-  data_ptr,
-  copy_size_bytes,
-  block_stride,
-  layer_stride,
-  offset,
-  backing_identity,
-  layout,
-  spec_signature,
-}
-</code></pre></div>
-<p>不要只从 <code>tensor.shape</code> 计算 stride。若短期不做 descriptor-driven generic path，则 connector 至少应声明/要求 <code>LBNHC</code>，并对其他 layout 启动时报错，而不是静默产生错误地址。</p>
-<h4 id="142-删除-shape1-2-的-kv-判定">14.2 删除 <code>shape[1] == 2</code> 的 K/V 判定</h4>
-<p>判断依据应是：</p>
-<ul>
-<li>当前是否为标准布局；</li>
-<li>spec 的 <code>num_heads/num_head_slots</code>；</li>
-<li>旧版本兼容标志；</li>
-<li>descriptor 或显式 format version。</li>
-</ul>
-<p>标准 4D <code>[B,H,N,C]</code> 一律先按一个 raw page 处理。</p>
-<h4 id="143-统一压缩语义">14.3 统一压缩语义</h4>
-<p>建立一个公共 helper：</p>
-<div class="highlight"><pre><span></span><code><span class="n">tokens_per_state</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span>
-    <span class="nb">getattr</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="s2">"tokens_per_state"</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="s2">"compress_ratio"</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
-<span class="p">)</span>
-</code></pre></div>
-<p>所有 GLM/DeepSeek、HLA/HMA、scheduler/worker 路径只使用这个 helper。</p>
-<h4 id="144-使用-transfer-groups">14.4 使用 transfer groups</h4>
-<p>外部存储和 connector metadata 应遍历：</p>
-<div class="highlight"><pre><span></span><code>kv_cache_config.transfer_groups
-kv_cache_config.transfer_group_ids
-kv_cache_config.select_transfer_block_ids(...)
-</code></pre></div>
-<p>而不是默认遍历全部 <code>kv_cache_groups</code>。同时保留 group-id 映射，不能把过滤后的 tuple index 当原始 scheduler group id。</p>
-<h3 id="p1格式兼容与去重">P1：格式兼容与去重</h3>
-<h4 id="145-增加-cache-format-identity">14.5 增加 cache format identity</h4>
-<p>跨进程或持久化 store 的兼容键建议至少包含：</p>
-<div class="highlight"><pre><span></span><code>model/revision
-kv_cache_layout
-block_size + kernel_block_size
-spec kind
-num_heads / num_states / state_content_bytes
-tokens_per_state
-dtype / kv_quant_mode
-page_size_bytes / padding
-TP / PP / DCP 及 replication 方式
-connector format version
-</code></pre></div>
-<p>否则同一模型在 <code>LBNHC</code> 与 <code>BLHNC</code>、BF16 与 <code>fp8_ds_mla</code>、旧 K/V-first 与新 C-packed 之间可能命中同一 key，却得到不可解释的数据。</p>
-<h4 id="146-backing-registration-去重语义-view-不去重">14.6 backing registration 去重、语义 view 不去重</h4>
-<p>GPU memory registration 应按 backing storage/address range 去重；scheduler/group metadata 仍按逻辑 view 保留。</p>
-<div class="highlight"><pre><span></span><code>相同 backing → 只注册一次内存区域
-相同 data_ptr、不同 group → 仍保留两套 block-id 语义
-</code></pre></div>
-<p>GLM-5.3-Flash 是必须同时满足这两条的典型模型。</p>
-<h3 id="p2异构拓扑">P2：异构拓扑</h3>
-<h4 id="147-将异构-tp-作为独立能力矩阵">14.7 将异构 TP 作为独立能力矩阵</h4>
-<p>不要把“支持标准 layout”写成“支持 hetero TP”。至少分别验证：</p>
+<h2 id="store-作业如何完成">Store 作业如何完成</h2>
 <table>
 <thead>
 <tr>
-<th>cache</th>
-<th>TP 变化时的切分单位</th>
+<th>阶段</th>
+<th>调度端</th>
+<th>执行端</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>GQA</td>
-<td>全局 KV heads，含 replication</td>
+<td>读入</td>
+<td>查询可恢复前缀，准备读计划，将作业与设备块信息放入批次元数据</td>
+<td>绑定元数据后提交 Load；逐层模式在对应层消费前等待</td>
 </tr>
 <tr>
-<td>MLA</td>
-<td>通常整 latent 复制，具体由 backend/spec 决定</td>
+<td>写回</td>
+<td>根据 PrepareDump 的准入掩码筛选对象，固定对应设备块</td>
+<td>依据布局在层回调或保存收尾阶段提交 Dump，通过作业 ID 回报完成情况</td>
 </tr>
 <tr>
-<td>GDN/KDA conv</td>
-<td>x/B/C 或投影分片边界</td>
-</tr>
-<tr>
-<td>GDN/KDA recurrent</td>
-<td>head shard</td>
-</tr>
-<tr>
-<td>GLM indexer</td>
-<td>index heads/量化 packed row</td>
-</tr>
-<tr>
-<td>DSV4 compressed MLA</td>
-<td>通常 H=1，但需处理 layout、压缩 state 和多 group</td>
+<td>结算</td>
+<td>汇总预期 rank 的回执，完成 Store 窗口结算并解除设备块固定</td>
+<td>空分片也需回报；加载失败时记录受影响的请求与块，以便跳过关联写回</td>
 </tr>
 </tbody>
 </table>
-<p>RFC 提供了方向，但当前 UCM 仍需自己维护 source/destination format negotiation。</p>
-<hr />
-<p><a id="migration"></a></p>
-<h2 id="15-三个-connector-是否可以统一">15. 三个 connector 是否可以统一</h2>
-<h3 id="151-结论可以统一数据面不能只靠-grouplayout-统一全部语义">15.1 结论：可以统一数据面，不能只靠 group/layout 统一全部语义</h3>
-<p>这里的“三个 connector”可归纳为：</p>
-<ol>
-<li>generic <code>UCMDirectConnector/UCMLayerWiseConnector</code>；</li>
-<li><code>UCMHybridLinearAttentionConnector</code>（HLA，Qwen3.5/Qwen3-Next 语义）；</li>
-<li><code>UCMFAWAConnector</code>（HMA/FAWA，DeepSeek-V4 一类 full/window/compressed attention 语义）。</li>
-</ol>
-<p>vLLM 标准化后，三者确实可以共享大部分<strong>物理数据面</strong>。<code>KVCacheTensor</code> 解决“数据在哪”，group/spec 解决“它是什么”，<code>transfer_groups</code> 解决“是否应外传”。可以统一的内容包括：</p>
-<ul>
-<li>descriptor 解析和 <code>[L,B,H,N,C]</code> view 归一化；</li>
-<li>backing 注册、物理地址范围去重和 logical alias 保留；</li>
-<li><code>offset/layer_stride/block_stride</code> 地址计算；</li>
-<li>基于 layout 的 contiguous/scatter-gather 传输计划；</li>
-<li><code>page_size_bytes/tokens_per_state/quant packing</code> 格式协商；</li>
-<li>transfer-group 过滤、block id 到 group id 的稳定映射；</li>
-<li>direct 与 layerwise 的公共执行器。</li>
-</ul>
-<p>但是 <code>group + new layout</code> 仍不足以把三者压成一套无策略分支的算法，因为 layout 只描述字节排列，不描述命中、边界和生命周期：</p>
-<table>
-<thead>
-<tr>
-<th>语义族</th>
-<th>地址层可统一的部分</th>
-<th>必须保留的 group policy</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>普通 GQA/MLA</td>
-<td>标准页、stride、TP/格式元数据</td>
-<td>普通 prefix block hash；GQA head shard 与 MLA latent replication 仍是不同 format policy</td>
-</tr>
-<tr>
-<td>Qwen3.5 HLA</td>
-<td>full-attention 与 GDN 页都使用统一 descriptor</td>
-<td><code>mamba_cache_mode=align</code>、LCM 对齐边界、recurrent checkpoint、full/state group 联合 hash 与两阶段 lookup</td>
-</tr>
-<tr>
-<td>DeepSeek-V4 FAWA</td>
-<td>full/window/C4/C128 都使用统一 descriptor</td>
-<td>sliding-window 可复用区间、不同 <code>tokens_per_state</code>、尾部 token offset、FA/WA block 映射与 store 策略</td>
-</tr>
-<tr>
-<td>GLM-5.3-Flash hybrid</td>
-<td>main/indexer/KDA/tail 都可标准寻址</td>
-<td>alias 所有权、non-prefix tail 的请求级生命周期、transfer-group 排除</td>
-</tr>
-</tbody>
-</table>
-<p>因此，更合适的重构不是“删掉 HLA/FAWA，所有模型都走 generic”，而是把继承层次拆成三块：</p>
-<div class="highlight"><pre><span></span><code>UCMConnector facade
-├─ Common Layout/Memory Data Plane
-│  ├─ KVCacheConfig.transfer_groups
-│  ├─ KVCacheTensor descriptor normalizer
-│  ├─ backing/segment/alias registry
-│  ├─ address + scatter/gather planner
-│  └─ source/destination format handshake
-├─ GroupPolicy
-│  ├─ DensePrefixPolicy             # 普通 GQA/MLA
-│  ├─ MambaAlignPolicy              # Qwen3.5 HLA
-│  ├─ SlidingCompressedPolicy       # DeepSeek-V4 FAWA
-│  └─ RequestTailAliasPolicy        # GLM-5.3-Flash
-└─ ExecutionMode
-   ├─ direct
-   └─ layerwise
-</code></pre></div>
-<p>这样，HLA/FAWA 从“各自重复一套地址和 memcpy 代码的 connector”收敛为 group policy；Direct/LayerWise 从模型类型中正交出来成为执行模式。三个现有 connector 可以共享同一 data-plane 实现，但仍通过 policy 维护各自正确的 scheduler 语义。</p>
-<h3 id="152-grouplayout-之外仍需的最小元数据">15.2 group/layout 之外仍需的最小元数据</h3>
-<p>统一入口至少需要以下信息，缺一项都可能出现“地址正确但内容或命中错误”：</p>
-<div class="highlight"><pre><span></span><code>descriptor: offset / layer_stride / block_stride / layout
-spec: page_size_bytes / H / N / C / tokens_per_state / dtype / packing
-group: group_id / block_size / participates_in_prefix_caching
-transfer: transfer_group_id / selected block ids
-policy: hash domain / checkpoint boundary / lifetime / TP mapping
-alias: physical backing identity + logical owner/view identity
-</code></pre></div>
-<p>其中前四行大部分已由 vLLM main 标准化；最后两行仍是 UCM 的责任。尤其不能仅以相同 <code>data_ptr()</code> 合并 group：它只能用于物理内存注册去重，不能证明两个 logical cache 的 block id、hash 或生命周期相同。</p>
-<h3 id="153-推荐迁移顺序">15.3 推荐迁移顺序</h3>
-<ol>
-<li>先让 generic/HLA/FAWA 全部生成同一种 <code>NormalizedCacheSegment</code>，并用相同公式做地址单测；</li>
-<li>把 registration、copy plan、layout compatibility 移到公共 data plane；</li>
-<li>保留现有 connector 对外接口，把内部 hash/block selection 提取成 <code>GroupPolicy</code>；</li>
-<li>修复标准 descriptor 下 Qwen3.5 的 HLA selector，识别 <code>FullAttentionSpec + MambaSpec(align)</code>，不要复用 GLM-5.3-Flash 的 MLA+Indexer 条件；</li>
-<li>最后再把 Direct/LayerWise 变成 execution mode，避免一次重构同时改变寻址、调度和异步时序。</li>
-</ol>
-<p>验收标准不是“三个类变成一个类”，而是同一 descriptor 在 generic/HLA/FAWA 中产生完全相同的物理 segment；差异只出现在 group 选择、hash/checkpoint 和生命周期策略。</p>
-<hr />
+<p>例如写回候选为 E、F、G、H，Store 仅准入 E、G，Worker 只提交这两个对象。如果一个作业预期两个 rank 回报，首个回执抵达后作业仍处于等待状态。<a href="comparison.html">写回时序与函数位置</a></p>
 <p><a id="tests"></a></p>
-<h2 id="16-建议测试矩阵">16. 建议测试矩阵</h2>
-<h3 id="161-通用-layout">16.1 通用 layout</h3>
-<p>对同一小模型至少覆盖：</p>
-<div class="highlight"><pre><span></span><code>LBNHC
-LBHNC
-BLHNC
-</code></pre></div>
-<p>每种布局验证：</p>
-<ul>
-<li><code>copy_size</code>；</li>
-<li><code>block_stride</code>；</li>
-<li>layer 0/1、block 0/1 的实际地址；</li>
-<li>dump→清零→load 后逐字节一致；</li>
-<li>prefix 命中后的 logits/token 一致。</li>
-</ul>
-<p>旧版兼容路径另行覆盖：</p>
-<ul>
-<li>unpacked block-first：<code>base + b × page_size</code>；</li>
-<li>K/V-first：同一 block 拆成 K/V 两个非连续 segment；</li>
-<li>packed：<code>storage_base + offset + b × packed_block_stride</code>；</li>
-<li><code>data_ptr()</code> 带 storage offset 时不得重复加 offset；</li>
-<li><code>block_stride=0</code> 时只能在确认 legacy unpacked 语义后用 <code>raw.size/num_blocks</code> 恢复。</li>
-</ul>
-<h3 id="162-gqa">16.2 GQA</h3>
-<ul>
-<li>本地 KV heads = 1、2、4；</li>
-<li>特别覆盖 H=2，防止误判旧 combined K/V；</li>
-<li>K/V head dim 相同和不同；</li>
-<li>TP 1↔2↔4；</li>
-<li>KV heads 少于 TP 的 replication。</li>
-</ul>
-<h3 id="163-mlaglm-52">16.3 MLA/GLM-5.2</h3>
-<ul>
-<li>仅主 MLA；</li>
-<li>主 MLA + 独立 indexer；</li>
-<li>有 indexer 与 ghost indexer 的混合 layer rows；</li>
-<li>BF16 与量化 cache；</li>
-<li>descriptor/backing 去重计数。</li>
-</ul>
-<h3 id="164-qwen35">16.4 Qwen3.5</h3>
-<ul>
-<li>Dense 默认 4 KV heads；</li>
-<li>MoE 默认 2 KV heads；</li>
-<li>full attention + GDN 多 group；</li>
-<li><code>mamba_cache_mode=align</code> 的 checkpoint 边界；</li>
-<li>speculative slots 开关；</li>
-<li>conv/recurrent state 不同 dtype；</li>
-<li>legacy CUDA HLA 每 row/block 1 个 contiguous-page pointer；</li>
-<li>legacy Ascend HLA 每 row/block 3 个 component-major pointers，并逐段验证 base/stride。</li>
-</ul>
-<h3 id="165-glm-53-flash">16.5 GLM-5.3-Flash</h3>
-<ul>
-<li>11 个 MLA/indexer rows；</li>
-<li>34 个 KDA views 对 MLA slot 的 alias；</li>
-<li>tail 对 indexer slot 的 alias；</li>
-<li>non-transfer/tail group 不进入 store；</li>
-<li>group id 相同 block number对应不同物理 row；</li>
-<li>PR head 每次更新后的 descriptor snapshot；</li>
-<li>镜像 legacy <code>shared_by</code> 与最新 standard descriptor 分别生成预期地址；</li>
-<li>两版归一化后的 <code>[MLA,Indexer]</code>、<code>[MLA,ghost]</code> row schema 一致；</li>
-<li>tail/indexer alias 在生成 ghost transfer row 前显式校验。</li>
-</ul>
-<h3 id="166-deepseek-v4">16.6 DeepSeek-V4</h3>
-<ul>
-<li>ratio 1/4/128 同时存在；</li>
-<li><code>tokens_per_state</code> 读取断言；</li>
-<li>BF16、FP8、<code>fp8_ds_mla</code>；</li>
-<li>mixed page sizes + <code>BLHNC</code>；</li>
-<li>C4 indexer 与 compressor state；</li>
-<li>full/window 两阶段 load/dump；</li>
-<li>不同 block size 和 TP 的 P/D 组合。</li>
-</ul>
-<hr />
-<p><a id="rollout"></a></p>
-<h2 id="17-建议的-ucm-实施顺序">17. 建议的 UCM 实施顺序</h2>
-<div class="highlight"><pre><span></span><code>第一步：建立 descriptor-driven page table
-  └─ data_ptr/copy_size/block_stride/backing/group
-
-第二步：删除 shape 启发式
-  ├─ K/V-leading-2
-  └─ compress_ratio 旧字段直读
-
-第三步：接入 transfer_groups
-  └─ 保留 original group id 映射
-
-第四步：加入 format identity 和握手校验
-  └─ layout/spec/packing/parallel topology
-
-第五步：按模型完成测试
-  ├─ GQA H=2
-  ├─ MLA/GLM-5.2 shared indexer
-  ├─ Qwen3.5 GDN
-  ├─ GLM-5.3-Flash alias + tail
-  └─ DeepSeek-V4 C1/C4/C128
-
-第六步：再扩展 hetero TP
-  └─ 不与基础 layout 正确性混为一个开关
-</code></pre></div>
-<hr />
-<p><a href="../../practice/design.html">方案评审案例</a></p>
-<p><a href="../index.html">返回上级目录</a></p>
+<h2 id="实现边界">实现边界</h2>
+<p><code>build_connector_meta()</code> 依赖引擎提供的 <code>SchedulerOutput.kv_connector_block_state</code>。失败传播和 Store 预取的验证状态记录在<a href="../issues.html#connector-v2">当前实现问题</a>，模型与布局覆盖范围见<a href="compatibility-matrix.html">兼容矩阵</a>。</p>
 
 
 
