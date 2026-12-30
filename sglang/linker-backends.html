@@ -3000,9 +3000,23 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../ucm/issues-connector.html" class="md-nav__link">
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
         
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6_2" id="__nav_4_6_2_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -3016,7 +3030,107 @@
   
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    vLLM Connector
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/issues-connector.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本总览
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/issues-connector-v1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    v1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/issues-connector-v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    v2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -3056,9 +3170,23 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../ucm/issues-linker.html" class="md-nav__link">
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
         
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6_4" id="__nav_4_6_4_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -3072,7 +3200,107 @@
   
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SGLang Linker
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/issues-linker.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本总览
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/issues-linker-v1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    v1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/issues-linker-v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    v2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -4966,7 +5194,7 @@
 <tr>
 <td>UCM（dynamic）</td>
 <td>v1 通过本地队列和 Store Adapter 安排加载；v2 由 owner 准备读窗口，各 rank 搬运本地分片并汇总结果。</td>
-<td>v1 跟踪节点任务，v2 按组准备写入、汇总完成结果并关闭窗口。当前 v2 设备预取仍有缺口。<a href="../ucm/linker/comparison.html">版本与读写时序</a> · <a href="../ucm/issues-linker.html#impl-l2">UCM 实现专题</a></td>
+<td>v1 跟踪节点任务，v2 按组准备写入、汇总完成结果并关闭窗口。当前 v2 设备预取仍有缺口。<a href="../ucm/linker/comparison.html">版本与读写时序</a> · <a href="../ucm/issues-linker-v2.html#impl-l2">UCM 实现专题</a></td>
 </tr>
 </tbody>
 </table>
@@ -5023,7 +5251,7 @@
 </tr>
 <tr>
 <td>多机 TP 与 UCM</td>
-<td>当前 UCM Linker v2 的组内路径按单机设计。跨机部署检查仍列为待解决事项；单机 TP 的启动记录不能作为多机读回证据。<a href="../ucm/issues-linker.html#cross-machine">UCM 实现专题 · 跨机问题</a></td>
+<td>当前 UCM Linker v2 的组内路径按单机设计。跨机部署检查仍列为待解决事项；单机 TP 的启动记录不能作为多机读回证据。<a href="../ucm/issues-linker-v2.html#cross-machine">UCM 实现专题 · 跨机问题</a></td>
 </tr>
 </tbody>
 </table>
@@ -5032,7 +5260,7 @@
 <ul>
 <li><strong>Mooncake / UMBP</strong> 通过对象和缓冲区或区间提交 I/O。512 KiB 的载荷可能分多次搬运；文件个数、磁盘占用和副本数取决于实际 Store 和下沉配置。</li>
 <li><strong>Supernode</strong> 从 peer 的设备缓存取页可以完全不产生落盘文件。配置了 offload 时，应沿所选 fallback 核对写入结果。</li>
-<li><strong>UCM v2</strong> 按 section 生成存储对象，固定槽位可能大于实际载荷。文档中的 FA/SWA 算例分别给出了有效字节和分配容量；核对落盘还需要检查 Posix 层。<a href="../ucm/issues-linker.html#file-amplification">UCM 实现专题 · 文件放大问题</a> · <a href="../ucm/posix.html">Posix 后端</a></li>
+<li><strong>UCM v2</strong> 按 section 生成存储对象，固定槽位可能大于实际载荷。文档中的 FA/SWA 算例分别给出了有效字节和分配容量；核对落盘还需要检查 Posix 层。<a href="../ucm/issues-linker-v2.html#file-amplification">UCM 实现专题 · 文件放大问题</a> · <a href="../ucm/posix.html">Posix 后端</a></li>
 </ul>
 <p>以上为静态源码对照。跨机可见性、同拓扑下的吞吐和磁盘实际占用需在对应部署上测量。</p>
 <p><a href="mooncake.html">Mooncake 两条读写路径</a> · <a href="lmcache.html">LMCache 查询、加载与写回</a></p>
