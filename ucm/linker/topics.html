@@ -2619,6 +2619,67 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#dcp-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DCP 下的 MLA、DSA 与 Mamba
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DCP 下的 MLA、DSA 与 Mamba">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#先判断实际进入了哪个池" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        先判断实际进入了哪个池
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#从-page-key-到读写字节" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从 page key 到读写字节
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cpu-最小复验与判据" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CPU 最小复验与判据
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#修复与回归顺序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        修复与回归顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#单机-tp-的对象与副本" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5128,6 +5189,67 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#dcp-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DCP 下的 MLA、DSA 与 Mamba
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DCP 下的 MLA、DSA 与 Mamba">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#先判断实际进入了哪个池" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        先判断实际进入了哪个池
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#从-page-key-到读写字节" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从 page key 到读写字节
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cpu-最小复验与判据" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CPU 最小复验与判据
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#修复与回归顺序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        修复与回归顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#单机-tp-的对象与副本" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5486,6 +5608,126 @@ h[i] = SHA256(h[i-1] + encode(page[i]))
 </tbody>
 </table>
 <p>读表时先看 W 和 C，再看是否有共享分片。DCP 的索引映射不等同于页交错分片。表中数量由分组推导，不代表所有模型均已通过多卡验证。</p>
+<h3 id="dcp-layout">DCP 下的 MLA、DSA 与 Mamba</h3>
+<p>本节核对 SGLang <code>33c3d594</code>、UCM <code>6a02e5ad</code> 的 dynamic Direct Linker，限定 PP=1、普通层映射、无独立 DSA layer split。源码位置分别相对 <code>python/sglang/srt/mem_cache/</code> 和 <code>ucm/integration/sglang/</code>。下文的 FA 是按 KV 索引取行的 full-attention section，可能同时包含 latent KV 和 Indexer K。</p>
+<p><strong>判断是否可以只写一份，要比较同一逻辑页在各 rank 上的实际字节。</strong> 例如 TP2、DCP2 时，两个 rank 可以持有相同的 KV 头，但分别持有偶数、奇数位置的历史 KV。它们的对象长度相同，内容不同。仅凭 <code>tp_replicated=True</code> 无法判断完整页是否复制。</p>
+<table>
+<thead>
+<tr>
+<th>判断点</th>
+<th>Linker V1</th>
+<th>Linker V2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>粒度</td>
+<td>整个 DevicePoolGroup 共用一个 rank_replicated。bundle 按索引源、层映射和字节规格组织，不能单独改变复制判断。</td>
+<td>先看整个 group，再按 indices_from_pool 合并为 FA、SWA、MAMBA。一个 section 的所有条目共同决定分片方式。</td>
+</tr>
+<tr>
+<td>混合池的键</td>
+<td>group 非复制，所有 bundle 的键都带组内 TP rank。相同 DCP 分片的不同 TP 副本也可能各存一份。</td>
+<td>同一 section 的各 rank 共享 Block ID。能否恢复不同字节取决于对象大小、对象内偏移和写入参与者。</td>
+</tr>
+<tr>
+<td>主要风险</td>
+<td>固定拓扑下不同 rank 有独立键。跨拓扑复用时没有显式的 DCP 布局版本保护。</td>
+<td>全部条目都标记为 TP 复制的 FA 会走复制分支，即使它们同时标记为 DCP 分片。模拟中只收集到 owner 的一片。</td>
+</tr>
+</tbody>
+</table>
+<h4 id="先判断实际进入了哪个池">先判断实际进入了哪个池</h4>
+<p>SGLang 的 <code>hybrid_cache/hybrid_pool_assembler.py:2544–2549,2810–2815</code> 按策略分派。以下行号来自 <code>hybrid_cache/linker_pool_assembler.py</code>。</p>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>实际约束和标记</th>
+<th>对 DCP 的含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单 KV 池，476–547</td>
+<td>通用入口只接受 DSATokenToKVPool。普通单池 MLA 在此被拒绝。DSA 要求设备页长与树页长一致，返回 rank_replicated=True。</td>
+<td>页长不等时先报错。该构造器没有混合池的 DCP mapper，不能据此声称单池 DSA 已支持 DCP。专用模型入口需另查。</td>
+</tr>
+<tr>
+<td>MLA + Mamba，830–909、970–971</td>
+<td>混合组默认非复制。KV 条目设 tp_replicated=True，DCP 大于 1 时又设 dcp_sharded=True，物理页长为逻辑页长除以 DCP。</td>
+<td>同头不等于同位置。每个 DCP 分片都需要有可恢复的数据。</td>
+</tr>
+<tr>
+<td>DSA + Mamba，910–960</td>
+<td>有活动 Indexer 或草稿 Indexer 时，DCP 要求 dsa_shards_index_k() 为真，否则抛 ValueError。通过时 Indexer 与 KV 共用索引源和 DCP mapper。</td>
+<td>复制 Indexer 在这个分支会被拒绝。通过的分片 Indexer 和 latent KV 都可能受 V2 的 FA 写入选择影响。</td>
+</tr>
+<tr>
+<td>Mamba 状态，683–712</td>
+<td>独立 MAMBA 索引源，page_size=1，以状态槽寻址。状态按 TP 切分。</td>
+<td>不将 SSM 和卷积状态按历史 token 再切一遍。Mamba 正确写入不能证明同请求的 FA 完整。</td>
+</tr>
+</tbody>
+</table>
+<h4 id="从-page-key-到读写字节">从 page key 到读写字节</h4>
+<ol>
+<li><strong>V1</strong>。普通非复制组的每个 rank 默认自己写。适配器将模型标识、PP rank、非复制时的 TP rank 组合为前缀，再拼 store_group 和 page_key 生成 Block ID。Cache 实例身份还有额外字段，不能把它们都当成持久对象键的一部分。见 <code>ucm_direct_linker.py:215–233,427–441,504–550,1206–1216</code> 和 <code>ucm_direct_store_adapter.py:681–730,927–933</code>。</li>
+<li><strong>V2</strong>。<code>v2/device_layout.py:47–86,166–178,196–258</code> 先按索引源分区。只有 group 非复制且区内至少一个 entry 未标 TP 复制，才申请分片布局。还需分布式组就绪且组大小大于 1 才启用 shared_shards。代码未把 dcp_sharded 纳入该判断。Block ID 来自 section 布局身份、名称和页键。布局包含片段大小等事实，但未直接表达 DCP 位置归属。</li>
+<li><strong>写入选择</strong>。<code>v2/ucm_direct_linker.py:85–119,489–513,636–650</code> 只让调度器 owner 或 shared_shards 分区进入写计划。Mamba 可以使整个 batch 协调提交，却不会让非 owner 额外写 FA。提交成功只证明选中的写任务成功。</li>
+<li><strong>地址与偏移</strong>。SGLang 的 resolve_transfers 先执行 entry.translate_indices，再由 prepare_locations 校验连续性、页对齐和范围。V1 和 V2 都按池取行，设备地址为 <code>base + row × stride_bytes</code>。KV 使用本地 token 起始行，Indexer 使用物理页号，Mamba 使用状态槽。V2 还要为每个片段给出存储对象内的 offset。GPU 指针正确也可能写错对象区间。见 <code>linker_pool_assembler.py:83–94,137–166,264–310</code>、<code>ucm_direct_linker.py:672–685,713–759,792–793</code>、<code>v2/device_layout.py:89–101,261–275,309–329</code>。</li>
+</ol>
+<p>举例，逻辑页长 128、DCP2，假设转换后本地物理页从 token 行 128 开始，则 KV 行为 128，Indexer 行为 128 / 64 = 2。Mamba 的槽号可以独立为 7。三者不能共用同一个行号。CPU 代入相同的示例基址 4096 和步长 8、512、32 字节，V1 地址函数分别返回 5120、5120、4320。前两个数相同仅因示例参数，真实池各有基址。</p>
+<h4 id="cpu-最小复验与判据">CPU 最小复验与判据</h4>
+<p>使用本地 V2 DeviceLayout、SectionLayout 和 <code>_build_dump_plan</code> 内实际筛选表达式。模拟两进程通信，固定同一模型、逻辑页键和一个层。两 rank 元数据同形，DCP2 的内容按不同位置解释。下表尺寸为人为设置的字节数。没有执行 GPU 传输、Store 持久化或真实模型推理。</p>
+<table>
+<thead>
+<tr>
+<th>构造</th>
+<th style="text-align: right;">FA 对象字节</th>
+<th>rank 0 写入</th>
+<th>rank 1 写入</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DCP1，MLA + Mamba</td>
+<td style="text-align: right;">128</td>
+<td>FA、MAMBA</td>
+<td>MAMBA</td>
+<td>完整复制的 FA 只写一份合理</td>
+</tr>
+<tr>
+<td>DCP2，MLA + Mamba</td>
+<td style="text-align: right;">64</td>
+<td>FA、MAMBA</td>
+<td>MAMBA</td>
+<td>每 rank 64 B 不同内容，共需要 128 B，当前对象只容纳一片</td>
+</tr>
+<tr>
+<td>DCP1，DSA + Mamba</td>
+<td style="text-align: right;">192</td>
+<td>FA、MAMBA</td>
+<td>MAMBA</td>
+<td>128 B latent 和 64 B Indexer 各写一份</td>
+</tr>
+<tr>
+<td>DCP2，DSA + Mamba</td>
+<td style="text-align: right;">96</td>
+<td>FA、MAMBA</td>
+<td>MAMBA</td>
+<td>每 rank 64 B latent 和 32 B Indexer，仅 owner 进入 FA 写计划</td>
+</tr>
+</tbody>
+</table>
+<p>四组中同一逻辑页的 FA 在两个 rank 上的 ID 都相同，shared_shards 均为假。MAMBA 的两个 32 B 片段组成 64 B 对象，偏移分别为 0 和 32。另用 V1 的 <code>_identity_suffix</code> 和 <code>_block_ids</code> 固定相同模型、store_group、页键，仅改变 TP rank，非复制组得到不同 ID，复制组得到相同 ID。没有证明跨拓扑必然碰撞，实际还取决于 store_group、页键和可见目录。</p>
+<h4 id="修复与回归顺序">修复与回归顺序</h4>
+<ul>
+<li><strong>P0，V2 混合 FA</strong>。若目标部署会产生上述标记，先拒绝未支持的组合或在写计划中显式纳入 DCP 分片。先以全 TP 分片存储验证正确性，再按实际 DCP 归属合并重复副本。TP4 / DCP2 时通常存在两个分片和两个副本，不能直接把四个 rank 都当成不同逻辑分片。改变对象布局时应隔离旧键。</li>
+<li><strong>P1，V1 与 V2 拓扑切换</strong>。固定同一存储目录和前缀，分别测 DCP1、DCP2、TP4 / DCP2。记录物理页长、各 rank 负责的位置、Block ID、对象字节数、offset 和写入方。确认不兼容布局会 miss 或正确转换。不要只看 key 是否相同。</li>
+<li><strong>P1，真机冷读</strong>。先以 DCP1 为对照，再令 DCP2 的偶数和奇数位置填入可区分内容。等待提交后清空设备及上层缓存，逐 rank 读回并比较 latent、Indexer、SSM 和卷积状态。模拟单分片失败，确认缺片对象不会发布。只有经过这些检查才能判断实际部署是否发生错读。</li>
+</ul>
 <h3 id="单机-tp-的对象与副本">单机 TP 的对象与副本</h3>
 <p>同一个逻辑页在同一 section 内，TP 各 rank 使用同一个 Block ID；<strong>是否重复存储取决于对象内的字节布局</strong>。当前 Linker 能识别整个 section 复制，也能把各 rank 的分片拼在一起，但没有描述"哪些 rank 持有同一个 KV 头"的映射。</p>
 <table>
@@ -5500,7 +5742,7 @@ h[i] = SHA256(h[i-1] + encode(page[i]))
 <tbody>
 <tr>
 <td>整组 <code>rank_replicated=True</code>，或该 section 全部 entry 都是 <code>tp_replicated=True</code></td>
-<td>一份完整数据</td>
+<td>按一份复制数据处理，DCP 分片例外见<a href="#dcp-layout">混合池分析</a></td>
 <td>仅组内 rank 0 写</td>
 <td>各 rank 读相同范围</td>
 </tr>
@@ -5619,7 +5861,7 @@ h[i] = SHA256(h[i-1] + encode(page[i]))
 <tr>
 <td>DCP</td>
 <td>SGLang 在部分布局里提供 DCP 页映射和索引转换，Mooncake 的下层 key 带 DCP 分片信息。</td>
-<td>当前沿用同组开窗协议。UCM 需要按物理 DCP 分片处理页、对象身份和 I/O 偏移，不能把 TP 回退视为 DCP 支持。</td>
+<td><a href="#dcp-layout">混合池最小复验</a>中，V2 将带 DCP 分片标记的 FA 视为复制，仅 owner 写入。真实模型冷读待验证。</td>
 </tr>
 <tr>
 <td>PP</td>
