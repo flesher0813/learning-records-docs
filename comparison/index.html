@@ -2348,34 +2348,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ucm/linker/topics.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    实现专题 · Keys/文件放大/跨机/并行
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -5167,7 +5139,7 @@
 </table>
 <h3 id="命中后仍然慢先查哪里">命中后仍然慢，先查哪里？</h3>
 <ol>
-<li><strong>核对命中范围</strong>。区分本地前缀与外部可恢复前缀，检查是否受缺失分片或检查点限制。见 <a href="../ucm/linker/topics.html#keys">UCM 实现专题 · Keys 当前定义</a>。</li>
+<li><strong>核对命中范围</strong>。区分本地前缀与外部可恢复前缀，检查是否受缺失分片或检查点限制。见 <a href="../ucm/issues.html#keys">UCM 实现专题 · Keys 当前定义</a>。</li>
 <li><strong>核对等待阶段</strong>。记录查询结束、设备分配、首层就绪和首 token 四个时间点。HiCache 额外观察 Host 预取，Linker 额外观察组内同步。可用<a href="../labs/prefetch.html">预取模拟</a>分别改变等待策略和设备预算。</li>
 <li><strong>核对对比条件</strong>。固定模型版本、硬件、并行方式、精度、后端与请求分布，分别测冷缓存和热缓存。结合 <a href="../ai-infra/inference-interview.html#metrics">TTFT、ITL 与 Goodput</a>判断代价，架构图本身无法给出速度排名。</li>
 </ol>

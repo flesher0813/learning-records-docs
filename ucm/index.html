@@ -2444,34 +2444,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="linker/topics.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    实现专题 · Keys/文件放大/跨机/并行
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -4791,7 +4763,7 @@
 
 <h1 id="ucm-外部缓存接入">UCM · 外部缓存接入</h1>
 <h2 id="linker-v2-与-store-v2-优先验收">联调进展</h2>
-<p><strong>HiCache 和 External Linker v2 均已实测启动成功。</strong> <a href="issues.html">当前实现问题</a> 按版本列出 Connector、HiCache 与 Store v2 的验收条件；Linker 的实现要点、文件放大、跨机与并行支持见 <a href="linker/topics.html">实现专题</a>。</p>
+<p><strong>HiCache 和 External Linker v2 均已实测启动成功。</strong> <a href="issues.html">当前实现问题</a> 按版本列出 Connector、HiCache 与 Store v2 的验收条件；Linker 的实现要点、文件放大、跨机与并行支持见 <a href="issues.html#impl-l2">相关问题分析</a>。</p>
 <p><a id="待办与关闭条件"></a><a id="p0-首版正确性与资源回收"></a><a id="p1-恢复能力路由与性能"></a><a id="p2-部署与平台扩展"></a><a id="u13-说明page-key-处理与-vllm-的差异"></a></p>
 <h2 id="接入路径">接入路径</h2>
 <p><a href="linker/index.html#vllm">对比 vLLM Connector v1/v2</a> · <a href="linker/index.html#sglang">对比 SGLang 三条路径</a></p>
@@ -4822,12 +4794,12 @@
 <tr>
 <td><a href="linker/v1.html">SGLang Linker v1</a></td>
 <td>加载队列 → 设备槽位</td>
-<td><a href="linker/topics.html">实现专题</a></td>
+<td><a href="issues.html#impl-l2">相关问题分析</a></td>
 </tr>
 <tr>
 <td><a href="linker/v2-current.html">SGLang Linker v2</a></td>
 <td>组级开窗 → 逐层加载 → 关窗</td>
-<td><a href="linker/topics.html">Keys / 文件放大 / 跨机 / 并行</a></td>
+<td><a href="issues.html#impl-l2">Keys / 文件放大 / 跨机 / 并行</a></td>
 </tr>
 <tr>
 <td><a href="store-v2-upgrade.html">Store v2</a></td>
@@ -4845,7 +4817,7 @@
 <ul>
 <li><a href="hicache/index.html">HiCache</a></li>
 <li><a href="history/index.html">历史方案</a></li>
-<li><a href="linker/index.html">架构与读写流程</a> · <a href="linker/topics.html">实现专题</a></li>
+<li><a href="linker/index.html">架构与读写流程</a> · <a href="issues.html#impl-l2">相关问题分析</a></li>
 <li><a href="issues.html">当前实现问题</a></li>
 </ul>
 <p><a href="../index.html">返回上级目录</a></p>

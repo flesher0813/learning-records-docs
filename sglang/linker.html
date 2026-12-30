@@ -2437,34 +2437,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ucm/linker/topics.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    实现专题 · Keys/文件放大/跨机/并行
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -4842,7 +4814,7 @@
 <li><strong>预取模式</strong>。<a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/mem_cache/unified_radix_cache.py#L919"><code>probes_external_store()</code></a> 跳过普通外部探测，预取由<a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L4678">入队路径</a>触发。已完成并落到设备上的 KV 才能匹配。</li>
 <li><strong>流水线并行</strong>。<a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L6904">PP 路径</a> 调用 <code>finish_loads(batch.reqs)</code>，将阶段失败信息交给流水线汇总。</li>
 </ul>
-<p><a href="faq.html">设备池、页行与逐层传输</a> · <a href="../ucm/linker/topics.html">UCM 实现专题</a> · <a href="index.html#缓存命中">返回缓存命中</a></p>
+<p><a href="faq.html">设备池、页行与逐层传输</a> · <a href="../ucm/issues.html#impl-l2">UCM 实现专题</a> · <a href="index.html#缓存命中">返回缓存命中</a></p>
 <p><a href="linker-backends.html">Linker 后端对比</a> · <a href="hicache/backends.html">HiCache L3 存储后端对比</a></p>
 
 

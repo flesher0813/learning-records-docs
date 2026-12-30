@@ -52,7 +52,7 @@ h3{font-size:22px;margin:32px 0 12px;border-bottom:2px solid #08766d;padding-bot
 <div id="diagram" aria-live="polite"></div>
 <p class="note">去重需要记录全局头编号、每个头的写入者和副本读取偏移。只让 R0 写会漏掉 H1–H3。</p>
 </section>
-<footer>源码推演 · 未做多卡实测 · UCM d6bcc79a / SGLang 33c3d594<br>头共享示例假设已接入分片池，每个 rank 持有一个等长 K 片段。<br><a href="../ucm/linker/topics.html">详细笔记与源码索引 ↗</a></footer>
+<footer>源码推演 · 未做多卡实测 · UCM d6bcc79a / SGLang 33c3d594<br>头共享示例假设已接入分片池，每个 rank 持有一个等长 K 片段。<br><a href="../ucm/issues.html#parallelism">详细笔记与源码索引 ↗</a></footer>
 <script>
 function draw(n){
 document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',n==[4,8][i]))
