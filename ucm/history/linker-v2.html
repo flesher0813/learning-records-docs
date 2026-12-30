@@ -2816,9 +2816,23 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../issues.html" class="md-nav__link">
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
         
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -2832,7 +2846,163 @@
   
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    当前实现问题
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../issues.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    问题总览
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../issues-connector.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM Connector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../issues-hicache.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang HiCache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../issues-linker.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang Linker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../issues-store-v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Store v2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -4997,7 +5167,7 @@
                 └────────────────────────────────────┘
    对象总字节数  section_object_bytes
 </code></pre></div>
-<p>page key 保留上游前缀、分页和 salt 的影响。运行时 <code>unique_id</code> 另按布局、DP/attention-DP、写入分区、PP/attention-CP 及 section 大小派生，用于隔离 Store 域。持久化对象的跨版本、跨拓扑兼容性仍需单独验证。<a href="../issues.html#keys">实现专题 · Keys 当前定义</a></p>
+<p>page key 保留上游前缀、分页和 salt 的影响。运行时 <code>unique_id</code> 另按布局、DP/attention-DP、写入分区、PP/attention-CP 及 section 大小派生，用于隔离 Store 域。持久化对象的跨版本、跨拓扑兼容性仍需单独验证。<a href="../issues-linker.html#keys">实现专题 · Keys 当前定义</a></p>
 <h2 id="接口interfaces">接口（Interfaces）</h2>
 <table>
 <thead>
@@ -5285,7 +5455,7 @@ SWA → Slot 1 → [页 2][页 3] … [页 90][页 91]  共 90 页
 <li>按图中的示例页号，第 0 层占页 2、3，第 1 层占页 4、5，最后一层占页 90、91。90 个物理页共用一个对象 key。页号仅用于示意。</li>
 </ol>
 <p>实现依据见 MORI <a href="https://github.com/ROCm/mori/blob/main/src/umbp/distributed/peer/backend/page_backend.cpp#L57">页数计算</a>和<a href="https://github.com/ROCm/mori/blob/main/src/umbp/distributed/peer/backend/page_backend.cpp#L481">分配与槽位记录</a>。</p>
-<p>四种候选方案的分配图示、适用条件和验证重点见 <a href="../issues.html#file-amplification">实现专题 · 文件放大问题</a>。</p>
+<p>四种候选方案的分配图示、适用条件和验证重点见 <a href="../issues-linker.html#file-amplification">实现专题 · 文件放大问题</a>。</p>
 <h2 id="交付方式与文件">交付方式与文件</h2>
 <p>安装包含 native <code>ucm_proxy</code> 的 UCM 构建。启动 SGLang 时使用 <code>--enable-unified-cache-external-linker --unified-cache-external-linker-backend dynamic</code>，并将下列 JSON 传给 <code>--unified-cache-external-linker-config</code>。</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
@@ -5358,13 +5528,13 @@ SWA → Slot 1 → [页 2][页 3] … [页 90][页 91]  共 90 页
 </tbody>
 </table>
 <h3 id="未解决问题">未解决问题</h3>
-<p>Linker 的实现要点、文件放大、跨机与并行支持见 <a href="../issues.html#impl-l2">相关问题分析</a>；Connector、HiCache 与 Store v2 的待办见 <a href="../issues.html">当前实现问题</a>。</p>
+<p>Linker 的实现要点、文件放大、跨机与并行支持见 <a href="../issues-linker.html#impl-l2">相关问题分析</a>；Connector、HiCache 与 Store v2 的待办见 <a href="../issues.html">当前实现问题</a>。</p>
 <h2 id="参考资料additional-context">参考资料（Additional context）</h2>
 <ul>
 <li><a href="../../practice/feature-template.html">技术特性写作模板</a></li>
 <li><a href="linker-v1.html">Linker v1 的接口和接入路径</a></li>
-<li><a href="../issues.html#impl-l2">实现专题 · Keys、文件放大、跨机与并行</a></li>
-<li><a href="../issues.html#parallelism">TP 拓扑和 Store 准入的早期设计分析</a></li>
+<li><a href="../issues-linker.html#impl-l2">实现专题 · Keys、文件放大、跨机与并行</a></li>
+<li><a href="../issues-linker.html#parallelism">TP 拓扑和 Store 准入的早期设计分析</a></li>
 <li><a href="../store-v2-upgrade.html">UCM Store v2 升级设计与未解决问题</a></li>
 </ul>
 

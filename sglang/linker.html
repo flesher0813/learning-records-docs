@@ -2911,9 +2911,23 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../ucm/issues.html" class="md-nav__link">
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
         
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -2927,7 +2941,163 @@
   
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    当前实现问题
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/issues.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    问题总览
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/issues-connector.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM Connector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/issues-hicache.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang HiCache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/issues-linker.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang Linker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucm/issues-store-v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Store v2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -4814,7 +4984,7 @@
 <li><strong>预取模式</strong>。<a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/mem_cache/unified_radix_cache.py#L919"><code>probes_external_store()</code></a> 跳过普通外部探测，预取由<a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L4678">入队路径</a>触发。已完成并落到设备上的 KV 才能匹配。</li>
 <li><strong>流水线并行</strong>。<a href="https://github.com/sgl-project/sglang/blob/33c3d594c10012d3606f530649d1f3f37733d221/python/sglang/srt/managers/scheduler.py#L6904">PP 路径</a> 调用 <code>finish_loads(batch.reqs)</code>，将阶段失败信息交给流水线汇总。</li>
 </ul>
-<p><a href="faq.html">设备池、页行与逐层传输</a> · <a href="../ucm/issues.html#impl-l2">UCM 实现专题</a> · <a href="index.html#缓存命中">返回缓存命中</a></p>
+<p><a href="faq.html">设备池、页行与逐层传输</a> · <a href="../ucm/issues-linker.html#impl-l2">UCM 实现专题</a> · <a href="index.html#缓存命中">返回缓存命中</a></p>
 <p><a href="linker-backends.html">Linker 后端对比</a> · <a href="hicache/backends.html">HiCache L3 存储后端对比</a></p>
 
 

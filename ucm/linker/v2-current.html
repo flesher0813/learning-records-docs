@@ -3166,9 +3166,23 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../issues.html" class="md-nav__link">
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
         
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -3182,7 +3196,163 @@
   
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    当前实现问题
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../issues.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    问题总览
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../issues-connector.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM Connector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../issues-hicache.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang HiCache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../issues-linker.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGLang Linker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../issues-store-v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Store v2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -5255,7 +5425,7 @@
 
 <h1 id="linker-v2-读写窗口与组级完成">Linker v2 · 读写窗口与组级完成</h1>
 <p>UCM Linker v2 由组内 owner 管理 Store 窗口，各 rank 的 Worker 读写本地设备分片。读完成要确认设备数据就绪，节点写回完成要确认 Cache 写窗提交，Posix 下沉另行结算。<a href="comparison.html">v1/v2 同一请求的读写时序</a> · <a href="v1.html">v1 队列与任务</a></p>
-<p>版本对比以 UCM <code>70990b22</code> 为基线。本页详细调用记录基于 UCM <code>9aec2034</code>、SGLang <code>f4279392</code>。<a href="../issues.html#impl-l2">实现专题：Keys、文件放大、跨机与并行</a></p>
+<p>版本对比以 UCM <code>70990b22</code> 为基线。本页详细调用记录基于 UCM <code>9aec2034</code>、SGLang <code>f4279392</code>。<a href="../issues-linker.html#impl-l2">实现专题：Keys、文件放大、跨机与并行</a></p>
 <h2 id="概要overview">组件与职责</h2>
 <p><a href="store-architecture.svg"><img alt="Linker 与 Store 的组件职责" src="store-architecture.svg" /></a></p>
 <p>图中箭头表示请求或描述信息的传递。组内 rank 0 负责窗口控制，每个 rank 的 Worker 执行本地传输。</p>
@@ -5534,7 +5704,7 @@
 <p>续查沿用 v1 的假设：上次边界之前的页仍存在。如果 GC 只淘汰更早的页、边界页还在，lookup 可能高估可恢复前缀，之后的读取可能失败。</p>
 <p>只有查询 Store 的 owner 记录 <code>[CacheLookup]</code>。每次实际探测有命中时打印请求 ID、section、探测方法、命中 Block ID 和 <code>hit_from_lower</code>。在 <code>Cache|Posix</code> 中，这个标记只表示本次探测报告了下层命中，不能逐块定位来源。请求汇总另报最大可恢复页数、续查起点及回退重查的 section 数。日志使用已有 Store 返回值，不增加探测，也没有获取 Posix 实际文件路径的接口。默认稳定文件名规则为 <code>&lt;storage_backends&gt;/&lt;BlockId 前 3 个十六进制字符&gt;/&lt;32 位 BlockId&gt;</code>，目录前缀长度可由 <code>posix_shard_bytes</code> 改变。CPU Cache 使用匿名 memfd，所有相关进程退出后，完整重启会创建新的共享内存。</p>
 <h3 id="linker-v2-读窗口调用链">Linker v2 读窗口调用链</h3>
-<p>本节按 UCM <code>70990b22</code> 的 <code>ucm/integration/sglang/v2/</code> 核对。<code>UcmDirectLinker</code> 通过 <code>UcmStoreAdapter</code> 开窗并提交逐层任务。与 <a href="v1.html">v1</a> 相比，设备预取入口仍抛出 NotImplementedError。<a href="../cache.html">Store 预取</a> 和 <a href="../issues.html#parallelism">实现专题的并行支持问题</a> 分别跟踪。</p>
+<p>本节按 UCM <code>70990b22</code> 的 <code>ucm/integration/sglang/v2/</code> 核对。<code>UcmDirectLinker</code> 通过 <code>UcmStoreAdapter</code> 开窗并提交逐层任务。与 <a href="v1.html">v1</a> 相比，设备预取入口仍抛出 NotImplementedError。<a href="../cache.html">Store 预取</a> 和 <a href="../issues-linker.html#parallelism">实现专题的并行支持问题</a> 分别跟踪。</p>
 <div aria-label="图示，可横向滚动" class="diagram-scroll sequence" tabindex="0">
 <pre class="mermaid"><code>sequenceDiagram
     participant S as SGLang UnifiedCacheLinkerWrapper
@@ -5824,7 +5994,7 @@
 </tbody>
 </table>
 <h2 id="待验证与待实现">待验证与待实现</h2>
-<p>多卡一致性与前向事件依赖、多卡验收候选改动等状态并入<a href="../issues.html#parallelism">实现专题的并行支持问题</a>。</p>
+<p>多卡一致性与前向事件依赖、多卡验收候选改动等状态并入<a href="../issues-linker.html#parallelism">实现专题的并行支持问题</a>。</p>
 <p>原基线的本地 Python 回归为 <strong>43 个测试、45 个子用例通过</strong>。覆盖共享分片正常关窗、其他 rank 写入失败、owner 提交失败、空 rank 和 reset 撤销，也覆盖空闲连续下沉、慢回执期间的 load 完成回收，以及 reset 和 close 等待最后一批回执。后续联调已确认服务启动成功。Linux 原生测试及真实多卡性能仍需独立验证。 v2 协议测试（<code>unified-cache-management/test/test_sglang_v2_protocol.py</code>） · v2 流程测试（<code>unified-cache-management/test/test_sglang_v2_offload.py</code>）</p>
 <h2 id="交付方式与文件">交付方式与文件</h2>
 <h3 id="构建与安装">构建与安装</h3>
@@ -5893,7 +6063,7 @@ python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'from u
 <li><a href="https://github.com/ModelEngine-Group/unified-cache-management/issues/1685">Issue #1685 的方案说明与文档结构</a></li>
 <li><a href="../../practice/feature-template.html">技术特性写作模板</a></li>
 <li><a href="../history/linker-v1.html">Linker v1</a> · <a href="../history/linker-v2.html">早期 Linker v2</a></li>
-<li><a href="../issues.html#impl-l2">实现专题：Keys、文件放大、跨机与并行</a></li>
+<li><a href="../issues-linker.html#impl-l2">实现专题：Keys、文件放大、跨机与并行</a></li>
 <li><a href="../store-v2-upgrade.html">Store v2 升级设计</a></li>
 </ul>
 <p><a href="../../practice/source.html">逐层加载核对表</a></p>
